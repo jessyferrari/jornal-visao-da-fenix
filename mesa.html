@@ -13,6 +13,7 @@
 img{width:56px;height:56px;border-radius:14px}h1{font-size:1.15rem;margin:14px 0 6px;background:linear-gradient(90deg,var(--ouro),var(--ouro2),var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
 p{color:var(--tinta2);margin:0 0 16px}.anel{width:34px;height:34px;margin:6px auto 0;border-radius:50%;border:3px solid var(--linha);border-top-color:var(--ouro);animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
 a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoration:none;font-weight:700}a.ouro{background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:#0d0b08}a.lin{border:1px solid var(--linha);color:var(--ouro2)}
+#atz,#atzConfirma{margin-top:8px}#atzConfirma p{margin:8px 0 12px}button.b{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:0}button.ouro{background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:#0d0b08}button.lin{background:transparent;border:1px solid var(--linha);color:var(--ouro2)}
 </style>
 </head>
 <body>
@@ -22,18 +23,34 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
   <p id="m">Procurando o link do notebook…</p>
   <div class="anel" id="anel"></div>
   <div id="bt"></div>
+  <div id="atz"><button type="button" class="b ouro" id="atzBtn">🔄 Atualizar o agente</button></div>
+  <div id="atzConfirma" hidden>
+    <p>Atualizar o agente agora? Ele baixa a versão nova, reinicia sozinho e volta em instantes.</p>
+    <button type="button" class="b ouro" id="atzSim">Sim, atualizar</button>
+    <button type="button" class="b lin" id="atzNao">Agora não</button>
+  </div>
 </div>
 <script>
 // 25/11: o botão "Abrir na Mesa" dos avisos do jornal chega aqui com o tópico secreto do link vivo (#c=...&a=decidir).
 // 28/11 (Jessyca: "o mesmo link no Wi-Fi, 4G, 5G"): esta página é o LINK FIXO da Mesa. O agente publica o endereço do túnel nesse tópico toda vez que
 // ele muda; aqui o celular lê o mais novo, confere se responde e abre a Mesa. Túnel reiniciando: espera e tenta de novo sozinha.
 // Sem resposta há mais de 1 minuto: avisa que o agente está desligado no notebook e continua tentando. Nenhum segredo fica no código.
+// 28/11 20h37 (Jessyca: atualizar só pelo celular, sem editar o endereço): o botão 🔄 Atualizar o agente fica nesta página, à vista.
+// Não dá para mandar o POST daqui (outro site é bloqueado de propósito, e o túnel pede senha). Depois de confirmar, o celular abre a página
+// do agente que já existe no notebook (/fenix-os/painel/agente.html#reiniciar): o botão está no topo. Com #c=...&atualizar=1, a confirmação já aparece.
 (() => {
   const q = new URLSearchParams(location.hash.slice(1)), c = q.get('c') || '', aba = (q.get('a') || '').replace(/[^\w-]/g, '');
-  const $ = (id) => document.getElementById(id), inicio = Date.now(); let timer = 0, rodando = false;
+  const querHash = q.get('atualizar') === '1';
+  const $ = (id) => document.getElementById(id), inicio = Date.now();
+  let timer = 0, timerMesa = 0, rodando = false, querAtualizar = false, destino = '';
   const mostrar = (t, m, girando = true, botoes = '') => { $('t').textContent = t; $('m').textContent = m; $('anel').style.display = girando ? '' : 'none'; $('bt').innerHTML = botoes; };
-  const tentarJa = '<a class="b ouro" href="#" id="ja">Tentar agora</a>';
-  if (!/^[\w-]{6,80}$/.test(c)) return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>');
+  const tentarJa = '<a class="b lin" href="#" id="ja">Tentar agora</a>';
+  const abrirMesa = '<a class="b lin" href="#" id="mesaJa">Abrir a Mesa agora</a>';
+  const atzVisivel = (v) => { $('atz').hidden = !v; if (!v) $('atzConfirma').hidden = true; };
+  const ir = (u, caminho) => { clearTimeout(timer); clearTimeout(timerMesa); location.replace(u + caminho); };
+  const caminhoMesa = () => '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '');
+  const caminhoAgente = '/fenix-os/painel/agente.html#reiniciar';
+  if (!/^[\w-]{6,80}$/.test(c)) { atzVisivel(false); return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>'); }
   async function links() {
     const r = await fetch('https://ntfy.sh/' + c + '/json?poll=1&since=12h', { cache: 'no-store' });
     const ls = (await r.text()).trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && x.event === 'message').reverse();
@@ -44,20 +61,67 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
   // o túnel pede senha (401): no-cors não mostra a resposta, mas só termina se o endereço existe e responde; endereço morto cai no catch
   async function responde(u) { try { await fetch(u + '/fenix-os/painel/index.html?v=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) }); return true; } catch { return false; } }
   const depois = (ms) => { clearTimeout(timer); timer = setTimeout(rodada, ms); };
+  function irAoEncontrar(u) {
+    destino = u;
+    if (querAtualizar) {
+      mostrar('Abrindo a atualização do agente', 'Usuário fenix e a senha do celular. Na próxima tela, o botão 🔄 Atualizar o agente está no topo: toque e confirme.');
+      return ir(u, caminhoAgente);
+    }
+    if (!$('atzConfirma').hidden) return;   // ela está confirmando: não abre a Mesa ainda
+    mostrar('Abrindo a Mesa de Postagem', 'Usuário fenix e a senha do celular. Para atualizar o agente, toque no botão dourado abaixo (a Mesa abre sozinha em instantes).', true, abrirMesa);
+    clearTimeout(timerMesa);
+    timerMesa = setTimeout(() => ir(u, caminhoMesa()), 4000);
+  }
   async function rodada() {
     if (rodando) return; rodando = true;
     try {
-      let ls; try { ls = await links(); } catch { mostrar('Sem internet no celular agora', 'Tento de novo sozinha em 10 s.', true, tentarJa); return depois(10000); }
-      for (const u of ls) if (await responde(u)) { mostrar('Abrindo a Mesa de Postagem', 'Usuário fenix e a senha do celular.'); location.replace(u + '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '')); return; }
+      const confirmando = () => !$('atzConfirma').hidden;
+      let ls; try { ls = await links(); } catch { if (confirmando()) return depois(10000); mostrar('Sem internet no celular agora', 'Tento de novo sozinha em 10 s.', true, tentarJa); return depois(10000); }
+      for (const u of ls) if (await responde(u)) { irAoEncontrar(u); return; }
+      if (confirmando()) return depois(5000);
       const s = Math.round((Date.now() - inicio) / 1000);
+      if (querAtualizar) {
+        mostrar('Procurando o agente para atualizar', s < 75 ? 'O notebook está ligando o link. Tento de novo sozinha a cada 5 s (' + s + ' s).' : 'O agente está desligado no notebook. Abra o Fênix OS no notebook (iniciar.cmd). Esta página continua tentando sozinha.', true, tentarJa);
+        return depois(s < 75 ? 5000 : 15000);
+      }
       if (s < 75) { mostrar('O agente está renovando o acesso', 'O notebook está ligando o link. Tento de novo sozinha a cada 5 s (' + s + ' s).', true, tentarJa); return depois(5000); }
       mostrar('O agente está desligado no notebook', 'Nenhuma resposta do notebook há mais de 1 minuto. Abra o Fênix OS no notebook (iniciar.cmd). Esta página continua tentando sozinha a cada 15 s e abre a Mesa assim que ele voltar.', true,
         tentarJa + '<a class="b lin" href="hoje.html">Abrir o Painel do dia</a>');
       depois(15000);
     } finally { rodando = false; }
   }
-  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'ja') { e.preventDefault(); mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); } });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) rodada(); });
+  function pedirConfirmacao(ev) {
+    if (ev) ev.preventDefault();
+    clearTimeout(timerMesa);
+    mostrar('Atualizar o agente', 'O link da Mesa continua o mesmo.', false, '');
+    $('bt').hidden = true;
+    $('atzConfirma').hidden = false; $('atz').hidden = true;
+  }
+  function cancelarConfirmacao(ev) {
+    if (ev) ev.preventDefault();
+    $('bt').hidden = false;
+    $('atzConfirma').hidden = true; $('atz').hidden = false;
+    if (destino) irAoEncontrar(destino);
+    else { mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); }
+  }
+  function confirmar(ev) {
+    if (ev) ev.preventDefault();
+    querAtualizar = true;
+    $('atzConfirma').hidden = true; $('atz').hidden = false; $('atzBtn').disabled = true;
+    if (destino) return irAoEncontrar(destino);
+    mostrar('Procurando o agente para atualizar', 'Um instante. Quando o notebook responder, abro a atualização.');
+    rodada();
+  }
+  document.addEventListener('click', (e) => {
+    const id = e.target && e.target.id;
+    if (id === 'ja') { e.preventDefault(); mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); }
+    if (id === 'mesaJa' && destino) { e.preventDefault(); ir(destino, caminhoMesa()); }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !querAtualizar && !destino) rodada(); });
+  $('atzBtn').addEventListener('click', pedirConfirmacao);
+  $('atzSim').addEventListener('click', confirmar);
+  $('atzNao').addEventListener('click', cancelarConfirmacao);
+  if (querHash) pedirConfirmacao();
   rodada();
 })();
 </script>
