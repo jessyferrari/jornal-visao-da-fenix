@@ -19,26 +19,46 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
 <div class="c">
   <img src="assets/logo-os-512.png" alt="">
   <h1 id="t">Abrindo a Mesa de Postagem</h1>
-  <p id="m">Procurando o link do Fênix no notebook…</p>
+  <p id="m">Procurando o link do notebook…</p>
   <div class="anel" id="anel"></div>
   <div id="bt"></div>
 </div>
 <script>
 // 25/11: o botão "Abrir na Mesa" dos avisos do jornal chega aqui com o tópico secreto do link vivo (#c=...&a=decidir).
-// O agente publica o link do túnel nesse tópico; esta página lê o último e abre a Mesa na aba pedida. Nenhum segredo fica no código.
-(async () => {
-  const q = new URLSearchParams(location.hash.slice(1)), c = q.get('c') || '', aba = (q.get('a') || 'decidir').replace(/[^\w-]/g, '');
-  const fim = (t, m) => { document.getElementById('anel').remove(); document.getElementById('t').textContent = t; document.getElementById('m').textContent = m;
-    document.getElementById('bt').innerHTML = '<a class="b ouro" href="hoje.html">Abrir o Painel do dia</a><a class="b lin" href="./">Abrir o jornal</a>'; };
-  if (!/^[\w-]{6,80}$/.test(c)) return fim('Link incompleto', 'Abra a Mesa pelo botão da notificação.');
-  try {
+// 28/11 (Jessyca: "o mesmo link no Wi-Fi, 4G, 5G"): esta página é o LINK FIXO da Mesa. O agente publica o endereço do túnel nesse tópico toda vez que
+// ele muda; aqui o celular lê o mais novo, confere se responde e abre a Mesa. Túnel reiniciando: espera e tenta de novo sozinha.
+// Sem resposta há mais de 1 minuto: avisa que o agente está desligado no notebook e continua tentando. Nenhum segredo fica no código.
+(() => {
+  const q = new URLSearchParams(location.hash.slice(1)), c = q.get('c') || '', aba = (q.get('a') || '').replace(/[^\w-]/g, '');
+  const $ = (id) => document.getElementById(id), inicio = Date.now(); let timer = 0, rodando = false;
+  const mostrar = (t, m, girando = true, botoes = '') => { $('t').textContent = t; $('m').textContent = m; $('anel').style.display = girando ? '' : 'none'; $('bt').innerHTML = botoes; };
+  const tentarJa = '<a class="b ouro" href="#" id="ja">Tentar agora</a>';
+  if (!/^[\w-]{6,80}$/.test(c)) return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>');
+  async function links() {
     const r = await fetch('https://ntfy.sh/' + c + '/json?poll=1&since=12h', { cache: 'no-store' });
-    const linhas = (await r.text()).trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && x.event === 'message');
-    let url = '';
-    for (const x of linhas.reverse()) { try { const u = JSON.parse(x.message).url; if (/^https:\/\/[^\s"<>]+$/.test(u || '')) { url = u.replace(/\/$/, ''); break; } } catch {} }
-    if (!url) return fim('O Fênix está desligado', 'A Mesa abre quando o Fênix estiver ligado no notebook. Enquanto isso, o Painel do dia mostra tudo o que vale postar.');
-    location.replace(url + '/fenix-os/painel/mesa.html#' + aba);
-  } catch { fim('Sem conexão agora', 'Não consegui ler o link da Mesa. Tente de novo em instantes.'); }
+    const ls = (await r.text()).trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && x.event === 'message').reverse();
+    const out = [];
+    for (const x of ls) { try { const u = String(JSON.parse(x.message).url || '').replace(/\/$/, ''); if (/^https:\/\/[^\s"<>]+$/.test(u) && !out.includes(u)) out.push(u); } catch {} }
+    return out.slice(0, 3);
+  }
+  // o túnel pede senha (401): no-cors não mostra a resposta, mas só termina se o endereço existe e responde; endereço morto cai no catch
+  async function responde(u) { try { await fetch(u + '/fenix-os/painel/index.html?v=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) }); return true; } catch { return false; } }
+  const depois = (ms) => { clearTimeout(timer); timer = setTimeout(rodada, ms); };
+  async function rodada() {
+    if (rodando) return; rodando = true;
+    try {
+      let ls; try { ls = await links(); } catch { mostrar('Sem internet no celular agora', 'Tento de novo sozinha em 10 s.', true, tentarJa); return depois(10000); }
+      for (const u of ls) if (await responde(u)) { mostrar('Abrindo a Mesa de Postagem', 'Usuário fenix e a senha do celular.'); location.replace(u + '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '')); return; }
+      const s = Math.round((Date.now() - inicio) / 1000);
+      if (s < 75) { mostrar('O agente está renovando o acesso', 'O notebook está ligando o link. Tento de novo sozinha a cada 5 s (' + s + ' s).', true, tentarJa); return depois(5000); }
+      mostrar('O agente está desligado no notebook', 'Nenhuma resposta do notebook há mais de 1 minuto. Abra o Fênix OS no notebook (iniciar.cmd). Esta página continua tentando sozinha a cada 15 s e abre a Mesa assim que ele voltar.', true,
+        tentarJa + '<a class="b lin" href="hoje.html">Abrir o Painel do dia</a>');
+      depois(15000);
+    } finally { rodando = false; }
+  }
+  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'ja') { e.preventDefault(); mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) rodada(); });
+  rodada();
 })();
 </script>
 </body>
