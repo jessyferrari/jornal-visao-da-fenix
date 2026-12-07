@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T11:08",
+ "atualizado": "2026-12-07T11:12",
  "ordem": [
   "samba",
   "sambaPagode",
@@ -126,11 +126,17 @@
  },
  "placar": {
   "periodo": "últimas 48 h",
-  "furos": 21,
-  "chegaramDepois": 24,
+  "furos": 20,
+  "chegaramDepois": 23,
   "aindaSoNoJornal": 202,
   "medianaAntes": "8 h 38",
   "melhores": [
+   {
+    "titulo": "underscores transforma o Primavera Sound SP em pista eletrônica",
+    "veiculo": "Rock On Board",
+    "antes": "32 h 06",
+    "portal": "Folha de S.Paulo"
+   },
    {
     "titulo": "Isabeli Fontana vai com filhos ao festival Primavera Sound, em São Paulo",
     "veiculo": "Globo",
@@ -154,12 +160,6 @@
     "veiculo": "UOL",
     "antes": "19 h 35",
     "portal": "UOL"
-   },
-   {
-    "titulo": "Samuel L. Jackson cai no samba com Viviane Araújo em SP",
-    "veiculo": "TV Sim Brasil",
-    "antes": "19 h 28",
-    "portal": "Globo"
    }
   ]
  },
@@ -318,7 +318,7 @@
    }
   ],
   "est": {
-   "noticias": 16,
+   "noticias": 15,
    "bing": 6,
    "bilheteria": 0,
    "bingConsultas": 5,
@@ -359,24 +359,15 @@
   {
    "tipo": "homenagem",
    "nome": "Ferrugem",
-   "primeiroANoticiar": {
-    "veiculo": "Conexão POP",
-    "hora": "17:09"
-   },
    "id": "42be711070c6",
    "pot": {
-    "nota": 59,
+    "nota": 56,
     "faixa": "opcional",
-    "provisoria": false,
-    "rotulo": "59% · opcional",
-    "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (VEJA) · 2 veículos · tema: álbum"
+    "provisoria": true,
+    "rotulo": "⏳ 56% provisória · opcional",
+    "motivo": "saiu há 23 h · veículo grande (VEJA) · tema: álbum · pessoa famosa: Alcione · nota provisória: só 1 veículo até agora"
    },
-   "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=59&faixa=opcional&titulo=Ferrugem+n%C3%A3o+desaponta+em+%C3%A1lbum+em+homenagem+a+Alcione&noticia=https%3A%2F%2Fveja.abril.com.br%2Fcultura%2Fferrugem-nao-desaponta-em-album-em-homenagem-a-alcione%2F&texto=Ferrugem+n%C3%A3o+desaponta+em+%C3%A1lbum+em+homenagem+a+Alcione%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+VEJA+%C2%B7+2026-12-06+12%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fconexaopop.com.br%2Fferrugem-legado-alcione-spotify-top-200-recorde%2F",
-   "furo": {
-    "antes": "18 h 50",
-    "portal": "VEJA",
-    "jornalAntes": "3 h 55"
-   },
+   "emApuracao": true,
    "local": "Rio de Janeiro, RJ",
    "localComo": "mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
    "titulo": "Ferrugem não desaponta em álbum em homenagem a Alcione",
@@ -385,20 +376,14 @@
    "dominio": "veja.abril.com.br",
    "publicado": "2026-12-06T12:00",
    "primeiroVisto": "2026-12-06T08:04",
-   "fontes": 2,
-   "confirmado": true,
+   "fontes": 1,
+   "confirmado": false,
    "quente": false,
    "regiao": "rj",
    "regiaoMotivo": "cidade: mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
    "categoria": "Música",
    "linkDireto": true,
-   "tambemEm": [
-    {
-     "veiculo": "Conexão POP",
-     "titulo": "Ferrugem tem a melhor estreia da carreira no Spotify com \"Legado\", álbum em homenagem a Alcione",
-     "link": "https://conexaopop.com.br/ferrugem-legado-alcione-spotify-top-200-recorde/"
-    }
-   ],
+   "tambemEm": [],
    "via": "Google Notícias: artistas anunciam"
   },
   {
@@ -537,7 +522,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=25&faixa=opcional&titulo=Concurso+Cidad%C3%A3o+e+Cidad%C3%A3+Samba+2027+ser%C3%A1+realizado+na+ter%C3%A7a+em+Santos&noticia=https%3A%2F%2Fsantaportal.com.br%2Fespeciais-santa-portal%2Fcarnaval-2027%2Fconcurso-cidadao-e-cidada-samba-2027-sera-realizado-na-terca-em-santos%2F&texto=Concurso+Cidad%C3%A3o+e+Cidad%C3%A3+Samba+2027+ser%C3%A1+realizado+na+ter%C3%A7a+em+Santos%0ALocal%3A+Santos%2C+SP%0AVe%C3%ADculo%3A+Santa+Portal+%C2%B7+2026-12-07+05%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fjornaldaorla.com.br%2Fnoticias%2Fcidadao-e-cidada-samba-2027-santos%2F",
        "furo": {
-        "semPortalHa": "15 h 07"
+        "semPortalHa": "15 h 11"
        },
        "local": "Santos, SP",
        "localComo": "título/resumo: título; resumo",
@@ -574,7 +559,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "54 min"
+        "semPortalHa": "58 min"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -595,6 +580,64 @@
       }
      ],
      "itens": [
+      {
+       "primeiroANoticiar": {
+        "veiculo": "O Universo da TV",
+        "hora": "22:13"
+       },
+       "id": "ceb92074f468",
+       "pot": {
+        "nota": 50,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "50% · opcional",
+        "motivo": "notícia de 1.5 dia(s) atrás · veículo grande (Globo) · 10 veículos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=10&nota=50&faixa=opcional&titulo=Viviane+Ara%C3%BAjo+mostra+samba+no+p%C3%A9+para+Samuel+L.+Jackson+no+Beco+do+Batman%2C+em+S%C3%A3o+Paulo&noticia=https%3A%2F%2Fportalleodias.com%2Ffamosos%2Fviviane-araujo-mostra-samba-no-pe-para-samuel-l-jackson-no-beco-do-batman-em-sao-paulo&texto=Viviane+Ara%C3%BAjo+mostra+samba+no+p%C3%A9+para+Samuel+L.+Jackson+no+Beco+do+Batman%2C+em+S%C3%A3o+Paulo%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Portal+Leo+Dias+%C2%B7+2026-12-06+16%3A45+%28Bras%C3%ADlia%29&links=https%3A%2F%2Ftvsimbrasil.com.br%2Fsp%2Fsao-paulo%2Fpop%2Fnoticia%2F2026%2F12%2F07%2Fsamuel-jackson-samba-viviane-araujo-sp%0Ahttps%3A%2F%2Fwww.jwave.com.br%2F2026%2F12%2Fccxp26-samuel-l-jackson-visita-beco-do-batman-e-participa-de-roda-de-samba-em-sao-paulo%2F%0Ahttps%3A%2F%2Ftonafama.ig.com.br%2Fviviane-araujo-mostra-samba-no-pe-para-samuel-l-jackson-durante-passeio-por-sao-paulo%2F",
+       "furo": {
+        "antes": "19 h 28",
+        "portal": "Globo",
+        "jornalAntes": "17 h 28"
+       },
+       "local": "São Paulo, SP",
+       "localComo": "título/resumo: título; resumo",
+       "titulo": "Viviane Araújo mostra samba no pé para Samuel L. Jackson no Beco do Batman, em São Paulo",
+       "link": "https://portalleodias.com/famosos/viviane-araujo-mostra-samba-no-pe-para-samuel-l-jackson-no-beco-do-batman-em-sao-paulo",
+       "veiculo": "Portal Leo Dias",
+       "dominio": "portalleodias.com",
+       "publicado": "2026-12-06T16:45",
+       "primeiroVisto": "2026-12-06T00:13",
+       "fontes": 10,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "sp",
+       "regiaoMotivo": "cidade: título/resumo: título; resumo",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [
+        {
+         "veiculo": "NaTelinha",
+         "titulo": "Samuel L. Jackson cai no samba com Viviane Araújo em São Paulo",
+         "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWWo1ZGlLQW9RYXVQQ0ZvYS1kdVRjWVdqeWZIckZRWDdYcWVpSWExeWVyZWdNaFFFSld5b1hRcC1rNDliQzFJY01HQVcwcWRJa3cwSXZWNktCeHgxclJ3RUxndWRQNUhDU2wyeGdoWGxqd3c0QlJhSVhfQWJTS1h3cUhlRnF4SV9uNjBZUE5zekczTjl4aXg1REdBWFlnTzY1VEk4Yy1wQXlNRVJibjdsUmJScjNvNGYzRVhzONIBwgFBVV95cUxPLXp5QlFvQ2FER1NnOGlIMVR4MHFTRkhIczZLZzNDa05BaDVVNEZMQk9XQklXblRtQjdDOW16R0lONnFOZUVhLXdrMU5NLVV0Y0N6X2xFQjFZcTZrUnhCMUxJMDVlSTBsTlB4MFE4M01TVXMweUNQNHREaGVNYkFjM2dXSXFyb2VZUld6QzVERWlnUU9SYTNVMTliRXF1S3dfSGFUYmJzRmx2SUNHeXZmZnkybHZ2MUFRd0FGX1hiMm5xdw?oc=5"
+        },
+        {
+         "veiculo": "TV Sim Brasil",
+         "titulo": "Samuel L. Jackson cai no samba com Viviane Araújo em SP",
+         "link": "https://tvsimbrasil.com.br/sp/sao-paulo/pop/noticia/2026/12/07/samuel-jackson-samba-viviane-araujo-sp"
+        },
+        {
+         "veiculo": "jwave.com.br",
+         "titulo": "CCXP26 | Samuel L. Jackson visita Beco do Batman e participa de roda de samba em São Paulo",
+         "link": "https://www.jwave.com.br/2026/12/ccxp26-samuel-l-jackson-visita-beco-do-batman-e-participa-de-roda-de-samba-em-sao-paulo/"
+        },
+        {
+         "veiculo": "Diário do Pará",
+         "titulo": "Samuel L. Jackson visita o Beco do Batman e dança samba com Viviane Araújo",
+         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWXVlc0pjN3BrSmRKSURJU1RBVW14Rm1kRjVFVG5kb19DMWFaOVlYY2w2UTJGamtyRi0xV2pFek45YVIzYmxuaWFJRW0yMU51cWZ2X3hSWVN3Qm8wOFp3WHRrN1FoWkJ3aDRaSkpraFR0dDV0eWh0cWNUY0lyR0NJNXJvWWg4XzU3R0FmR1JRSXpNU0ltYW80V0Y3RlNITWlHSVdPTXM5RFlDUUQ2dWRtWGJpVm56VTYw?oc=5"
+        }
+       ],
+       "via": "Google Notícias: samba em SP"
+      },
       {
        "primeiroANoticiar": {
         "veiculo": "Trambicast",
@@ -702,7 +745,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "13 h"
+        "semPortalHa": "13 h 04"
        },
        "local": "Taubaté, SP",
        "localComo": "título/resumo: título; resumo",
@@ -733,7 +776,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "24 h 48"
+        "semPortalHa": "24 h 52"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 1 (com UF)",
@@ -792,7 +835,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "40 h 14"
+        "semPortalHa": "40 h 18"
        },
        "local": "Anhembi, SP",
        "localComo": "título/resumo: título; resumo",
@@ -823,7 +866,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "40 h 21"
+        "semPortalHa": "40 h 25"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (2 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -854,7 +897,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "43 h 37"
+        "semPortalHa": "43 h 41"
        },
        "local": "Quintana, SP",
        "localComo": "título/resumo: título; resumo",
@@ -885,7 +928,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "45 h 02"
+        "semPortalHa": "45 h 06"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (sitemap do veículo): parágrafo 1; descrição da página",
@@ -971,7 +1014,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "43 h 14"
+        "semPortalHa": "43 h 18"
        },
        "local": "São Paulo, SP",
        "localComo": "título/resumo: título; resumo",
@@ -1033,7 +1076,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "13 min"
+        "semPortalHa": "17 min"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (RSS do veículo): parágrafo 1",
@@ -1064,7 +1107,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 16"
+        "semPortalHa": "1 h 20"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
@@ -1086,64 +1129,6 @@
       }
      ],
      "itens": [
-      {
-       "primeiroANoticiar": {
-        "veiculo": "WebTV Paracatu",
-        "hora": "11:50"
-       },
-       "id": "2ab73b7afdf7",
-       "pot": {
-        "nota": 50,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "50% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Agência Brasil) · 14 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=13&nota=50&faixa=opcional&titulo=Trem+do+Samba+chega+%C3%A0+31%C2%AA+edi%C3%A7%C3%A3o+com+shows+na+Central+do+Brasil%2C+no+Rio&noticia=https%3A%2F%2Fwww.jornaloeste.com.br%2Fnoticias%2Fexibir.asp%3Fid%3D72667%26noticia%3Dtrem_do_samba_chega_a_31_edicao_com_shows_na_central_do_brasil_no_rio&texto=Trem+do+Samba+chega+%C3%A0+31%C2%AA+edi%C3%A7%C3%A3o+com+shows+na+Central+do+Brasil%2C+no+Rio%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Jornal+Oeste+%C2%B7+2026-12-06+09%3A57+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fespacodopovo.com.br%2Ftrem-do-samba-31-edicao-central-do-brasil%2F%0Ahttps%3A%2F%2Fagenciabrasil.ebc.com.br%2Fcultura%2Fnoticia%2F2026-12%2Fshows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba%0Ahttps%3A%2F%2Fsempauta.com.br%2Fnoticia%2F54323%2Fshows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba.html%3Futm_source%3Drss%26utm_medium%3Dfeed%26utm_campaign%3Ddistribuicao-rss%26utm_content%3Dnoticia-shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba",
-       "furo": {
-        "antes": "9 h 10",
-        "portal": "agenciabrasil.ebc.com.br",
-        "jornalAntes": "74 h 34"
-       },
-       "local": "Rio de Janeiro, RJ",
-       "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
-       "titulo": "Trem do Samba chega à 31ª edição com shows na Central do Brasil, no Rio",
-       "link": "https://www.jornaloeste.com.br/noticias/exibir.asp?id=72667&noticia=trem_do_samba_chega_a_31_edicao_com_shows_na_central_do_brasil_no_rio",
-       "veiculo": "Jornal Oeste",
-       "dominio": "jornaloeste.com.br",
-       "publicado": "2026-12-06T09:57",
-       "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 13,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "rj",
-       "regiaoMotivo": "cidade: título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Espaço do Povo",
-         "titulo": "Trem do Samba chega à 31ª edição com Leci Brandão e velhas guardas no Rio",
-         "link": "https://espacodopovo.com.br/trem-do-samba-31-edicao-central-do-brasil/"
-        },
-        {
-         "veiculo": "Agência Brasil",
-         "titulo": "Shows na Central do Brasil iniciam comemoração do Trem do Samba",
-         "link": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba"
-        },
-        {
-         "veiculo": "Sem Pauta News",
-         "titulo": "Shows na Central do Brasil iniciam comemoração do Trem do Samba",
-         "link": "https://sempauta.com.br/noticia/54323/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba.html?utm_source=rss&utm_medium=feed&utm_campaign=distribuicao-rss&utm_content=noticia-shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba"
-        },
-        {
-         "veiculo": "WebTV Paracatu",
-         "titulo": "TV Brasil transmite ao vivo, neste sábado, a 31ª edição do Trem do Samba, do Rio",
-         "link": "https://www.webtvparacatu.com.br/noticias/tv-brasil-transmite-ao-vivo-neste-sabado-a-31-edicao-do-trem-do-samba-do-rio"
-        }
-       ],
-       "via": "Google Notícias: samba no RJ"
-      },
       {
        "primeiroANoticiar": {
         "veiculo": "www.purepeople.com.br",
@@ -1200,6 +1185,64 @@
         }
        ],
        "via": "Google Notícias: sambista"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "Diário do Centro do Mundo",
+        "hora": "16:37"
+       },
+       "id": "2ab73b7afdf7",
+       "pot": {
+        "nota": 50,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "50% · opcional",
+        "motivo": "notícia de 1.8 dia(s) atrás · veículo grande (Agência Brasil) · 13 veículos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=12&nota=50&faixa=opcional&titulo=Trem+do+Samba+chega+%C3%A0+31%C2%AA+edi%C3%A7%C3%A3o+com+shows+na+Central+do+Brasil%2C+no+Rio&noticia=https%3A%2F%2Fwww.jornaloeste.com.br%2Fnoticias%2Fexibir.asp%3Fid%3D72667%26noticia%3Dtrem_do_samba_chega_a_31_edicao_com_shows_na_central_do_brasil_no_rio&texto=Trem+do+Samba+chega+%C3%A0+31%C2%AA+edi%C3%A7%C3%A3o+com+shows+na+Central+do+Brasil%2C+no+Rio%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Jornal+Oeste+%C2%B7+2026-12-06+09%3A57+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fespacodopovo.com.br%2Ftrem-do-samba-31-edicao-central-do-brasil%2F%0Ahttps%3A%2F%2Fagenciabrasil.ebc.com.br%2Fcultura%2Fnoticia%2F2026-12%2Fshows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba%0Ahttps%3A%2F%2Fsempauta.com.br%2Fnoticia%2F54323%2Fshows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba.html%3Futm_source%3Drss%26utm_medium%3Dfeed%26utm_campaign%3Ddistribuicao-rss%26utm_content%3Dnoticia-shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba",
+       "furo": {
+        "antes": "4 h 22",
+        "portal": "agenciabrasil.ebc.com.br",
+        "jornalAntes": "74 h 34"
+       },
+       "local": "Rio de Janeiro, RJ",
+       "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
+       "titulo": "Trem do Samba chega à 31ª edição com shows na Central do Brasil, no Rio",
+       "link": "https://www.jornaloeste.com.br/noticias/exibir.asp?id=72667&noticia=trem_do_samba_chega_a_31_edicao_com_shows_na_central_do_brasil_no_rio",
+       "veiculo": "Jornal Oeste",
+       "dominio": "jornaloeste.com.br",
+       "publicado": "2026-12-06T09:57",
+       "primeiroVisto": "2026-12-02T18:25",
+       "fontes": 12,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "rj",
+       "regiaoMotivo": "cidade: título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [
+        {
+         "veiculo": "Espaço do Povo",
+         "titulo": "Trem do Samba chega à 31ª edição com Leci Brandão e velhas guardas no Rio",
+         "link": "https://espacodopovo.com.br/trem-do-samba-31-edicao-central-do-brasil/"
+        },
+        {
+         "veiculo": "Agência Brasil",
+         "titulo": "Shows na Central do Brasil iniciam comemoração do Trem do Samba",
+         "link": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba"
+        },
+        {
+         "veiculo": "Sem Pauta News",
+         "titulo": "Shows na Central do Brasil iniciam comemoração do Trem do Samba",
+         "link": "https://sempauta.com.br/noticia/54323/shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba.html?utm_source=rss&utm_medium=feed&utm_campaign=distribuicao-rss&utm_content=noticia-shows-na-central-do-brasil-iniciam-comemoracao-do-trem-do-samba"
+        },
+        {
+         "veiculo": "agenciabrasil.ebc.com.br",
+         "titulo": "TV Brasil transmite ao vivo a 31ª edição do Trem do Samba neste sábado",
+         "link": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/tv-brasil-transmite-ao-vivo-31a-edicao-do-trem-do-samba-neste-sabado"
+        }
+       ],
+       "via": "Google Notícias: samba no RJ"
       },
       {
        "primeiroANoticiar": {
@@ -1261,20 +1304,20 @@
       },
       {
        "primeiroANoticiar": {
-        "veiculo": "WebTV Paracatu",
-        "hora": "11:50"
+        "veiculo": "bra1.com.br",
+        "hora": "15:11"
        },
        "id": "4ba37cb58f52",
        "pot": {
-        "nota": 40,
+        "nota": 34,
         "faixa": "opcional",
         "provisoria": false,
-        "rotulo": "40% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · 5 veículos"
+        "rotulo": "34% · opcional",
+        "motivo": "notícia de 1.8 dia(s) atrás · 4 veículos"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=5&nota=40&faixa=opcional&titulo=Trem+do+Samba+tem+transmiss%C3%A3o+ao+vivo+da+TV+Brasil+neste+s%C3%A1bado&noticia=https%3A%2F%2Fagoralitoral.com.br%2F2026%2F12%2F05%2Ftv-brasil-transmite-ao-vivo-31a-edicao-do-trem-do-samba-neste-sabado%2F&texto=Trem+do+Samba+tem+transmiss%C3%A3o+ao+vivo+da+TV+Brasil+neste+s%C3%A1bado%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Agora+Litoral+%C2%B7+2026-12-05+20%3A47+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.dfsoberano.com.br%2Fnoticia%2F14472%2Fbrasilia%2Frio-em-pauta%2Ftrem-do-samba-tera-transmissao-ao-vivo-neste-sabado.html%0Ahttps%3A%2F%2Fwww.bra1.com.br%2Fgeral%2Fid-739025%2Ftrem_do_samba_completa_31_anos_e_passa_pelo_rio_de_janeiro_neste_sabado_com_transmissao_ao_vivo%0Ahttps%3A%2F%2Fwww.webtvparacatu.com.br%2Fnoticias%2Ftv-brasil-transmite-ao-vivo-neste-sabado-a-31-edicao-do-trem-do-samba-do-rio",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=34&faixa=opcional&titulo=Trem+do+Samba+tem+transmiss%C3%A3o+ao+vivo+da+TV+Brasil+neste+s%C3%A1bado&noticia=https%3A%2F%2Fagoralitoral.com.br%2F2026%2F12%2F05%2Ftv-brasil-transmite-ao-vivo-31a-edicao-do-trem-do-samba-neste-sabado%2F&texto=Trem+do+Samba+tem+transmiss%C3%A3o+ao+vivo+da+TV+Brasil+neste+s%C3%A1bado%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Agora+Litoral+%C2%B7+2026-12-05+20%3A47+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.dfsoberano.com.br%2Fnoticia%2F14472%2Fbrasilia%2Frio-em-pauta%2Ftrem-do-samba-tera-transmissao-ao-vivo-neste-sabado.html%0Ahttps%3A%2F%2Fwww.bra1.com.br%2Fgeral%2Fid-739025%2Ftrem_do_samba_completa_31_anos_e_passa_pelo_rio_de_janeiro_neste_sabado_com_transmissao_ao_vivo%0Ahttps%3A%2F%2Fagenciabrasil.ebc.com.br%2Fcultura%2Fnoticia%2F2026-12%2Ftv-brasil-transmite-ao-vivo-31a-edicao-do-trem-do-samba-neste-sabado",
        "furo": {
-        "semPortalHa": "47 h 18"
+        "semPortalHa": "44 h 01"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 2 (lugar: oswaldo cruz)",
@@ -1284,7 +1327,7 @@
        "dominio": "agoralitoral.com.br",
        "publicado": "2026-12-05T20:47",
        "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 5,
+       "fontes": 4,
        "confirmado": true,
        "quente": false,
        "regiao": "rj",
@@ -1301,11 +1344,6 @@
          "veiculo": "bra1.com.br",
          "titulo": "Trem do Samba completa 31 anos e passa pelo Rio de Janeiro neste sábado com transmissão ao vivo",
          "link": "https://www.bra1.com.br/geral/id-739025/trem_do_samba_completa_31_anos_e_passa_pelo_rio_de_janeiro_neste_sabado_com_transmissao_ao_vivo"
-        },
-        {
-         "veiculo": "WebTV Paracatu",
-         "titulo": "TV Brasil transmite ao vivo, neste sábado, a 31ª edição do Trem do Samba, do Rio",
-         "link": "https://www.webtvparacatu.com.br/noticias/tv-brasil-transmite-ao-vivo-neste-sabado-a-31-edicao-do-trem-do-samba-do-rio"
         },
         {
          "veiculo": "agenciabrasil.ebc.com.br",
@@ -1382,7 +1420,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=34&faixa=opcional&titulo=Minist%C3%A9rio+P%C3%BAblico+processa+escola+de+samba+por+suposta+discrimina%C3%A7%C3%A3o+religiosa+em+desfile+de+2026&noticia=https%3A%2F%2Fregiaonoroeste.com%2Fministerio-publico-processa-escola-de-samba-por-suposta-discriminacao-religiosa-em-desfile-de-2026%2F&texto=Minist%C3%A9rio+P%C3%BAblico+processa+escola+de+samba+por+suposta+discrimina%C3%A7%C3%A3o+religiosa+em+desfile+de+2026%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Regi%C3%A3o+Noroeste+%C2%B7+2026-12-05+11%3A14+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fportalvv8.com.br%2Fnoticia%2F89450%2Fministerio-publico-do-rio-de-janeiro-pede-indenizacao-de-escola-de-samba-por-desfile-com-tematica-religiosa%0Ahttp%3A%2F%2Fguiame.com.br%2Fgospel%2Fnoticias%2Fmp-processa-escola-de-samba-por-discriminacao-religiosa-apos-debochar-de-evangelicos.html",
        "furo": {
-        "semPortalHa": "47 h 54"
+        "semPortalHa": "47 h 58"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 1; parágrafo 3",
@@ -1433,7 +1471,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=28&faixa=opcional&titulo=INTOLER%C3%82NCIA+RELIGIOSA%3A+MP+COBRA+R%24+2%2C15+MILH%C3%95ES+DE+ESCOLA+DE+SAMBA+POR+ATAQUE+A+EVANG%C3%89LICOS&noticia=https%3A%2F%2Fdiario360.com.br%2F2026%2F12%2F06%2Fintolerancia-religiosa-mp-cobra-r-215-milhoes-de-escola-de-samba-por-ataque-a-evangelicos%2F&texto=INTOLER%C3%82NCIA+RELIGIOSA%3A+MP+COBRA+R%24+2%2C15+MILH%C3%95ES+DE+ESCOLA+DE+SAMBA+POR+ATAQUE+A+EVANG%C3%89LICOS%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Di%C3%A1rio+360+Not%C3%ADcias+%C2%B7+2026-12-06+09%3A33+%28Bras%C3%ADlia%29&links=https%3A%2F%2Frevistaoeste.com%2Fbrasil%2Fmp-cobra-r-215-milhoes-de-escola-de-samba-por-ala-sobre-evangelicos%2F%0Ahttps%3A%2F%2Fwww.contrafatos.com.br%2Fmp-cobra-r-215-milhoes-de-uma-escola-de-samba-por-ala-sobre-evangelicos-por-que%2F",
        "furo": {
-        "semPortalHa": "37 h 03"
+        "semPortalHa": "37 h 07"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (RSS do veículo): descrição da página",
@@ -1719,7 +1757,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "18 h 03"
+        "semPortalHa": "18 h 07"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
@@ -1750,7 +1788,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "22 h 34"
+        "semPortalHa": "22 h 38"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 1 (lugar: sapucai)",
@@ -1786,7 +1824,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "4 h 06"
+        "semPortalHa": "4 h 10"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "título/resumo: título; resumo",
@@ -1817,7 +1855,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "6 h 07"
+        "semPortalHa": "6 h 11"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (1 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -1849,7 +1887,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 03"
+        "semPortalHa": "1 h 07"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -1880,7 +1918,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 36"
+        "semPortalHa": "1 h 40"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -1902,64 +1940,6 @@
       }
      ],
      "itens": [
-      {
-       "primeiroANoticiar": {
-        "veiculo": "O Universo da TV",
-        "hora": "22:13"
-       },
-       "id": "43a423191128",
-       "pot": {
-        "nota": 50,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "50% · opcional",
-        "motivo": "notícia de 1.5 dia(s) atrás · veículo grande (Globo) · 11 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=11&nota=50&faixa=opcional&titulo=Viviane+Ara%C3%BAjo+promove+encontro+com+Samuel+L.+Jackson+ao+som+de+samba+no+Beco+do+Batman&noticia=https%3A%2F%2Fbh24horas.com.br%2Fentretenimento%2Fviviane-araujo-promove-encontro-com-samuel-l-jackson-ao-som-de-samba-no-beco-do-batman%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dviviane-araujo-promove-encontro-com-samuel-l-jackson-ao-som-de-samba-no-beco-do-batman&texto=Viviane+Ara%C3%BAjo+promove+encontro+com+Samuel+L.+Jackson+ao+som+de+samba+no+Beco+do+Batman%0ALocal%3A+Belo+Horizonte%2C+MG%0AVe%C3%ADculo%3A+BH+24+Horas+%C2%B7+2026-12-06+20%3A01+%28Bras%C3%ADlia%29&links=https%3A%2F%2Ftvsimbrasil.com.br%2Fsp%2Fsao-paulo%2Fpop%2Fnoticia%2F2026%2F12%2F07%2Fsamuel-jackson-samba-viviane-araujo-sp%0Ahttps%3A%2F%2Fwww.jwave.com.br%2F2026%2F12%2Fccxp26-samuel-l-jackson-visita-beco-do-batman-e-participa-de-roda-de-samba-em-sao-paulo%2F%0Ahttps%3A%2F%2Frevistaquem.globo.com%2Feventos%2Fcarnaval%2Fnoticia%2F2026%2F12%2Fno-brasil-samuel-l-jackson-samba-com-viviane-araujo-amei-demais-assista.ghtml",
-       "furo": {
-        "antes": "19 h 28",
-        "portal": "Globo",
-        "jornalAntes": "17 h 28"
-       },
-       "local": "Belo Horizonte, MG",
-       "localComo": "título/resumo: resumo",
-       "titulo": "Viviane Araújo promove encontro com Samuel L. Jackson ao som de samba no Beco do Batman",
-       "link": "https://bh24horas.com.br/entretenimento/viviane-araujo-promove-encontro-com-samuel-l-jackson-ao-som-de-samba-no-beco-do-batman/?utm_source=rss&utm_medium=rss&utm_campaign=viviane-araujo-promove-encontro-com-samuel-l-jackson-ao-som-de-samba-no-beco-do-batman",
-       "veiculo": "BH 24 Horas",
-       "dominio": "bh24horas.com.br",
-       "publicado": "2026-12-06T20:01",
-       "primeiroVisto": "2026-12-06T00:13",
-       "fontes": 11,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "br",
-       "regiaoMotivo": "cidade: título/resumo: resumo",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "NaTelinha",
-         "titulo": "Samuel L. Jackson cai no samba com Viviane Araújo em São Paulo",
-         "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWWo1ZGlLQW9RYXVQQ0ZvYS1kdVRjWVdqeWZIckZRWDdYcWVpSWExeWVyZWdNaFFFSld5b1hRcC1rNDliQzFJY01HQVcwcWRJa3cwSXZWNktCeHgxclJ3RUxndWRQNUhDU2wyeGdoWGxqd3c0QlJhSVhfQWJTS1h3cUhlRnF4SV9uNjBZUE5zekczTjl4aXg1REdBWFlnTzY1VEk4Yy1wQXlNRVJibjdsUmJScjNvNGYzRVhzONIBwgFBVV95cUxPLXp5QlFvQ2FER1NnOGlIMVR4MHFTRkhIczZLZzNDa05BaDVVNEZMQk9XQklXblRtQjdDOW16R0lONnFOZUVhLXdrMU5NLVV0Y0N6X2xFQjFZcTZrUnhCMUxJMDVlSTBsTlB4MFE4M01TVXMweUNQNHREaGVNYkFjM2dXSXFyb2VZUld6QzVERWlnUU9SYTNVMTliRXF1S3dfSGFUYmJzRmx2SUNHeXZmZnkybHZ2MUFRd0FGX1hiMm5xdw?oc=5"
-        },
-        {
-         "veiculo": "TV Sim Brasil",
-         "titulo": "Samuel L. Jackson cai no samba com Viviane Araújo em SP",
-         "link": "https://tvsimbrasil.com.br/sp/sao-paulo/pop/noticia/2026/12/07/samuel-jackson-samba-viviane-araujo-sp"
-        },
-        {
-         "veiculo": "jwave.com.br",
-         "titulo": "CCXP26 | Samuel L. Jackson visita Beco do Batman e participa de roda de samba em São Paulo",
-         "link": "https://www.jwave.com.br/2026/12/ccxp26-samuel-l-jackson-visita-beco-do-batman-e-participa-de-roda-de-samba-em-sao-paulo/"
-        },
-        {
-         "veiculo": "Globo",
-         "titulo": "No Brasil, Samuel L. Jackson confere samba no pé de Viviane Araujo",
-         "link": "https://revistaquem.globo.com/eventos/carnaval/noticia/2026/12/no-brasil-samuel-l-jackson-samba-com-viviane-araujo-amei-demais-assista.ghtml"
-        }
-       ],
-       "via": "Google Notícias: samba em SP"
-      },
       {
        "primeiroANoticiar": {
         "veiculo": "O GLOBO",
@@ -2098,7 +2078,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "24 h 35"
+        "semPortalHa": "24 h 39"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "título/resumo: resumo",
@@ -2129,7 +2109,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "26 h 24"
+        "semPortalHa": "26 h 28"
        },
        "local": "Manaus, AM",
        "localComo": "título/resumo: título; resumo",
@@ -2160,7 +2140,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "31 h 03"
+        "semPortalHa": "31 h 07"
        },
        "local": "Passo Fundo, RS",
        "localComo": "título/resumo: título; resumo",
@@ -2191,7 +2171,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "31 h 08"
+        "semPortalHa": "31 h 12"
        },
        "local": "Espírito Santo, RN",
        "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 9",
@@ -2222,7 +2202,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "44 h 31"
+        "semPortalHa": "44 h 35"
        },
        "local": "Novo Hamburgo, RS",
        "localComo": "título/resumo: título; resumo",
@@ -2253,7 +2233,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "21 h 08"
+        "semPortalHa": "21 h 12"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "mesmo fato em em.com.br (achado no Bing Notícias): parágrafo 1; parágrafo 3",
@@ -2310,7 +2290,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "44 h 08"
+        "semPortalHa": "44 h 12"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -2400,6 +2380,38 @@
        "linkDireto": true,
        "tambemEm": [],
        "via": "Google Notícias: artistas anunciam"
+      },
+      {
+       "id": "53251fe20f9f",
+       "pot": {
+        "nota": 19,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 19% provisória · opcional",
+        "motivo": "saiu há 14 h · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "furo": {
+        "semPortalHa": "14 h 07"
+       },
+       "local": "cidade não identificada",
+       "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
+       "titulo": "Barreiras terá noite de samba, dança e artes visuais",
+       "link": "https://falabarreiras.com/entretenimento/musica/barreiras-tera-noite-de-samba-danca-e-artes-visuais/",
+       "veiculo": "Fala Oeste",
+       "dominio": "falabarreiras.com",
+       "publicado": "2026-12-06T21:04",
+       "primeiroVisto": "2026-12-06T21:05",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "br",
+       "regiaoMotivo": "sem local no texto, padrão Brasil",
+       "localIncerto": true,
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: samba de mesa"
       }
      ]
     },
@@ -2417,7 +2429,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "9 h 01"
+        "semPortalHa": "9 h 05"
        },
        "local": "Japão (cidade não citada)",
        "localComo": "título escrito em japonês (cidade não citada)",
@@ -2495,7 +2507,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "27 h 49"
+        "semPortalHa": "27 h 53"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (1 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -2518,6 +2530,39 @@
        "via": "Google Notícias: samba (EUA)"
       },
       {
+       "id": "d93a15fd06d0",
+       "pot": {
+        "nota": 19,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 19% provisória · opcional",
+        "motivo": "saiu há 13 h · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "furo": {
+        "semPortalHa": "13 h 12"
+       },
+       "local": "Japão (cidade não citada)",
+       "localComo": "título escrito em japonês (cidade não citada)",
+       "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
+       "titulo": "Divulgação de atrações com grande reunião de personagens locais: Gunma-chan apresenta samba em Maebashi",
+       "tituloOriginal": "ご当地キャラ大集合で魅力ＰＲ ぐんまちゃんがサンバ披露、前橋",
+       "traduzido": "traduzido do japonês",
+       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95aTNjMl9aaXBmMEppMXNKMk8xRlg5X09jRW1SRHR6d3doNDJCd2hQVGstcUxVZFhGTFpvMFJBdVRjQ2N5clZZQlR1LTJkWFZsRFBxMmlSQWpHd3ZITlJNMFNCNA?oc=5",
+       "veiculo": "山陽新聞",
+       "dominio": "sanyonews.jp",
+       "publicado": "2026-12-06T21:59",
+       "primeiroVisto": "2026-12-02T05:49",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "int",
+       "regiaoMotivo": "Internacional: texto em japonês; Internacional: busca samba (Japão)",
+       "categoria": "Música",
+       "tambemEm": [],
+       "via": "Google Notícias: samba (Japão)"
+      },
+      {
        "id": "057f53a017b7",
        "pot": {
         "nota": 16,
@@ -2528,7 +2573,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "26 h 39"
+        "semPortalHa": "26 h 43"
        },
        "local": "Tóquio, Japão",
        "localComo": "título/resumo: título (浅草); resumo (浅草)",
@@ -2570,7 +2615,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 32"
+        "semPortalHa": "1 h 36"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 2; parágrafo 4",
@@ -2588,38 +2633,10 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
+       "via": "Google Notícias: música lançamento"
       }
      ],
      "itens": [
-      {
-       "id": "951e67ac0a1e",
-       "pot": {
-        "nota": 32,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 32% provisória · opcional",
-        "motivo": "veículo grande (R7) · nota provisória: só 1 veículo até agora"
-       },
-       "emApuracao": true,
-       "local": "São Paulo, SP",
-       "localComo": "título/resumo: título; resumo",
-       "titulo": "Cantor de pagode é morto a tiros durante assalto na zona sul de São Paulo",
-       "link": "https://record.r7.com/balanco-geral-manha/video/cantor-de-pagode-e-morto-a-tiros-durante-assalto-na-zona-sul-de-sao-paulo-07122026/",
-       "veiculo": "R7",
-       "dominio": "record.r7.com",
-       "publicado": "2026-12-07T08:07",
-       "primeiroVisto": "2026-12-07T08:21",
-       "fontes": 1,
-       "confirmado": false,
-       "quente": false,
-       "regiao": "sp",
-       "regiaoMotivo": "cidade: título/resumo: título; resumo",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
-      },
       {
        "id": "c541a284636b",
        "pot": {
@@ -2631,7 +2648,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "33 h 38"
+        "semPortalHa": "33 h 42"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 5; parágrafo 6",
@@ -2649,7 +2666,7 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
+       "via": "Google Notícias: pagode no RJ"
       },
       {
        "id": "f2ef8bf3083f",
@@ -2662,7 +2679,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "43 h 51"
+        "semPortalHa": "43 h 55"
        },
        "local": "Avaré, SP",
        "localComo": "título/resumo: título; resumo",
@@ -2688,87 +2705,6 @@
      "nome": "RJ",
      "quentes": [],
      "itens": [
-      {
-       "primeiroANoticiar": {
-        "veiculo": "Purepeople",
-        "hora": "19:48"
-       },
-       "id": "4f9870b2332f",
-       "pot": {
-        "nota": 40,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "40% · opcional",
-        "motivo": "saiu há 15 h · 2 veículos · pessoa famosa: Vini Jr"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=40&faixa=opcional&titulo=Constrangimento%3F+Rea%C3%A7%C3%A3o+de+Cesar+Ramos+ao+ver+Virg%C3%ADnia+dan%C3%A7ando+o+pagode+do+bodysplash+de+vanilla+faz+web+lembrar+Vini+Jr.%3A+%27Vergonha+alheia%27&noticia=https%3A%2F%2Fwww.msn.com%2Fpt-br%2Fentretenimento%2Fcelebridades%2Fconstrangomento-rea%25C3%25A7%25C3%25A3o-de-cesar-ramos-ao-ver-virg%25C3%25ADnia-dan%25C3%25A7ando-o-pagode-do-bodysplash-de-vanilla-faz-web-lembrar-vini-jr-vergonha-alheia%2Far-AA2iZ2yI&texto=Constrangimento%3F+Rea%C3%A7%C3%A3o+de+Cesar+Ramos+ao+ver+Virg%C3%ADnia+dan%C3%A7ando+o+pagode+do+bodysplash+de+vanilla+faz+web+lembrar+Vini+Jr.%3A+%27Vergonha+alheia%27%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+msn.com+%C2%B7+2026-12-07+09%3A21+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.purepeople.com.br%2Fnoticia%2Freacao-de-cesar-ramos-ao-ver-virginia-dancando-o-pagode-do-bodysplash-de-vanilla-faz-web-lembrar-vini-jr-video_a427233%2F1",
-       "local": "Rio de Janeiro, RJ",
-       "localComo": "título/resumo: título (lugar: ramos); resumo (lugar: ramos)",
-       "titulo": "Constrangimento? Reação de Cesar Ramos ao ver Virgínia dançando o pagode do bodysplash de vanilla faz web lembrar Vini Jr.: 'Vergonha alheia'",
-       "link": "https://www.msn.com/pt-br/entretenimento/celebridades/constrangomento-rea%C3%A7%C3%A3o-de-cesar-ramos-ao-ver-virg%C3%ADnia-dan%C3%A7ando-o-pagode-do-bodysplash-de-vanilla-faz-web-lembrar-vini-jr-vergonha-alheia/ar-AA2iZ2yI",
-       "veiculo": "msn.com",
-       "dominio": "msn.com",
-       "publicado": "2026-12-07T09:21",
-       "primeiroVisto": "2026-12-06T21:41",
-       "fontes": 2,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "rj",
-       "regiaoMotivo": "cidade: título/resumo: título (lugar: ramos); resumo (lugar: ramos)",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Purepeople",
-         "titulo": "Constrangomento? Reação de Cesar Ramos ao ver Virgínia dançando o pagode do bodysplash de vanilla faz web lembrar Vini Jr.: 'Vergonha alheia'",
-         "link": "https://www.purepeople.com.br/noticia/reacao-de-cesar-ramos-ao-ver-virginia-dancando-o-pagode-do-bodysplash-de-vanilla-faz-web-lembrar-vini-jr-video_a427233/1"
-        }
-       ],
-       "via": "Google Notícias: pagode em SP"
-      },
-      {
-       "primeiroANoticiar": {
-        "veiculo": "Conexão POP",
-        "hora": "17:09"
-       },
-       "id": "42be711070c6",
-       "pot": {
-        "nota": 59,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "59% · opcional",
-        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (VEJA) · 2 veículos · tema: álbum"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=59&faixa=opcional&titulo=Ferrugem+n%C3%A3o+desaponta+em+%C3%A1lbum+em+homenagem+a+Alcione&noticia=https%3A%2F%2Fveja.abril.com.br%2Fcultura%2Fferrugem-nao-desaponta-em-album-em-homenagem-a-alcione%2F&texto=Ferrugem+n%C3%A3o+desaponta+em+%C3%A1lbum+em+homenagem+a+Alcione%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+VEJA+%C2%B7+2026-12-06+12%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fconexaopop.com.br%2Fferrugem-legado-alcione-spotify-top-200-recorde%2F",
-       "furo": {
-        "antes": "18 h 50",
-        "portal": "VEJA",
-        "jornalAntes": "3 h 55"
-       },
-       "local": "Rio de Janeiro, RJ",
-       "localComo": "mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
-       "titulo": "Ferrugem não desaponta em álbum em homenagem a Alcione",
-       "link": "https://veja.abril.com.br/cultura/ferrugem-nao-desaponta-em-album-em-homenagem-a-alcione/",
-       "veiculo": "VEJA",
-       "dominio": "veja.abril.com.br",
-       "publicado": "2026-12-06T12:00",
-       "primeiroVisto": "2026-12-06T08:04",
-       "fontes": 2,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "rj",
-       "regiaoMotivo": "cidade: mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Conexão POP",
-         "titulo": "Ferrugem tem a melhor estreia da carreira no Spotify com \"Legado\", álbum em homenagem a Alcione",
-         "link": "https://conexaopop.com.br/ferrugem-legado-alcione-spotify-top-200-recorde/"
-        }
-       ],
-       "via": "Google Notícias: artistas anunciam"
-      },
       {
        "primeiroANoticiar": {
         "veiculo": "Canal Tadeu Ramos",
@@ -2813,6 +2749,62 @@
        "via": "Google Notícias: música lançamento"
       },
       {
+       "id": "fa97e1bb8f13",
+       "pot": {
+        "nota": 34,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 34% provisória · opcional",
+        "motivo": "saiu há 15 h · pessoa famosa: Vini Jr · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "local": "Rio de Janeiro, RJ",
+       "localComo": "título/resumo: título (lugar: ramos); resumo (lugar: ramos)",
+       "titulo": "Constrangomento? Reação de Cesar Ramos ao ver Virgínia dançando o pagode do bodysplash de vanilla faz web lembrar Vini Jr.: 'Vergonha alheia'",
+       "link": "https://www.purepeople.com.br/noticia/reacao-de-cesar-ramos-ao-ver-virginia-dancando-o-pagode-do-bodysplash-de-vanilla-faz-web-lembrar-vini-jr-video_a427233/1",
+       "veiculo": "Purepeople",
+       "dominio": "purepeople.com.br",
+       "publicado": "2026-12-06T19:48",
+       "primeiroVisto": "2026-12-06T21:41",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "rj",
+       "regiaoMotivo": "cidade: título/resumo: título (lugar: ramos); resumo (lugar: ramos)",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: pagode"
+      },
+      {
+       "id": "42be711070c6",
+       "pot": {
+        "nota": 56,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 56% provisória · opcional",
+        "motivo": "saiu há 23 h · veículo grande (VEJA) · tema: álbum · pessoa famosa: Alcione · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "local": "Rio de Janeiro, RJ",
+       "localComo": "mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
+       "titulo": "Ferrugem não desaponta em álbum em homenagem a Alcione",
+       "link": "https://veja.abril.com.br/cultura/ferrugem-nao-desaponta-em-album-em-homenagem-a-alcione/",
+       "veiculo": "VEJA",
+       "dominio": "veja.abril.com.br",
+       "publicado": "2026-12-06T12:00",
+       "primeiroVisto": "2026-12-06T08:04",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "rj",
+       "regiaoMotivo": "cidade: mesmo fato em g1.globo.com (achado no Bing Notícias): parágrafo 1 (com UF); descrição da página",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: artistas anunciam"
+      },
+      {
        "id": "3771e0342f7b",
        "pot": {
         "nota": 16,
@@ -2823,7 +2815,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "29 h 29"
+        "semPortalHa": "29 h 33"
        },
        "local": "Niterói, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -2855,7 +2847,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "19 h 45"
+        "semPortalHa": "19 h 49"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: qualistage); resumo (lugar: qualistage)",
@@ -2885,7 +2877,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "34 h 55"
+        "semPortalHa": "34 h 59"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -2924,7 +2916,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=61&faixa=opcional&titulo=O+Botic%C3%A1rio+surpreende+p%C3%BAblico+com+pocket+show+de+P%C3%A9ricles&noticia=https%3A%2F%2Fmuraldoparana.com.br%2Fo-boticario-surpreende-publico-com-pocket-show-de-pericles%2F&texto=O+Botic%C3%A1rio+surpreende+p%C3%BAblico+com+pocket+show+de+P%C3%A9ricles%0ALocal%3A+Curitiba%2C+PR%0AVe%C3%ADculo%3A+Mural+do+Paran%C3%A1+%C2%B7+2026-12-07+10%3A27+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fcuritibacult.com.br%2Fpresente-de-o-boticario-para-curitiba-show-de-pericles-emociona-multidao-na-rua-xv%2F%0Ahttps%3A%2F%2Fhojepr.com%2Fo-boticario-surpreende-com-show-de-pericles-na-inauguracao-de-suas-atracoes-de-natal%2F",
        "furo": {
-        "semPortalHa": "45 h 08"
+        "semPortalHa": "45 h 12"
        },
        "local": "Curitiba, PR",
        "localComo": "matéria (RSS do veículo): parágrafo 1",
@@ -2971,7 +2963,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "26 min"
+        "semPortalHa": "30 min"
        },
        "local": "Caparaó, MG",
        "localComo": "matéria (RSS do veículo): parágrafo 1",
@@ -3002,7 +2994,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "49 min"
+        "semPortalHa": "53 min"
        },
        "local": "Porto Alegre, RS",
        "localComo": "matéria (RSS do veículo): parágrafo 2; parágrafo 4",
@@ -3033,7 +3025,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "4 h 08"
+        "semPortalHa": "4 h 12"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "título/resumo: título; resumo",
@@ -3064,7 +3056,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 49"
+        "semPortalHa": "1 h 53"
        },
        "local": "Goiânia, GO",
        "localComo": "título/resumo: título; resumo",
@@ -3094,7 +3086,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "6 h 08"
+        "semPortalHa": "6 h 12"
        },
        "local": "Mato Grosso do Sul (estado; cidade não citada)",
        "localComo": "estado citado no texto: \"em MS\"",
@@ -3113,38 +3105,6 @@
        "categoria": "Música",
        "tambemEm": [],
        "via": "Google Notícias: artistas anunciam"
-      },
-      {
-       "id": "16ed5b77f0a9",
-       "pot": {
-        "nota": 49,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 49% provisória · opcional",
-        "motivo": "tema: briga · pessoa famosa: Belo · nota provisória: só 1 veículo até agora"
-       },
-       "emApuracao": true,
-       "furo": {
-        "semPortalHa": "1 h 08"
-       },
-       "local": "Nacional (sem cidade)",
-       "semCidadeMotivo": "matéria lida (2 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
-       "titulo": "Belo e Rodriguinho revelam motivo de briga que os deixou 15 anos sem se falar",
-       "link": "https://www.marciapiovesan.com.br/famosos/belo-e-rodriguinho-revelam-motivo-de-briga-que-os-deixou-15-anos-sem-se-falar.phtml",
-       "veiculo": "Portal Márcia Piovesan",
-       "dominio": "marciapiovesan.com.br",
-       "publicado": "2026-12-07T09:59",
-       "primeiroVisto": "2026-12-07T10:05",
-       "fontes": 1,
-       "confirmado": false,
-       "quente": true,
-       "regiao": "br",
-       "regiaoMotivo": "sem local no texto, padrão Brasil (SP: busca pagode em SP)",
-       "localIncerto": true,
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
       }
      ],
      "itens": [
@@ -3206,7 +3166,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "14 h 10"
+        "semPortalHa": "14 h 14"
        },
        "local": "Confins, MG",
        "localComo": "título/resumo: título; resumo",
@@ -3237,7 +3197,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "19 h 23"
+        "semPortalHa": "19 h 27"
        },
        "local": "Guarapari, ES",
        "localComo": "título/resumo: título; resumo",
@@ -3268,7 +3228,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "26 h 35"
+        "semPortalHa": "26 h 39"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "título/resumo: título; resumo",
@@ -3299,7 +3259,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "33 h 34"
+        "semPortalHa": "33 h 38"
        },
        "local": "Manaus, AM",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 2",
@@ -3330,7 +3290,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "33 h 53"
+        "semPortalHa": "33 h 57"
        },
        "local": "Fortaleza, CE",
        "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 2",
@@ -3348,7 +3308,7 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
+       "via": "Google Notícias: pagode no RJ"
       },
       {
        "id": "a54b46cc2d07",
@@ -3361,7 +3321,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "47 h 44"
+        "semPortalHa": "47 h 48"
        },
        "local": "Manaus, AM",
        "localComo": "título/resumo: título; resumo",
@@ -3392,7 +3352,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 39"
+        "semPortalHa": "25 h 43"
        },
        "local": "Goiânia, GO",
        "localComo": "título/resumo: título; resumo",
@@ -3422,7 +3382,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "27 h 07"
+        "semPortalHa": "27 h 11"
        },
        "local": "Cuiabá, MT",
        "localComo": "título/resumo: título; resumo",
@@ -3439,7 +3399,7 @@
        "regiaoMotivo": "cidade: título/resumo: título; resumo",
        "categoria": "Música",
        "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
+       "via": "Google Notícias: pagode no RJ"
       },
       {
        "id": "fe0c3ebfb911",
@@ -3452,7 +3412,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "47 h 08"
+        "semPortalHa": "47 h 12"
        },
        "local": "Belo Horizonte, MG",
        "localComo": "título/resumo: título; resumo",
@@ -3482,7 +3442,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "14 h 45"
+        "semPortalHa": "14 h 49"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (6 parágrafos, Bing Notícias (título exato)), nenhuma cidade citada no texto",
@@ -3510,7 +3470,7 @@
         "faixa": "opcional",
         "provisoria": true,
         "rotulo": "⏳ 26% provisória · opcional",
-        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (R7) · nota provisória: só 1 veículo até agora"
+        "motivo": "notícia de 1.8 dia(s) atrás · veículo grande (R7) · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "local": "Nacional (sem cidade)",
@@ -3543,7 +3503,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "46 h 19"
+        "semPortalHa": "46 h 23"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (1 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -3603,7 +3563,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "21 h 08"
+        "semPortalHa": "21 h 12"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -3617,11 +3577,11 @@
        "confirmado": false,
        "quente": false,
        "regiao": "br",
-       "regiaoMotivo": "sem local no texto, padrão Brasil (SP: busca pagode em SP)",
+       "regiaoMotivo": "sem local no texto, padrão Brasil",
        "localIncerto": true,
        "categoria": "Música",
        "tambemEm": [],
-       "via": "Google Notícias: pagode em SP"
+       "via": "Google Notícias: artistas anunciam"
       }
      ]
     },
@@ -3640,7 +3600,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "43 h 44"
+        "semPortalHa": "43 h 48"
        },
        "local": "Angola (cidade não citada)",
        "localComo": "matéria (página inicial do veículo): país citado \"angola\", cidade não citada",
@@ -3688,7 +3648,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Lollapalooza+Brasil+2027+abre+vendas+do+Lolla+Transfer%3B+confira+os+pontos+de+embarque&noticia=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F07%2Flollapalooza-2027-abre-vendas-lolla-transfer%2F&texto=Lollapalooza+Brasil+2027+abre+vendas+do+Lolla+Transfer%3B+confira+os+pontos+de+embarque%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Tenho+Mais+Discos+Que+Amigos+%C2%B7+2026-12-07+10%3A55+%28Bras%C3%ADlia%29%0AServi%C3%A7o+oficial+do+festival+ter%C3%A1+trajeto+direto+e+desembarque+dentro+do+Aut%C3%B3dromo+de+Interlagos+O+post+Lollapalooza+Brasil+2027+abre+vendas+do+Lolla+Transfer%3B+confira+os+pontos+de+embarque+apareceu+primeiro+em+TMDQA%21+.&links=https%3A%2F%2Fconexaopop.com.br%2Flollapalooza-brasil-2027-lolla-transfer-onibus-oficial%2F",
        "djf": "festival: Lollapalooza Brasil",
        "furo": {
-        "semPortalHa": "42 h 15"
+        "semPortalHa": "42 h 19"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (link direto): parágrafo 1; parágrafo 4 (lugar: barra funda)",
@@ -3727,9 +3687,9 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "50% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Estadão) · 30 veículos"
+        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Estadão) · 29 veículos"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=28&nota=50&faixa=opcional&titulo=Gorillaz+se+apresenta+no+Primavera+Sound+S%C3%A3o+Paulo&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMikwFBVV95cUxNWjZiQWc0TW9BU1BMQ1hrZDNRbGlrMEw2VlVtMGF0ODdhcFBIS0p2N3lLT2JqbmtqSVdpdVlxWTRtN3NsRWx2VU9MOHF0Qnk4Nm9maXJieUl5YkZjV29qeE9oUm5DVGprS0J1WTZsd1luQzVqVnprampnMC1yUkZSNEdvV0QxRTByNFoxYi1ock9NcmM%3Foc%3D5&texto=Gorillaz+se+apresenta+no+Primavera+Sound+S%C3%A3o+Paulo%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Estad%C3%A3o+%C2%B7+2026-12-07+11%3A02+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F07%2Fprimavera-sound-sp-fecha-com-gorillaz-hipnotico-estreia-de-yung-lean-e-festa-sob-forte-chuva.ghtml%0Ahttps%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F06%2Fgorillaz-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Fthe-strokes-primavera-sound-setlist%2F",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=27&nota=50&faixa=opcional&titulo=Gorillaz+se+apresenta+no+Primavera+Sound+S%C3%A3o+Paulo&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMikwFBVV95cUxNWjZiQWc0TW9BU1BMQ1hrZDNRbGlrMEw2VlVtMGF0ODdhcFBIS0p2N3lLT2JqbmtqSVdpdVlxWTRtN3NsRWx2VU9MOHF0Qnk4Nm9maXJieUl5YkZjV29qeE9oUm5DVGprS0J1WTZsd1luQzVqVnprampnMC1yUkZSNEdvV0QxRTByNFoxYi1ock9NcmM%3Foc%3D5&texto=Gorillaz+se+apresenta+no+Primavera+Sound+S%C3%A3o+Paulo%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Estad%C3%A3o+%C2%B7+2026-12-07+11%3A02+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F07%2Fprimavera-sound-sp-fecha-com-gorillaz-hipnotico-estreia-de-yung-lean-e-festa-sob-forte-chuva.ghtml%0Ahttps%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F06%2Fgorillaz-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Fthe-strokes-primavera-sound-setlist%2F",
        "djf": "festival: Primavera Sound São Paulo",
        "furo": {
         "antes": "3 h 59",
@@ -3748,7 +3708,7 @@
        "dominio": "estadao.com.br",
        "publicado": "2026-12-07T11:02",
        "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 28,
+       "fontes": 27,
        "confirmado": true,
        "quente": false,
        "regiao": "sp",
@@ -3793,9 +3753,9 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "62% · opcional",
-        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (Globo) · 23 veículos · tema: festival"
+        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (Globo) · 22 veículos · tema: festival"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=22&nota=62&faixa=opcional&titulo=Primavera+Sound+2026%3A+confira+os+destaques+do+2%C2%BA+dia+do+festival&noticia=https%3A%2F%2Ftracklist.com.br%2Fprimavera-sound-2026-confira-os-destaques-do-2o-dia-do-festival%2F&texto=Primavera+Sound+2026%3A+confira+os+destaques+do+2%C2%BA+dia+do+festival%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Tracklist+%C2%B7+2026-12-06+23%3A50+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2C5e403f6bd0e7cdf68f7ac0a7a6991b49kc81f3f6.html%0Ahttps%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fgorillaz-faz-show-magistral-e-encerra-primavera-sound-2026-debaixo-de-muita-chuva%2Cba4311163135901b43fdf89360bd33af3ry7welq.html",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=21&nota=62&faixa=opcional&titulo=Primavera+Sound+2026%3A+confira+os+destaques+do+2%C2%BA+dia+do+festival&noticia=https%3A%2F%2Ftracklist.com.br%2Fprimavera-sound-2026-confira-os-destaques-do-2o-dia-do-festival%2F&texto=Primavera+Sound+2026%3A+confira+os+destaques+do+2%C2%BA+dia+do+festival%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Tracklist+%C2%B7+2026-12-06+23%3A50+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2C5e403f6bd0e7cdf68f7ac0a7a6991b49kc81f3f6.html%0Ahttps%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fgorillaz-faz-show-magistral-e-encerra-primavera-sound-2026-debaixo-de-muita-chuva%2Cba4311163135901b43fdf89360bd33af3ry7welq.html",
        "djf": "festival: Primavera Sound",
        "furo": {
         "antes": "51 min",
@@ -3810,7 +3770,7 @@
        "dominio": "tracklist.com.br",
        "publicado": "2026-12-06T23:50",
        "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 22,
+       "fontes": 21,
        "confirmado": true,
        "quente": false,
        "regiao": "sp",
@@ -3919,7 +3879,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=13&nota=50&faixa=opcional&titulo=The+Strokes+no+Primavera+Sound%3A+nostalgia+com+f%C3%B4lego+novo&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMid0FVX3lxTE1UVndGWW96eGNjTlRyV25UWUtqdm5IZVFSdHBWcVd0RC1xeEZ1SkNWbVhfOUhMbUhyRlJuMmxwNmZBb25CZ1M2MDA0YmtPZnVaRGpTZW5DVUdpa3FqVFV4N1F4bVdmM3kwNjNGTUREdzNGOVdlbFVj%3Foc%3D5&texto=The+Strokes+no+Primavera+Sound%3A+nostalgia+com+f%C3%B4lego+novo%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Billboard+Brasil+%C2%B7+2026-12-06+17%3A28+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Fthe-strokes-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Fwww.wikimetal.com.br%2Fthe-strokes-primavera-sound-sao-paulo-2026%2F",
        "djf": "festival: Primavera Sound",
        "furo": {
-        "antes": "1 h 53",
+        "antes": "36 min",
         "portal": "Terra",
         "jornalAntes": "71 h 27"
        },
@@ -4030,65 +3990,6 @@
       {
        "primeiroANoticiar": {
         "veiculo": "Tenho Mais Discos Que Amigos",
-        "hora": "17:16"
-       },
-       "id": "c5052aa1e787",
-       "pot": {
-        "nota": 50,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "50% · opcional",
-        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (UOL) · 10 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=9&nota=50&faixa=opcional&titulo=Lily+Allen+transforma+DR+em+espet%C3%A1culo+no+Primavera+Sound+SP&noticia=https%3A%2F%2Fwww.uol.com.br%2Ftoca%2Fnoticias%2F2026%2F12%2F05%2Flily-allen-transforma-dr-em-espetaculo-no-primavera-sound-sp.ghtm&texto=Lily+Allen+transforma+DR+em+espet%C3%A1culo+no+Primavera+Sound+SP%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+UOL+%C2%B7+2026-12-05+22%3A38+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Flily-allen-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Ftracklist.com.br%2Fgorillaz-encerra-primavera-sound-2026-com-show-interativo-e-espetaculo-visual%2F",
-       "djf": "festival: Primavera Sound",
-       "furo": {
-        "antes": "51 min",
-        "portal": "Gshow",
-        "jornalAntes": "70 h 26"
-       },
-       "local": "São Paulo, SP",
-       "localComo": "mesmo fato em Hit Channel: título/resumo: título; resumo",
-       "titulo": "Lily Allen transforma DR em espetáculo no Primavera Sound SP",
-       "link": "https://www.uol.com.br/toca/noticias/2026/12/05/lily-allen-transforma-dr-em-espetaculo-no-primavera-sound-sp.ghtm",
-       "veiculo": "UOL",
-       "dominio": "uol.com.br",
-       "publicado": "2026-12-05T22:38",
-       "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 9,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "sp",
-       "regiaoMotivo": "cidade herdada de Hit Channel",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Tenho Mais Discos Que Amigos",
-         "titulo": "Lily Allen no Primavera Sound São Paulo: veja o provável setlist do show",
-         "link": "https://www.tenhomaisdiscosqueamigos.com/2026/12/05/lily-allen-primavera-sound-setlist/"
-        },
-        {
-         "veiculo": "g1 Pop & Arte",
-         "titulo": "Primavera Sound SP 2026: 1º dia tem Strokes em boa forma, Lily Allen teatral e FKA Twigs alucinante",
-         "link": "https://g1.globo.com/pop-arte/musica/noticia/2026/12/06/primavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml"
-        },
-        {
-         "veiculo": "G1",
-         "titulo": "Primavera Sound SP 2026: 1º dia tem Strokes em boa forma, Lily Allen teatral e FKA Twigs alucinante",
-         "link": "https://g1.globo.com/pop-arte/musica/noticia/2026/12/06/primavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml"
-        },
-        {
-         "veiculo": "Rock On Board",
-         "titulo": "underscores transforma o Primavera Sound SP em pista eletrônica",
-         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYlJaQldXZm5UVDNQeW8wZjM2MzBGNmplX1NwZURaY0pSdWthUzBVckY0c29kVEY5VEZ4eEFmZ2xvLXZkRXBISWw3M3NXNHQ2dXZ1MHhjbG5OcV9VcEVFWlZ4aHJnNmdNWVFldjU3UW00VHA5Q196WGROZnRfNmk0N3Y1d002NERkN3Zxckoxc3NxVmNQZVVzcF95Y3l0VVIw?oc=5"
-        }
-       ],
-       "via": "Google Notícias: festivais 2"
-      },
-      {
-       "primeiroANoticiar": {
-        "veiculo": "Tenho Mais Discos Que Amigos",
         "hora": "00:37"
        },
        "id": "14c03e71304e",
@@ -4140,24 +4041,83 @@
          "link": "https://tvsimbrasil.com.br/sp/sao-paulo/pop/noticia/2026/12/07/gorillaz-fecha-primavera-sound-sp-chuva"
         },
         {
-         "veiculo": "UOL",
-         "titulo": "Gorillaz faz show familiar debaixo de chuva no Primavera Sound",
-         "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4wTElfRVhGUE11aUp4d2huU3dsdmRjWkZTdl84a1hQNzhvbU4xdE5ndFQ4UkRDam4waHNJak5fdmRxWXJuVnN6d2x4N0xtU2NpRjBsSWdnczlfOVdWR2lXSTIxLUp1Q2s?oc=5"
-        },
-        {
          "veiculo": "Portal IN - Pompeu Vasconcelos",
          "titulo": "Primavera Sound São Paulo: fotos do 1º dia",
          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUnBlT2doR3Bib2xYaWpsMDJVdDBuN2UwaG9jdzZ1Yzc4X1k4M3FlVzZMdk5vZDdHZllfYlF0akdXX1NBMDFIdWlmV3R0M0lLMk1DVnU2ZU5PUlk0endiYnE3aDlJUmxtblY5bmhtLUhlT19oMURBVG5HTGtRMUJ4VnljQjN0TmhHdEJWcTRrUU5XMHRxUkJNak8yeFFEQV8tQm5yVlNuMDZNVkNyS2Vocm9B?oc=5"
+        },
+        {
+         "veiculo": "UOL",
+         "titulo": "Gorillaz faz show familiar debaixo de chuva no Primavera Sound",
+         "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4wTElfRVhGUE11aUp4d2huU3dsdmRjWkZTdl84a1hQNzhvbU4xdE5ndFQ4UkRDam4waHNJak5fdmRxWXJuVnN6d2x4N0xtU2NpRjBsSWdnczlfOVdWR2lXSTIxLUp1Q2s?oc=5"
         }
        ],
        "via": "Google Notícias: festivais 4"
       },
       {
        "primeiroANoticiar": {
+        "veiculo": "Tenho Mais Discos Que Amigos",
+        "hora": "17:16"
+       },
+       "id": "e05bf01aae7f",
+       "pot": {
+        "nota": 62,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "62% · opcional",
+        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (Estadão) · 8 veículos · tema: show"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=7&nota=62&faixa=opcional&titulo=Lily+Allen+apresenta+o+show+%27West+End+Girl%27+no+Primavera+Sound&noticia=https%3A%2F%2Fwww.estadao.com.br%2Fcultura%2Fmusica%2Flily-allen-leva-integra-de-west-end-girl-no-primavera-sound-neste-sabado-5-confira-a-setlist%2F&texto=Lily+Allen+apresenta+o+show+%27West+End+Girl%27+no+Primavera+Sound%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Estad%C3%A3o+%C2%B7+2026-12-06+10%3A59+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Flily-allen-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Fwww.noize.com.br%2Fprimavera-sound-sao-paulo-cobertura-primeiro-dia",
+       "djf": "festival: Primavera Sound",
+       "furo": {
+        "antes": "51 min",
+        "portal": "Gshow",
+        "jornalAntes": "70 h 26"
+       },
+       "local": "São Paulo, SP",
+       "localComo": "mesmo fato em Hit Channel: título/resumo: título; resumo",
+       "titulo": "Lily Allen apresenta o show 'West End Girl' no Primavera Sound",
+       "link": "https://www.estadao.com.br/cultura/musica/lily-allen-leva-integra-de-west-end-girl-no-primavera-sound-neste-sabado-5-confira-a-setlist/",
+       "veiculo": "Estadão",
+       "dominio": "estadao.com.br",
+       "publicado": "2026-12-06T10:59",
+       "primeiroVisto": "2026-12-02T18:25",
+       "fontes": 7,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "sp",
+       "regiaoMotivo": "cidade herdada de Hit Channel",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [
+        {
+         "veiculo": "Tenho Mais Discos Que Amigos",
+         "titulo": "Lily Allen no Primavera Sound São Paulo: veja o provável setlist do show",
+         "link": "https://www.tenhomaisdiscosqueamigos.com/2026/12/05/lily-allen-primavera-sound-setlist/"
+        },
+        {
+         "veiculo": "g1 Pop & Arte",
+         "titulo": "Primavera Sound SP 2026: 1º dia tem Strokes em boa forma, Lily Allen teatral e FKA Twigs alucinante",
+         "link": "https://g1.globo.com/pop-arte/musica/noticia/2026/12/06/primavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml"
+        },
+        {
+         "veiculo": "G1",
+         "titulo": "Primavera Sound SP 2026: 1º dia tem Strokes em boa forma, Lily Allen teatral e FKA Twigs alucinante",
+         "link": "https://g1.globo.com/pop-arte/musica/noticia/2026/12/06/primavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml"
+        },
+        {
+         "veiculo": "NOIZE",
+         "titulo": "Primavera Sound 2026: como foi o primeiro dia com The Strokes e Lily Allen",
+         "link": "https://www.noize.com.br/primavera-sound-sao-paulo-cobertura-primeiro-dia"
+        }
+       ],
+       "via": "Google Notícias: festivais 2"
+      },
+      {
+       "primeiroANoticiar": {
         "veiculo": "Gshow",
         "hora": "16:51"
        },
-       "id": "f6007c4836db",
+       "id": "730c0e09a320",
        "pot": {
         "nota": 50,
         "faixa": "opcional",
@@ -4165,7 +4125,7 @@
         "rotulo": "50% · opcional",
         "motivo": "notícia de 1.8 dia(s) atrás · veículo grande (UOL) · 6 veículos"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=6&nota=50&faixa=opcional&titulo=Primavera+Sound+SP+conquista+com+novidades+e+nostalgias+no+primeiro+dia&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiwAFBVV95cUxPejY5bmRfc0htalV5LXdLdm1hNm9uNHE0T0lVbGpYZ29xSmFDS19ITFg5YzlLNnFYNldwYkNEelZ2Q3hnM2VqMlFldDdrOE9KcGU1QVc3djgxbkVoR1luYVU2bTdQS0tLUVpEcHpFOExDMmNDbnJLX2VmejNNc0J0NC12S2JfeFhGVXU4bmdVU1dxbFFRY0RhaUFZejBFMUVKcDhuUFJycnA4YmMyLTFSdEF6WnFKbVV5U0gxZHpiQmI%3Foc%3D5&texto=Primavera+Sound+SP+conquista+com+novidades+e+nostalgias+no+primeiro+dia%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+UOL+%C2%B7+2026-12-06+16%3A07+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2C5e403f6bd0e7cdf68f7ac0a7a6991b49kc81f3f6.html%0Ahttps%3A%2F%2Fmoodgate.com.br%2F2026%2F12%2F06%2Fprimavera-sound-sao-paulo-2026-primeiro-dia-strokes-fka-twigs-lily-allen%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dprimavera-sound-sao-paulo-2026-primeiro-dia-strokes-fka-twigs-lily-allen%0Ahttps%3A%2F%2Fwww.estadao.com.br%2Fcultura%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2F",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=6&nota=50&faixa=opcional&titulo=Primavera+Sound+SP+conquista+com+novidades+e+nostalgias+no+primeiro+dia&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMixgFBVV95cUxQMVFidGhnUkpwS0ozUFdZZTRzX2JMUHZGMHVMeHNXa3BpWk5lZGNhOE5RVHpxS0lxaTBKN2FGRkdlTDFjcTJTbHRwWWhBOXJSaDV0aHVuTjFJSm9vdVl6cHFvSGNENUxTeDZDbTh2eHY5S0xhNmVIMzVleHhSa3RmN3F3Z2hvTi01aW54RzVEcy1RR1hBNGR1ZDlaTzBDUHp0Z004QVExQ2RkcHJpMnV0OExLOXptbnZvdXRtSU1lMENEa3RZQ3c%3Foc%3D5&texto=Primavera+Sound+SP+conquista+com+novidades+e+nostalgias+no+primeiro+dia%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+UOL+%C2%B7+2026-12-06+16%3A07+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.terra.com.br%2Fdiversao%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2C5e403f6bd0e7cdf68f7ac0a7a6991b49kc81f3f6.html%0Ahttps%3A%2F%2Fmoodgate.com.br%2F2026%2F12%2F06%2Fprimavera-sound-sao-paulo-2026-primeiro-dia-strokes-fka-twigs-lily-allen%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dprimavera-sound-sao-paulo-2026-primeiro-dia-strokes-fka-twigs-lily-allen%0Ahttps%3A%2F%2Fwww.estadao.com.br%2Fcultura%2Fmusica%2Fprimavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques%2F",
        "djf": "festival: Primavera Sound",
        "furo": {
         "antes": "51 min",
@@ -4175,7 +4135,7 @@
        "local": "São Paulo, SP",
        "localComo": "mesmo fato em Estadão: título/resumo: título; resumo",
        "titulo": "Primavera Sound SP conquista com novidades e nostalgias no primeiro dia",
-       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPejY5bmRfc0htalV5LXdLdm1hNm9uNHE0T0lVbGpYZ29xSmFDS19ITFg5YzlLNnFYNldwYkNEelZ2Q3hnM2VqMlFldDdrOE9KcGU1QVc3djgxbkVoR1luYVU2bTdQS0tLUVpEcHpFOExDMmNDbnJLX2VmejNNc0J0NC12S2JfeFhGVXU4bmdVU1dxbFFRY0RhaUFZejBFMUVKcDhuUFJycnA4YmMyLTFSdEF6WnFKbVV5U0gxZHpiQmI?oc=5",
+       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMVFidGhnUkpwS0ozUFdZZTRzX2JMUHZGMHVMeHNXa3BpWk5lZGNhOE5RVHpxS0lxaTBKN2FGRkdlTDFjcTJTbHRwWWhBOXJSaDV0aHVuTjFJSm9vdVl6cHFvSGNENUxTeDZDbTh2eHY5S0xhNmVIMzVleHhSa3RmN3F3Z2hvTi01aW54RzVEcy1RR1hBNGR1ZDlaTzBDUHp0Z004QVExQ2RkcHJpMnV0OExLOXptbnZvdXRtSU1lMENEa3RZQ3c?oc=5",
        "veiculo": "UOL",
        "dominio": "uol.com.br",
        "publicado": "2026-12-06T16:07",
@@ -4207,9 +4167,71 @@
          "link": "https://www.estadao.com.br/cultura/musica/primavera-sound-ajusta-a-rota-acerta-e-conquista-publico-em-sua-volta-a-sao-paulo-veja-destaques/"
         },
         {
-         "veiculo": "NOIZE",
-         "titulo": "Primavera Sound 2026: como foi o primeiro dia com The Strokes e Lily Allen",
-         "link": "https://www.noize.com.br/primavera-sound-sao-paulo-cobertura-primeiro-dia"
+         "veiculo": "Gshow",
+         "titulo": "Primavera Sound: Cara Delevingne faz primeiro show no Brasil com look temático; veja fotos",
+         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdmR6YjMxS3pvUVJ2dXE1UFFxTm0ybm9NUldiTGtyMHVLcVY5eUtobXJpWi1ESkNmY3pnTXdKTnB3VXJ4YWdPMnBydV9leUVPdDhqamNyMjZKVlFQMWRScVZnOEx1QU1rdEQ3YzlIeDk4djVRRmw0M0w5eXlxMWVNMkpOMkxjdzNOMzJCYk1mTGdtdzVxV2FYenFEamo5SlNSNFdBdTZILUY1WjVkcVZieHhjU2VGa2xrSDJVcjdIdXZJX19vUC1nZ3FR0gHYAUFVX3lxTE1yaGVEUXBIZXVOR0xjMHhhaV9LZWRiX1o5V0NiVEhBY3RlUkg5aHRMOUUtNXVwSjZpUEd5eUpGVFFnSTZKNWVJcWY0TXFYZkUtQ1ZpZ1hKUnRJMEdFcnN1d0RUTHk0cy1JUExyMi1JSHZORm41YWRlQmpmdWRMaGpZQjhNN1dGa0tQV05KaXdkb2FHRXJDb3BIeWUzblpzeHlhYUdaaFZlRXpKLVVCMGNyc2Zud2MtZndlRzBlRlJuTU5LWEJlNENoaGtOeW0ySjNVQkY1MlN6Qg?oc=5"
+        }
+       ],
+       "via": "Google Notícias: festivais 2"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "Rato de Show",
+        "hora": "11:53"
+       },
+       "id": "413a74c481bf",
+       "pot": {
+        "nota": 50,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "50% · opcional",
+        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Exame) · 5 veículos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=5&nota=50&faixa=opcional&titulo=underscores+transforma+o+Primavera+Sound+SP+em+pista+eletr%C3%B4nica&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMioAFBVV95cUxNYlJaQldXZm5UVDNQeW8wZjM2MzBGNmplX1NwZURaY0pSdWthUzBVckY0c29kVEY5VEZ4eEFmZ2xvLXZkRXBISWw3M3NXNHQ2dXZ1MHhjbG5OcV9VcEVFWlZ4aHJnNmdNWVFldjU3UW00VHA5Q196WGROZnRfNmk0N3Y1d002NERkN3Zxckoxc3NxVmNQZVVzcF95Y3l0VVIw%3Foc%3D5&texto=underscores+transforma+o+Primavera+Sound+SP+em+pista+eletr%C3%B4nica%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Rock+On+Board+%C2%B7+2026-12-06+20%3A33+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fexame.com%2Fpop%2Fgorillaz-yung-lean-e-underscores-como-foi-o-segundo-dia-de-primavera-sound%2F%0Ahttps%3A%2F%2Fwww1.folha.uol.com.br%2Filustrada%2F2026%2F12%2Funderscores-sustenta-hype-sozinha-em-show-que-revira-o-pop-no-primavera-sound.shtml%0Ahttps%3A%2F%2Fratodeshow.com.br%2Fprimavera-sound-sao-paulo-tem-ativacoes-de-15-marcas-de-pista-secreta-a-after-da-deezer",
+       "djf": "festival: Primavera Sound",
+       "furo": {
+        "antes": "32 h 06",
+        "portal": "Folha de S.Paulo",
+        "jornalAntes": "97 h 34"
+       },
+       "local": "São Paulo, SP",
+       "localComo": "mesmo fato em Exame: mesmo fato em TV Sim Brasil: matéria (página inicial do veículo): schema.org (com UF)",
+       "titulo": "underscores transforma o Primavera Sound SP em pista eletrônica",
+       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYlJaQldXZm5UVDNQeW8wZjM2MzBGNmplX1NwZURaY0pSdWthUzBVckY0c29kVEY5VEZ4eEFmZ2xvLXZkRXBISWw3M3NXNHQ2dXZ1MHhjbG5OcV9VcEVFWlZ4aHJnNmdNWVFldjU3UW00VHA5Q196WGROZnRfNmk0N3Y1d002NERkN3Zxckoxc3NxVmNQZVVzcF95Y3l0VVIw?oc=5",
+       "veiculo": "Rock On Board",
+       "dominio": "rockonboard.com.br",
+       "publicado": "2026-12-06T20:33",
+       "primeiroVisto": "2026-12-02T18:25",
+       "fontes": 5,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "sp",
+       "regiaoMotivo": "cidade herdada de Exame",
+       "categoria": "DJ",
+       "linkAlternativo": {
+        "veiculo": "Exame",
+        "link": "https://exame.com/pop/gorillaz-yung-lean-e-underscores-como-foi-o-segundo-dia-de-primavera-sound/"
+       },
+       "tambemEm": [
+        {
+         "veiculo": "Exame",
+         "titulo": "Gorillaz, Yung Lean e Underscores: como foi o segundo dia de Primavera Sound",
+         "link": "https://exame.com/pop/gorillaz-yung-lean-e-underscores-como-foi-o-segundo-dia-de-primavera-sound/"
+        },
+        {
+         "veiculo": "Folha de S.Paulo",
+         "titulo": "Underscores sustenta 'hype' sozinha em show que revira o pop no Primavera Sound",
+         "link": "https://www1.folha.uol.com.br/ilustrada/2026/12/underscores-sustenta-hype-sozinha-em-show-que-revira-o-pop-no-primavera-sound.shtml"
+        },
+        {
+         "veiculo": "UOL",
+         "titulo": "Arca leva sua eletrônica experimental ao Primavera Sound SP",
+         "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB6aHNha3N0bUNiX29MSkhudmNaOU90VkM4Q3ZxX1JCcE5HYmZGOXBfR2c5R3ZTSXk5LTVnZjlLZVI5ZkVvMXlQM1lXb2JsNnJ3R3JYZm5UdWFraE5qMmpsck1aeEV3X00?oc=5"
+        },
+        {
+         "veiculo": "Rato de Show",
+         "titulo": "Primavera Sound São Paulo tem ativações de 15 marcas, de pista secreta a after da Deezer",
+         "link": "https://ratodeshow.com.br/primavera-sound-sao-paulo-tem-ativacoes-de-15-marcas-de-pista-secreta-a-after-da-deezer"
         }
        ],
        "via": "Google Notícias: festivais 2"
@@ -4279,63 +4301,6 @@
       },
       {
        "primeiroANoticiar": {
-        "veiculo": "Vanity Brasil",
-        "hora": "23:55"
-       },
-       "id": "56a291b23955",
-       "pot": {
-        "nota": 44,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "44% · opcional",
-        "motivo": "notícia de 1.5 dia(s) atrás · veículo grande (UOL) · 4 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=44&faixa=opcional&titulo=Arca+leva+sua+eletr%C3%B4nica+experimental+ao+Primavera+Sound+SP&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiZ0FVX3lxTFB6aHNha3N0bUNiX29MSkhudmNaOU90VkM4Q3ZxX1JCcE5HYmZGOXBfR2c5R3ZTSXk5LTVnZjlLZVI5ZkVvMXlQM1lXb2JsNnJ3R3JYZm5UdWFraE5qMmpsck1aeEV3X00%3Foc%3D5&texto=Arca+leva+sua+eletr%C3%B4nica+experimental+ao+Primavera+Sound+SP%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+UOL+%C2%B7+2026-12-06+22%3A30+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fveja.abril.com.br%2Fcultura%2Fgorillaz-arca-yung-lean-e-mais-os-destaques-do-primavera-sound-neste-domingo%2F%0Ahttps%3A%2F%2Fvanitybrasil.com.br%2Fmonster-leva-ativacoes-sampling-e-bar-exclusivo-ao-primavera-sound-sao-paulo%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dmonster-leva-ativacoes-sampling-e-bar-exclusivo-ao-primavera-sound-sao-paulo",
-       "djf": "festival: Primavera Sound",
-       "furo": {
-        "antes": "18 h 08",
-        "portal": "VEJA",
-        "jornalAntes": "95 h 38"
-       },
-       "local": "São Paulo, SP",
-       "localComo": "mesmo fato em VEJA: mesmo fato em TV Sim Brasil: matéria (página inicial do veículo): schema.org (com UF)",
-       "titulo": "Arca leva sua eletrônica experimental ao Primavera Sound SP",
-       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB6aHNha3N0bUNiX29MSkhudmNaOU90VkM4Q3ZxX1JCcE5HYmZGOXBfR2c5R3ZTSXk5LTVnZjlLZVI5ZkVvMXlQM1lXb2JsNnJ3R3JYZm5UdWFraE5qMmpsck1aeEV3X00?oc=5",
-       "veiculo": "UOL",
-       "dominio": "uol.com.br",
-       "publicado": "2026-12-06T22:30",
-       "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 4,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "sp",
-       "regiaoMotivo": "cidade herdada de VEJA",
-       "categoria": "DJ",
-       "linkAlternativo": {
-        "veiculo": "VEJA",
-        "link": "https://veja.abril.com.br/cultura/gorillaz-arca-yung-lean-e-mais-os-destaques-do-primavera-sound-neste-domingo/"
-       },
-       "tambemEm": [
-        {
-         "veiculo": "VEJA",
-         "titulo": "Gorillaz, Arca, Yung Lean e mais: os destaques do Primavera Sound neste domingo",
-         "link": "https://veja.abril.com.br/cultura/gorillaz-arca-yung-lean-e-mais-os-destaques-do-primavera-sound-neste-domingo/"
-        },
-        {
-         "veiculo": "Rock On Board",
-         "titulo": "underscores transforma o Primavera Sound SP em pista eletrônica",
-         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYlJaQldXZm5UVDNQeW8wZjM2MzBGNmplX1NwZURaY0pSdWthUzBVckY0c29kVEY5VEZ4eEFmZ2xvLXZkRXBISWw3M3NXNHQ2dXZ1MHhjbG5OcV9VcEVFWlZ4aHJnNmdNWVFldjU3UW00VHA5Q196WGROZnRfNmk0N3Y1d002NERkN3Zxckoxc3NxVmNQZVVzcF95Y3l0VVIw?oc=5"
-        },
-        {
-         "veiculo": "Vanity Brasil",
-         "titulo": "Monster leva ativações, sampling e bar exclusivo ao Primavera Sound São Paulo",
-         "link": "https://vanitybrasil.com.br/monster-leva-ativacoes-sampling-e-bar-exclusivo-ao-primavera-sound-sao-paulo/?utm_source=rss&utm_medium=rss&utm_campaign=monster-leva-ativacoes-sampling-e-bar-exclusivo-ao-primavera-sound-sao-paulo"
-        }
-       ],
-       "via": "Google Notícias: festivais 2"
-      },
-      {
-       "primeiroANoticiar": {
         "veiculo": "Gshow",
         "hora": "17:21"
        },
@@ -4398,7 +4363,7 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "62% · opcional",
-        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (Folha de S.Paulo) · 5 veículos · tema: show"
+        "motivo": "notícia de 1.8 dia(s) atrás · veículo grande (Folha de S.Paulo) · 5 veículos · tema: show"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=62&faixa=opcional&titulo=FKA+Twigs+dan%C3%A7a+para+afastar+os+dem%C3%B4nios+em+show+no+Primavera+Sound&noticia=https%3A%2F%2Fwww1.folha.uol.com.br%2Filustrada%2F2026%2F12%2Ffka-twigs-danca-para-afastar-os-demonios-em-show-no-primavera-sound.shtml&texto=FKA+Twigs+dan%C3%A7a+para+afastar+os+dem%C3%B4nios+em+show+no+Primavera+Sound%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Folha+de+S.Paulo+%C2%B7+2026-12-05+21%3A28+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Ffka-twigs-primavera-sound-setlist%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F06%2Fprimavera-sound-sp-2026-1o-dia-tem-strokes-em-boa-forma-lily-allen-teatral-e-fka-twigs-alucinante.ghtml%0Ahttps%3A%2F%2Fbillboard.com.br%2Ffka-twigs-ballroom-e-techno-no-primavera-sound%2F",
        "djf": "festival: Primavera Sound",
@@ -4451,54 +4416,6 @@
       },
       {
        "primeiroANoticiar": {
-        "veiculo": "Folha de S.Paulo",
-        "hora": "20:00"
-       },
-       "id": "35147329e0dd",
-       "pot": {
-        "nota": 53,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "53% · opcional",
-        "motivo": "saiu há 15 h · veículo grande (Folha de S.Paulo) · 3 veículos · tema: show"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=53&faixa=opcional&titulo=Underscores+sustenta+%27hype%27+sozinha+em+show+que+revira+o+pop+no+Primavera+Sound&noticia=https%3A%2F%2Fwww1.folha.uol.com.br%2Filustrada%2F2026%2F12%2Funderscores-sustenta-hype-sozinha-em-show-que-revira-o-pop-no-primavera-sound.shtml&texto=Underscores+sustenta+%27hype%27+sozinha+em+show+que+revira+o+pop+no+Primavera+Sound%0ALocal%3A+cidade+n%C3%A3o+identificada%0AVe%C3%ADculo%3A+Folha+de+S.Paulo+%C2%B7+2026-12-06+20%3A00+%28Bras%C3%ADlia%29",
-       "djf": "festival: Primavera Sound",
-       "furo": {
-        "antes": null,
-        "portal": "Folha de S.Paulo"
-       },
-       "local": "cidade não identificada",
-       "semCidadeMotivo": "veículo com paywall (www1.folha.uol.com.br), não lido",
-       "titulo": "Underscores sustenta 'hype' sozinha em show que revira o pop no Primavera Sound",
-       "link": "https://www1.folha.uol.com.br/ilustrada/2026/12/underscores-sustenta-hype-sozinha-em-show-que-revira-o-pop-no-primavera-sound.shtml",
-       "veiculo": "Folha de S.Paulo",
-       "dominio": "www1.folha.uol.com.br",
-       "publicado": "2026-12-06T20:00",
-       "primeiroVisto": "2026-12-02T18:25",
-       "fontes": 3,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "sp",
-       "regiaoMotivo": "SP: herdado de Rock On Board (cidade herdada de Exame)",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Rock On Board",
-         "titulo": "underscores transforma o Primavera Sound SP em pista eletrônica",
-         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYlJaQldXZm5UVDNQeW8wZjM2MzBGNmplX1NwZURaY0pSdWthUzBVckY0c29kVEY5VEZ4eEFmZ2xvLXZkRXBISWw3M3NXNHQ2dXZ1MHhjbG5OcV9VcEVFWlZ4aHJnNmdNWVFldjU3UW00VHA5Q196WGROZnRfNmk0N3Y1d002NERkN3Zxckoxc3NxVmNQZVVzcF95Y3l0VVIw?oc=5"
-        },
-        {
-         "veiculo": "UOL",
-         "titulo": "Ficou pequeno pra Underscores: produtora e DJ, americana comanda plateia sozinha no Primavera Sound São Paulo",
-         "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBiSmdOUTRsX0lZbHlILTZWQkJfaFJLamRhd0QyTHlnVXk5MzRYQkRlbjRqNGtNVlZsQy1tbGU4djhxemh4YW5xU0FkZUx3QXN4ekdsNllUbk5NVTVqSExGOTZqSVdpMGs?oc=5"
-        }
-       ],
-       "via": "Google Notícias: festivais 2"
-      },
-      {
-       "primeiroANoticiar": {
         "veiculo": "Pretessências",
         "hora": "12:52"
        },
@@ -4513,7 +4430,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=37&faixa=opcional&titulo=The+Town+anuncia+Bon+Jovi+como+atra%C3%A7%C3%A3o+principal+de+2027&noticia=https%3A%2F%2Fmidiamax.com.br%2Fblog%2F2026%2Fthe-town-anuncia-bon-jovi-atracao-principal-2027%2F&texto=The+Town+anuncia+Bon+Jovi+como+atra%C3%A7%C3%A3o+principal+de+2027%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Midiamax+%C2%B7+2026-12-06+17%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.pretessencias.com.br%2Fmusica%2Fthe-town-anuncia-bon-jovi-como-headliner-em-show-unico-no-brasil%2F",
        "djf": "festival: The Town",
        "furo": {
-        "semPortalHa": "22 h 16"
+        "semPortalHa": "22 h 20"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 1",
@@ -4555,7 +4472,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=25&faixa=opcional&titulo=The+Town+leva+ao+Palco+Skyline+os+pain%C3%A9is+de+LED+do+Rock+in+Rio&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMi3wFBVV95cUxORWRidnVKR2VKTzE2aW9WODZ4SEF0Z0RXbjQzdU12THAxa2dkMGp3QjQyV2FVSEpSb2ZKS3NnaHBUYnZEaDR3T2VoN3VrWGxpNDJ3c2NRZXR0UURSeElfMXdWRFctdDRGRkNVdW5ZbldqcWhfeEUtMklsRnIwRUM2MzNCLXAxNkFPWHp0ejQ5SFJnWl94eVBMNkdNX1VqVXRfZGZsUjczY243aWVYNzFRLWJuYzFGRDdjUTNOdFZNMnlPTTBaOGloVHlZd1ZOQ2hrWEktTjlDTzVUMlF5M2I4%3Foc%3D5&texto=The+Town+leva+ao+Palco+Skyline+os+pain%C3%A9is+de+LED+do+Rock+in+Rio%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Visite+Bras%C3%ADlia+%C2%B7+2026-12-06+13%3A31+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fmoodgate.com.br%2F2026%2F12%2F06%2Fthe-town-2027-palco-skyline-led%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dthe-town-2027-palco-skyline-led",
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "23 h 07"
+        "semPortalHa": "23 h 11"
        },
        "local": "São Paulo, SP",
        "localComo": "mesmo fato em Moodgate: matéria (RSS do veículo): parágrafo 1; parágrafo 3",
@@ -4583,6 +4500,49 @@
         }
        ],
        "via": "Google Notícias: festivais 1"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "Folha de Curitiba",
+        "hora": "00:10"
+       },
+       "id": "de57c2e696b6",
+       "pot": {
+        "nota": 44,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "44% · opcional",
+        "motivo": "notícia de 1.5 dia(s) atrás · veículo grande (Folha de Curitiba) · 2 veículos · tema: ingressos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=44&faixa=opcional&titulo=Com+ingressos+esgotados%2C+terceiro+dia+de+CCXP26+traz+Samuel+L.+Jackson+e+show+de+Alok&noticia=https%3A%2F%2Fwww.diariodepernambuco.com.br%2Fviver%2F2026%2F12%2F11730845-com-ingressos-esgotados-terceiro-dia-de-ccxp26-traz-samuel-l-jackson-e-show-de-alok.html&texto=Com+ingressos+esgotados%2C+terceiro+dia+de+CCXP26+traz+Samuel+L.+Jackson+e+show+de+Alok%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Diario+de+Pernambuco+%C2%B7+2026-12-06+00%3A27+%28Bras%C3%ADlia%29&links=https%3A%2F%2Ffolhadecuritiba.com.br%2Fccxp-26-tem-jensen-ackles-alok-e-samuel-l-jackson-no-terceiro-dia-em-sao-paulo%2F",
+       "djf": "dj: Alok",
+       "furo": {
+        "antes": null,
+        "portal": "Folha de Curitiba"
+       },
+       "local": "São Paulo, SP",
+       "localComo": "mesmo fato em Folha de Curitiba: título/resumo: título; resumo",
+       "titulo": "Com ingressos esgotados, terceiro dia de CCXP26 traz Samuel L. Jackson e show de Alok",
+       "link": "https://www.diariodepernambuco.com.br/viver/2026/12/11730845-com-ingressos-esgotados-terceiro-dia-de-ccxp26-traz-samuel-l-jackson-e-show-de-alok.html",
+       "veiculo": "Diario de Pernambuco",
+       "dominio": "diariodepernambuco.com.br",
+       "publicado": "2026-12-06T00:27",
+       "primeiroVisto": "2026-12-06T00:13",
+       "fontes": 2,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "sp",
+       "regiaoMotivo": "cidade herdada de Folha de Curitiba",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [
+        {
+         "veiculo": "Folha de Curitiba",
+         "titulo": "CCXP 26 tem Jensen Ackles, Alok e Samuel L. Jackson no terceiro dia em São Paulo",
+         "link": "https://folhadecuritiba.com.br/ccxp-26-tem-jensen-ackles-alok-e-samuel-l-jackson-no-terceiro-dia-em-sao-paulo/"
+        }
+       ],
+       "via": "Google Notícias: DJs 1"
       }
      ]
     },
@@ -4610,7 +4570,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Alok+destinar%C3%A1+parte+da+venda+de+ingressos+de+show+em+Curitiba+ao+Hospital+Pequeno+Pr%C3%ADncipe&noticia=https%3A%2F%2Fcuritibahonesta.com.br%2Falok-destinara-parte-da-venda-de-ingressos-de-show-em-curitiba-ao-hospital-pequeno-principe%2F&texto=Alok+destinar%C3%A1+parte+da+venda+de+ingressos+de+show+em+Curitiba+ao+Hospital+Pequeno+Pr%C3%ADncipe%0ALocal%3A+Curitiba%2C+PR%0AVe%C3%ADculo%3A+Curitiba+Honesta+%C2%B7+2026-12-07+08%3A05+%28Bras%C3%ADlia%29",
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "24 h 11"
+        "semPortalHa": "24 h 15"
        },
        "local": "Curitiba, PR",
        "localComo": "título/resumo: título; resumo",
@@ -4648,7 +4608,7 @@
        "emApuracao": true,
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "1 h 11"
+        "semPortalHa": "1 h 15"
        },
        "local": "Curitiba, PR",
        "localComo": "matéria (RSS do veículo): parágrafo 6; parágrafo 8",
@@ -4680,7 +4640,7 @@
        "emApuracao": true,
        "djf": "festival: Tomorrowland",
        "furo": {
-        "semPortalHa": "4 h 03"
+        "semPortalHa": "4 h 07"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (9 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -4772,7 +4732,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Entrevista%3A+Gaby+Amarantos+exalta+a+m%C3%BAsica+brasileira+no+Primavera+Sound+2026&noticia=https%3A%2F%2Ftracklist.com.br%2Fentrevista-gaby-amarantos-exalta-a-musica-brasileira-no-primavera-sound-2026%2F&texto=Entrevista%3A+Gaby+Amarantos+exalta+a+m%C3%BAsica+brasileira+no+Primavera+Sound+2026%0ALocal%3A+Costa+Rica%2C+MS%0AVe%C3%ADculo%3A+Tracklist+%C2%B7+2026-12-06+19%3A20+%28Bras%C3%ADlia%29&links=https%3A%2F%2Figormiranda.com.br%2F2026%2F12%2Fgorillaz-setlist-primavera-sound-2026%2F",
        "djf": "festival: Primavera Sound",
        "furo": {
-        "semPortalHa": "25 h 53"
+        "semPortalHa": "25 h 57"
        },
        "local": "Costa Rica, MS",
        "localComo": "mesmo fato em Igor Miranda: matéria (RSS do veículo): parágrafo 2",
@@ -4809,12 +4769,12 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "34% · opcional",
-        "motivo": "notícia de 1 dia(s) atrás · 2 veículos · tema: festival"
+        "motivo": "notícia de 1.1 dia(s) atrás · 2 veículos · tema: festival"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Djavan+pode+ser+a+atra%C3%A7%C3%A3o+surpresa+do+Festival+de+Ver%C3%A3o+Salvador+2027%3F+F%C3%A3s+apostam+que+sim&noticia=https%3A%2F%2Fwww.bra1.com.br%2Fgeral%2Fid-739502%2Fdjavan_pode_ser_a_atracao_surpresa_do_festival_de_verao_salvador_2027e_63_fas_apostam_que_sim&texto=Djavan+pode+ser+a+atra%C3%A7%C3%A3o+surpresa+do+Festival+de+Ver%C3%A3o+Salvador+2027%3F+F%C3%A3s+apostam+que+sim%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+bra1.com.br+%C2%B7+2026-12-06+16%3A50+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fportalpopline.com.br%2Fdjavan-festival-de-verao-salvador-2027-fas-especulam%2F",
        "djf": "festival: Festival de Verão Salvador",
        "furo": {
-        "semPortalHa": "25 h 08"
+        "semPortalHa": "25 h 12"
        },
        "local": "Salvador, BA",
        "localComo": "matéria (página inicial do veículo): parágrafo 1; parágrafo 4",
@@ -4881,7 +4841,7 @@
        "emApuracao": true,
        "djf": "dj: Vintage Culture",
        "furo": {
-        "semPortalHa": "20 h 22"
+        "semPortalHa": "20 h 26"
        },
        "local": "Camboriú, SC",
        "localComo": "matéria (sitemap do veículo): parágrafo 1; descrição da página",
@@ -4913,7 +4873,7 @@
        "emApuracao": true,
        "djf": "dj: Bruno Be",
        "furo": {
-        "semPortalHa": "42 h 03"
+        "semPortalHa": "42 h 07"
        },
        "local": "Pirenópolis, GO",
        "localComo": "título/resumo: título; resumo",
@@ -4945,7 +4905,7 @@
        "emApuracao": true,
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "42 h 13"
+        "semPortalHa": "42 h 17"
        },
        "local": "Curitiba, PR",
        "localComo": "título/resumo: título; resumo",
@@ -5113,7 +5073,7 @@
        "emApuracao": true,
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "13 h 19"
+        "semPortalHa": "13 h 23"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -5173,31 +5133,31 @@
         "veiculo": "Contactmusic.com",
         "hora": "11:01"
        },
-       "id": "aa3bc0d2d9d7",
+       "id": "49709c5f384f",
        "pot": {
-        "nota": 50,
+        "nota": 56,
         "faixa": "opcional",
         "provisoria": false,
-        "rotulo": "50% · opcional",
-        "motivo": "2 veículos em 7 min · tema: show · acabou de sair"
+        "rotulo": "56% · opcional",
+        "motivo": "3 veículos em 11 min · tema: show · acabou de sair"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=50&faixa=opcional&titulo=Elton+John+anuncia+o+primeiro+show+no+Reino+Unido+com+a+banda+desde+a+apresenta%C3%A7%C3%A3o+como+headliner+no+Glastonbury+de+2023&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiywFBVV95cUxOaGJpYTB4SHh0RU1zMmZrZTJVeS1hZWhsSVd0SVVkaUZoWkhyMUg3dldjbU1UNmhLQjZZVzhOVDBnSVFuWFotclpqTGxMVTJ2cHhreHRnUWZUckJ2dUI1SGZvVGtjdmtISTJhQlpBZko1eDhEc1NDOXZqY2ZhcUdlT0dtX1haZHJjY1NibWhOY01fNEpFY0ZUaWhscGREUHBHSF92Um1rWnJ0WnZSR0lROGlNVmRfeXo4TldKN1NOb3RSWjlNM3h0Mm9POA%3Foc%3D5&texto=Elton+John+anuncia+o+primeiro+show+no+Reino+Unido+com+a+banda+desde+a+apresenta%C3%A7%C3%A3o+como+headliner+no+Glastonbury+de+2023%0ALocal%3A+Reino+Unido+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+Female+First+%C2%B7+2026-12-07+11%3A01+%28Bras%C3%ADlia%29",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=56&faixa=opcional&titulo=Elton+John+anuncia+seu+primeiro+show+no+Reino+Unido+desde+sua+apresenta%C3%A7%C3%A3o+de+despedida+em+Glastonbury&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMif0FVX3lxTFBtR0k3Q3BJZENmUllmREF1dmtiZVRBdDZRMThjZUk0REtzakVqS2hodHUybGlVel9lUXktT0V6cnlFQ1VUVnNpN3p5RlNqTjdFWmtKRTRUeUNsWkxYQldsQktXaWt5cUJyMDQ3ZFdJS09ZMy1sZUo3V1loWnk1a2c%3Foc%3D5&texto=Elton+John+anuncia+seu+primeiro+show+no+Reino+Unido+desde+sua+apresenta%C3%A7%C3%A3o+de+despedida+em+Glastonbury%0ALocal%3A+Reino+Unido+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+Daily+Star+%C2%B7+2026-12-07+11%3A07+%28Bras%C3%ADlia%29",
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "7 min"
+        "semPortalHa": "11 min"
        },
        "local": "Reino Unido (cidade não citada)",
        "localComo": "país citado no título: \"uk\"",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
-       "titulo": "Elton John anuncia o primeiro show no Reino Unido com a banda desde a apresentação como headliner no Glastonbury de 2023",
-       "tituloOriginal": "Elton John announces first UK show with band since 2023 Glastonbury headline set",
+       "titulo": "Elton John anuncia seu primeiro show no Reino Unido desde sua apresentação de despedida em Glastonbury",
+       "tituloOriginal": "Elton John announces first UK show since farewell performance at Glastonbury",
        "traduzido": "traduzido do inglês",
-       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOaGJpYTB4SHh0RU1zMmZrZTJVeS1hZWhsSVd0SVVkaUZoWkhyMUg3dldjbU1UNmhLQjZZVzhOVDBnSVFuWFotclpqTGxMVTJ2cHhreHRnUWZUckJ2dUI1SGZvVGtjdmtISTJhQlpBZko1eDhEc1NDOXZqY2ZhcUdlT0dtX1haZHJjY1NibWhOY01fNEpFY0ZUaWhscGREUHBHSF92Um1rWnJ0WnZSR0lROGlNVmRfeXo4TldKN1NOb3RSWjlNM3h0Mm9POA?oc=5",
-       "veiculo": "Female First",
-       "dominio": "femalefirst.co.uk",
-       "publicado": "2026-12-07T11:01",
+       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtR0k3Q3BJZENmUllmREF1dmtiZVRBdDZRMThjZUk0REtzakVqS2hodHUybGlVel9lUXktT0V6cnlFQ1VUVnNpN3p5RlNqTjdFWmtKRTRUeUNsWkxYQldsQktXaWt5cUJyMDQ3ZFdJS09ZMy1sZUo3V1loWnk1a2c?oc=5",
+       "veiculo": "Daily Star",
+       "dominio": "dailystar.co.uk",
+       "publicado": "2026-12-07T11:07",
        "primeiroVisto": "2026-12-07T11:03",
-       "fontes": 2,
+       "fontes": 3,
        "confirmado": true,
        "quente": true,
        "regiao": "int",
@@ -5208,6 +5168,11 @@
          "veiculo": "Contactmusic.com",
          "titulo": "Elton John fará o primeiro show no Reino Unido com sua banda desde o Glastonbury de 2023",
          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNelItSFhMR1lPdXhpdEdERUM2RHlqTnBtVUJOb0ZLVnBLUjk5R0hJSlhzRnMwRUxGbjNvT3R1dzY0bUItOTRTSXdzZ19yUVEyaXU0a0tDMmlENmczNTh4ZVNzRlE4d3RtQTBUcEtPTVdtaGd5QWxYeGNOSHZPRlMyNHNBcnZmRW9vTk1JWmwtQlJwdS1OckNvT0xwblotMDdYWktNTW55aHZqLTVxODFaSHFRQTg?oc=5"
+        },
+        {
+         "veiculo": "Female First",
+         "titulo": "Elton John anuncia o primeiro show no Reino Unido com a banda desde a apresentação como headliner no Glastonbury de 2023",
+         "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOaGJpYTB4SHh0RU1zMmZrZTJVeS1hZWhsSVd0SVVkaUZoWkhyMUg3dldjbU1UNmhLQjZZVzhOVDBnSVFuWFotclpqTGxMVTJ2cHhreHRnUWZUckJ2dUI1SGZvVGtjdmtISTJhQlpBZko1eDhEc1NDOXZqY2ZhcUdlT0dtX1haZHJjY1NibWhOY01fNEpFY0ZUaWhscGREUHBHSF92Um1rWnJ0WnZSR0lROGlNVmRfeXo4TldKN1NOb3RSWjlNM3h0Mm9POA?oc=5"
         }
        ],
        "via": "Google Notícias: festivais (EUA) 2"
@@ -5228,7 +5193,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=28&faixa=opcional&titulo=A+Anker+faz+parceria+com+o+Tomorrowland+Tail%C3%A2ndia+como+parceira+global+oficial&noticia=https%3A%2F%2Fnasilemaktech.com%2Fanker-tomorrowland-thailand-2026-partnership%2F&texto=A+Anker+faz+parceria+com+o+Tomorrowland+Tail%C3%A2ndia+como+parceira+global+oficial%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+Nasi+Lemak+Tech+%C2%B7+2026-12-07+06%3A19+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.businesstoday.com.my%2F2026%2F12%2F07%2Fanker-partners-with-tomorrowland-as-official-global-partner-unveils-limited-edition-products-inspired-by-ultimate-connection%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Danker-partners-with-tomorrowland-as-official-global-partner-unveils-limited-edition-products-inspired-by-ultimate-connection",
        "djf": "festival: Tomorrowland",
        "furo": {
-        "semPortalHa": "5 h 08"
+        "semPortalHa": "5 h 12"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (13 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5268,7 +5233,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "1 h"
+        "semPortalHa": "1 h 04"
        },
        "local": "Reino Unido (cidade não citada)",
        "localComo": "matéria (página inicial do veículo): país citado \"uk\", cidade não citada",
@@ -5303,7 +5268,7 @@
        "emApuracao": true,
        "djf": "dj: Anyma",
        "furo": {
-        "semPortalHa": "1 h 35"
+        "semPortalHa": "1 h 39"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (9 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5335,7 +5300,7 @@
        "emApuracao": true,
        "djf": "dj: Martin Garrix",
        "furo": {
-        "semPortalHa": "3 h 12"
+        "semPortalHa": "3 h 16"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5367,7 +5332,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "4 h 20"
+        "semPortalHa": "4 h 24"
        },
        "local": "Reino Unido (cidade não citada)",
        "localComo": "matéria (Bing Notícias (título exato, outro veículo)): país citado \"uk\", cidade não citada",
@@ -5402,7 +5367,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "5 h 49"
+        "semPortalHa": "5 h 53"
        },
        "local": "EUA (cidade não citada)",
        "localComo": "matéria (página inicial do veículo): país citado \"usa\", cidade não citada",
@@ -5437,7 +5402,7 @@
        "emApuracao": true,
        "djf": "festival: Coachella",
        "furo": {
-        "semPortalHa": "9 h 09"
+        "semPortalHa": "9 h 13"
        },
        "local": "Los Angeles, EUA",
        "localComo": "matéria (RSS do veículo): parágrafo 2 (los angeles)",
@@ -5477,7 +5442,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Traficante+de+drogas+visto+%22p%C3%A1lido+e+nervoso%22+no+festival+Creamfields.+%23Not%C3%ADciasParaVoc%C3%AA&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMi2gFBVV95cUxOb3BpNzhUM2hjWTlpa0g0X2ZGT1BmQk1DNUgxdkFDdG9ibzRxd1pFMUFZT1VQMFJVd1JwcVg2SFdYWDNvNlhRbVZyQmhWMUhPUS16T2g5aVlWcmFTX2d5d0VLLUs4RjVkRF9MMTluRE92bjFPWXNMNHhUN3o0Z3VST2dUbnItemJQNFJVN1k5N0FZemVlSHdlNXVMUk84NXFEcURtMmhCZFlnSjlSWFgwazZJdTlXbURsRUdjanNkdWRpUllWUE9lQ2hZalNWRGp3dk1SX3lWUk84QQ%3Foc%3D5&texto=Traficante+de+drogas+visto+%22p%C3%A1lido+e+nervoso%22+no+festival+Creamfields.+%23Not%C3%ADciasParaVoc%C3%AA%0ALocal%3A+Manchester%2C+Reino+Unido%0AVe%C3%ADculo%3A+Facebook+%C2%B7+2026-12-06+03%3A15+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.manchestereveningnews.co.uk%2Fnews%2Fgreater-manchester-news%2Fdrug-dealer-spotted-pale-and-35016434",
        "djf": "festival: Creamfields",
        "furo": {
-        "semPortalHa": "43 h 40"
+        "semPortalHa": "43 h 44"
        },
        "local": "Manchester, Reino Unido",
        "localComo": "mesmo fato em Manchester Evening News: título/resumo: resumo (manchester)",
@@ -5520,7 +5485,7 @@
        "emApuracao": true,
        "djf": "festival: Tomorrowland",
        "furo": {
-        "semPortalHa": "13 h 08"
+        "semPortalHa": "13 h 12"
        },
        "local": "Ibiza, Espanha",
        "localComo": "título/resumo: título (ibiza); resumo (ibiza)",
@@ -5554,7 +5519,7 @@
        "emApuracao": true,
        "djf": "dj: Tiësto",
        "furo": {
-        "semPortalHa": "19 h 42"
+        "semPortalHa": "19 h 46"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (2 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5588,7 +5553,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "20 h 22"
+        "semPortalHa": "20 h 27"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (10 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -5622,7 +5587,7 @@
        "emApuracao": true,
        "djf": "dj: Martin Garrix",
        "furo": {
-        "semPortalHa": "21 h 13"
+        "semPortalHa": "21 h 17"
        },
        "local": "Madri, Espanha",
        "localComo": "mesmo fato em noticiassin.com (achado no Bing Notícias): parágrafo 2 (madrid)",
@@ -5655,7 +5620,7 @@
        "emApuracao": true,
        "djf": "dj: Solomun",
        "furo": {
-        "semPortalHa": "27 h 15"
+        "semPortalHa": "27 h 19"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -5678,25 +5643,25 @@
        "via": "Google Notícias: DJs (EUA)"
       },
       {
-       "id": "7a45e726c0e8",
+       "id": "d193c8d9def2",
        "pot": {
-        "nota": 16,
+        "nota": 28,
         "faixa": "opcional",
         "provisoria": true,
-        "rotulo": "⏳ 16% provisória · opcional",
-        "motivo": "notícia de 1.2 dia(s) atrás · nota provisória: só 1 veículo até agora"
+        "rotulo": "⏳ 28% provisória · opcional",
+        "motivo": "notícia de 1.2 dia(s) atrás · tema: show · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "djf": "festival: The Town",
        "furo": {
-        "semPortalHa": "28 h 08"
+        "semPortalHa": "28 h 12"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (18 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
-       "titulo": "Pela cidade: Vá ver: O Starbound Theatre leva o filme para o palco – \"Elf the Musical\"",
-       "tituloOriginal": "On the Town: Go see: Starbound Theatre brings movie to the stage – 'Elf the Musical'",
+       "titulo": "Na cidade: Vá conferir: Exposição de arte do norte da Califórnia com recepção e leitura de poesia",
+       "tituloOriginal": "On the Town: Go see: Nor-Cal art show capped with reception, poetry reading",
        "traduzido": "traduzido do inglês",
-       "link": "https://www.dailyrepublic.com/diversions/on-the-town-go-see-starbound-theatre-brings-movie-to-the-stage-elf-the-musical/article_99dcf6ff-d87f-4bb4-b566-837d87deee33.html",
+       "link": "https://www.dailyrepublic.com/diversions/on-the-town-go-see-nor-cal-art-show-capped-with-reception-poetry-reading/article_65f3aede-2a3b-47e2-8adb-d0136382ef01.html",
        "veiculo": "Daily Republic",
        "dominio": "dailyrepublic.com",
        "publicado": "2026-12-06T07:00",
@@ -5712,25 +5677,25 @@
        "via": "Google Notícias: festivais (EUA) 1"
       },
       {
-       "id": "d193c8d9def2",
+       "id": "7a45e726c0e8",
        "pot": {
-        "nota": 28,
+        "nota": 16,
         "faixa": "opcional",
         "provisoria": true,
-        "rotulo": "⏳ 28% provisória · opcional",
-        "motivo": "notícia de 1.2 dia(s) atrás · tema: show · nota provisória: só 1 veículo até agora"
+        "rotulo": "⏳ 16% provisória · opcional",
+        "motivo": "notícia de 1.2 dia(s) atrás · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "djf": "festival: The Town",
        "furo": {
-        "semPortalHa": "28 h 08"
+        "semPortalHa": "28 h 12"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (18 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
-       "titulo": "Na cidade: Vá conferir: Exposição de arte do norte da Califórnia com recepção e leitura de poesia",
-       "tituloOriginal": "On the Town: Go see: Nor-Cal art show capped with reception, poetry reading",
+       "titulo": "Pela cidade: Vá ver: O Starbound Theatre leva o filme para o palco – \"Elf the Musical\"",
+       "tituloOriginal": "On the Town: Go see: Starbound Theatre brings movie to the stage – 'Elf the Musical'",
        "traduzido": "traduzido do inglês",
-       "link": "https://www.dailyrepublic.com/diversions/on-the-town-go-see-nor-cal-art-show-capped-with-reception-poetry-reading/article_65f3aede-2a3b-47e2-8adb-d0136382ef01.html",
+       "link": "https://www.dailyrepublic.com/diversions/on-the-town-go-see-starbound-theatre-brings-movie-to-the-stage-elf-the-musical/article_99dcf6ff-d87f-4bb4-b566-837d87deee33.html",
        "veiculo": "Daily Republic",
        "dominio": "dailyrepublic.com",
        "publicado": "2026-12-06T07:00",
@@ -5757,7 +5722,7 @@
        "emApuracao": true,
        "djf": "festival: Coachella",
        "furo": {
-        "semPortalHa": "33 h 06"
+        "semPortalHa": "33 h 10"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -5790,7 +5755,7 @@
        "emApuracao": true,
        "djf": "dj: Steve Aoki",
        "furo": {
-        "semPortalHa": "34 h 55"
+        "semPortalHa": "34 h 59"
        },
        "local": "Las Vegas, EUA",
        "localComo": "matéria (sitemap do veículo): parágrafo 9 (las vegas); parágrafo 10 (las vegas)",
@@ -5824,7 +5789,7 @@
        "emApuracao": true,
        "djf": "festival: Coachella",
        "furo": {
-        "semPortalHa": "36 h 12"
+        "semPortalHa": "36 h 16"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5858,7 +5823,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "37 h 51"
+        "semPortalHa": "37 h 55"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (15 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -5892,7 +5857,7 @@
        "emApuracao": true,
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "37 h 53"
+        "semPortalHa": "37 h 57"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "página lida, mas sem texto de matéria acessível (sitemap do veículo)",
@@ -5926,7 +5891,7 @@
        "emApuracao": true,
        "djf": "dj: David Guetta",
        "furo": {
-        "semPortalHa": "38 h 08"
+        "semPortalHa": "38 h 12"
        },
        "local": "Reino Unido (cidade não citada)",
        "localComo": "matéria (busca WordPress do veículo): país citado \"uk\", cidade não citada",
@@ -5950,38 +5915,35 @@
        "via": "Google Notícias: DJs (EUA)"
       },
       {
-       "id": "eff96154077d",
+       "id": "751839c294a4",
        "pot": {
-        "nota": 28,
+        "nota": 16,
         "faixa": "opcional",
         "provisoria": true,
-        "rotulo": "⏳ 28% provisória · opcional",
-        "motivo": "notícia de 1.6 dia(s) atrás · tema: festival · nota provisória: só 1 veículo até agora"
+        "rotulo": "⏳ 16% provisória · opcional",
+        "motivo": "notícia de 1.6 dia(s) atrás · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
-       "djf": "festival: Glastonbury",
+       "djf": "dj: David Guetta",
        "furo": {
-        "semPortalHa": "38 h 13"
+        "semPortalHa": "38 h 12"
        },
-       "local": "Exterior (cidade não citada)",
-       "semCidadeMotivo": "matéria lida (5 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
-       "titulo": "A comunidade de Glastonbury se reúne para o 14º festival anual de Hanucá",
-       "tituloOriginal": "Glastonbury community gathers for 14th annual Hanukkah festival",
-       "traduzido": "traduzido do inglês",
-       "link": "https://www.wfsb.com/2026/12/05/glastonbury-chanukah-festival-features-menorah-lighting-food-family-activities/",
-       "veiculo": "WFSB",
-       "dominio": "wfsb.com",
-       "publicado": "2026-12-05T20:55",
-       "primeiroVisto": "2026-12-07T03:23",
+       "local": "cidade não identificada",
+       "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
+       "titulo": "Nicki Minaj – If It’s Okay Ft. David Guetta & Davido",
+       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nUzVZQnpFMk9Gd0pVanhFbnBtMXRaNEx6eGExZnVraEtNa2QyN1Qzc3U5Wmg0Rjc2WURRZmJURGtSdTJvOFJ5U1c3aWxXR2FyU0tDUnMtTnpzVUk5bVROSDFwVV82dlU?oc=5",
+       "veiculo": "Voxtrendy",
+       "dominio": "web.voxtrendy.net",
+       "publicado": "2026-12-05T21:00",
+       "primeiroVisto": "2026-12-01T14:16",
        "fontes": 1,
        "confirmado": false,
        "quente": false,
        "regiao": "int",
-       "regiaoMotivo": "Internacional: busca festivais (EUA) 2",
+       "regiaoMotivo": "Internacional: busca DJs (EUA)",
        "categoria": "Música",
-       "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: festivais (EUA) 2"
+       "via": "Google Notícias: DJs (EUA)"
       }
      ]
     }
@@ -6224,7 +6186,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Show+gratuito+do+grupo+Caju+Pra+Baixo+agita+o+Centro+de+Maric%C3%A1+pelo+projeto+Natal+Brasilidade&noticia=https%3A%2F%2Friopress.com.br%2Fshow-gratuito-do-grupo-caju-pra-baixo-agita-o-centro-de-marica-pelo-projeto-natal-brasilidade%2F&texto=Show+gratuito+do+grupo+Caju+Pra+Baixo+agita+o+Centro+de+Maric%C3%A1+pelo+projeto+Natal+Brasilidade%0ALocal%3A+Maric%C3%A1%2C+RJ%0AVe%C3%ADculo%3A+RioPress+%C2%B7+2026-12-06+11%3A05+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.conexaolagos.com.br%2F2026%2F12%2Fmarica-celebra-natal-brasilidade-com-show-gratuito-de-caju-pra-baixo-neste-sabado%2F",
      "furo": {
-      "semPortalHa": "24 h 04"
+      "semPortalHa": "24 h 08"
      },
      "local": "Maricá, RJ",
      "localComo": "título/resumo: título; resumo",
@@ -6265,7 +6227,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=47&faixa=opcional&titulo=Camilly+Vict%C3%B3ria+sensualiza+com+namorada+em+festa+de+lan%C3%A7amento+de+novo+EP+em+Salvador%3B+V%C3%8DDEO+-+iBahia&noticia=https%3A%2F%2Fwww.ibahia.com%2Fdiversao%2Fnem-te-conto%2Fcamilly-victoria-sensualiza-com-namorada-em-festa-de-lancamento-de-novo-ep-em-salvador-video-394149&texto=Camilly+Vict%C3%B3ria+sensualiza+com+namorada+em+festa+de+lan%C3%A7amento+de+novo+EP+em+Salvador%3B+V%C3%8DDEO+-+iBahia%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+iBahia+%C2%B7+2026-12-06+08%3A26+%28Bras%C3%ADlia%29",
      "furo": {
-      "semPortalHa": "26 h 42"
+      "semPortalHa": "26 h 46"
      },
      "local": "Salvador, BA",
      "localComo": "título/resumo: título; resumo",
@@ -6306,7 +6268,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=47&faixa=opcional&titulo=Sandy+%26+Junior+anunciam+seis+shows+extras+ap%C3%B3s+procura+hist%C3%B3rica+por+ingressos&noticia=https%3A%2F%2Fwww.frissononline.com.br%2Fnoticias%2F2026%2F12%2F05%2Fsandy-junior-anunciam-seis-shows-extras-apos-procura-historica-por-ingressos&texto=Sandy+%26+Junior+anunciam+seis+shows+extras+ap%C3%B3s+procura+hist%C3%B3rica+por+ingressos%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Frisson+Online+%C2%B7+2026-12-05+20%3A45+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.tenhomaisdiscosqueamigos.com%2F2026%2F12%2F05%2Fsandy-junior-shows-extras-morumbis%2F",
      "furo": {
-      "semPortalHa": "43 h 38"
+      "semPortalHa": "43 h 42"
      },
      "local": "São Paulo, SP",
      "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 3 (lugar: morumbis)",
@@ -6343,7 +6305,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "10 min"
+      "semPortalHa": "14 min"
      },
      "local": "Bahia (estado; cidade não citada)",
      "localComo": "estado citado no texto: \"da bahia\"",
@@ -6375,7 +6337,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "21 min"
+      "semPortalHa": "25 min"
      },
      "local": "Passo Fundo, RS",
      "localComo": "matéria (link direto): parágrafo 5; parágrafo 16",
@@ -6435,7 +6397,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "37 min"
+      "semPortalHa": "41 min"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -6467,7 +6429,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "52 min"
+      "semPortalHa": "56 min"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (15 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -6491,15 +6453,15 @@
     {
      "id": "8a93ac645b10",
      "pot": {
-      "nota": 51,
+      "nota": 47,
       "faixa": "opcional",
       "provisoria": true,
-      "rotulo": "⏳ 51% provisória · opcional",
-      "motivo": "tema forte: lança · acabou de sair · nota provisória: só 1 veículo até agora"
+      "rotulo": "⏳ 47% provisória · opcional",
+      "motivo": "tema forte: lança · nota provisória: só 1 veículo até agora"
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "56 min"
+      "semPortalHa": "1 h"
      },
      "local": "Santo Augusto, RS",
      "localComo": "matéria (página inicial do veículo): parágrafo 2; parágrafo 11 (com UF)",
@@ -6530,7 +6492,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 08"
+      "semPortalHa": "1 h 12"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (10 parágrafos, link direto), nenhuma cidade citada no texto",
@@ -6562,7 +6524,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 26"
+      "semPortalHa": "1 h 30"
      },
      "local": "Palmas, TO",
      "localComo": "matéria (RSS do veículo): parágrafo 1 (com UF)",
@@ -6593,7 +6555,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 31"
+      "semPortalHa": "1 h 35"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (9 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -6653,7 +6615,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 47"
+      "semPortalHa": "1 h 51"
      },
      "local": "São Paulo, SP",
      "localComo": "título/resumo: título; resumo",
@@ -6684,7 +6646,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 59"
+      "semPortalHa": "2 h 03"
      },
      "local": "Rio de Janeiro, RJ",
      "localComo": "título/resumo: título; resumo",
@@ -6705,6 +6667,40 @@
      "via": "The Rio Times"
     },
     {
+     "id": "ca1f4a603394",
+     "pot": {
+      "nota": 22,
+      "faixa": "opcional",
+      "provisoria": true,
+      "rotulo": "⏳ 22% provisória · opcional",
+      "motivo": "sem sinal forte ainda · nota provisória: só 1 veículo até agora"
+     },
+     "emApuracao": true,
+     "furo": {
+      "semPortalHa": "2 h 24"
+     },
+     "local": "Assunto geral (sem cidade)",
+     "semCidadeMotivo": "matéria lida (18 parágrafos, link direto), nenhuma cidade citada no texto",
+     "titulo": "Governador do Sudão alerta sobre ataque perto da Etiópia",
+     "tituloOriginal": "Sudan Governor Warns of Attack Near Ethiopia",
+     "traduzido": "traduzido do inglês",
+     "link": "https://www.riotimesonline.com/sudan-gedaref-governor-warns-attack-gallabat-ethiopia-border/",
+     "veiculo": "The Rio Times",
+     "dominio": "riotimesonline.com",
+     "publicado": "2026-12-07T08:48",
+     "primeiroVisto": "2026-12-07T09:10",
+     "fontes": 1,
+     "confirmado": false,
+     "quente": true,
+     "regiao": "br",
+     "regiaoMotivo": "sem local no texto, padrão Brasil",
+     "localIncerto": true,
+     "categoria": "Música",
+     "linkDireto": true,
+     "tambemEm": [],
+     "via": "The Rio Times"
+    },
+    {
      "id": "3884c05982d4",
      "pot": {
       "nota": 32,
@@ -6715,7 +6711,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 26"
+      "semPortalHa": "2 h 30"
      },
      "local": "São Paulo, SP",
      "localComo": "título/resumo: resumo",
@@ -6746,7 +6742,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 27"
+      "semPortalHa": "2 h 31"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (17 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -6807,7 +6803,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 02"
+      "semPortalHa": "4 h 06"
      },
      "local": "Ijuí, RS",
      "localComo": "matéria (RSS do veículo): parágrafo 1",
@@ -6838,7 +6834,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 49"
+      "semPortalHa": "4 h 53"
      },
      "local": "Guaratuba, PR",
      "localComo": "título/resumo: título; resumo",
@@ -6957,7 +6953,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "12 h 44"
+      "semPortalHa": "12 h 48"
      },
      "local": "São Paulo, SP",
      "localComo": "título/resumo: título; resumo",
@@ -6976,34 +6972,6 @@
      "linkDireto": true,
      "tambemEm": [],
      "via": "Google Notícias: cultura e editais"
-    },
-    {
-     "id": "b97aac17a2d8",
-     "pot": {
-      "nota": 29,
-      "faixa": "opcional",
-      "provisoria": true,
-      "rotulo": "⏳ 29% provisória · opcional",
-      "motivo": "saiu há 15 h · veículo grande (Gshow) · nota provisória: só 1 veículo até agora"
-     },
-     "emApuracao": true,
-     "local": "São Paulo, SP",
-     "localComo": "mesmo fato em revistaquem.globo.com (achado no Bing Notícias): parágrafo 1",
-     "titulo": "Musa da Gaviões, Natacha Horana aposta em fantasia com 30 mil cristais e 3 mil penas em minidesfile",
-     "link": "https://gshow.globo.com/carnaval/2027/noticia/musa-da-gavioes-natacha-horana-aposta-em-fantasia-com-30-mil-cristais-e-3-mil-penas-em-minidesfile.ghtml",
-     "veiculo": "Gshow",
-     "dominio": "gshow.globo.com",
-     "publicado": "2026-12-06T20:37",
-     "primeiroVisto": "2026-12-06T21:29",
-     "fontes": 1,
-     "confirmado": false,
-     "quente": false,
-     "regiao": "sp",
-     "regiaoMotivo": "cidade: mesmo fato em revistaquem.globo.com (achado no Bing Notícias): parágrafo 1",
-     "categoria": "Música",
-     "linkDireto": true,
-     "tambemEm": [],
-     "via": "Google Notícias: samba em SP"
     }
    ],
    "fora": [
@@ -7051,49 +7019,6 @@
     },
     {
      "primeiroANoticiar": {
-      "veiculo": "SceneNoise",
-      "hora": "14:42"
-     },
-     "id": "7e137a98f902",
-     "pot": {
-      "nota": 37,
-      "faixa": "opcional",
-      "provisoria": false,
-      "rotulo": "37% · opcional",
-      "motivo": "saiu há 20 h · 2 veículos · tema: festival"
-     },
-     "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=37&faixa=opcional&titulo=O+Skyline+Festival+2027+revela+um+grande+line-up+underground&noticia=https%3A%2F%2Fedmhousenetwork.com%2Fskyline-festival-2027-reveals-huge-underground-lineup%2F&texto=O+Skyline+Festival+2027+revela+um+grande+line-up+underground%0ALocal%3A+Los+Angeles%2C+EUA%0AVe%C3%ADculo%3A+EDM+House+Network+%C2%B7+2026-12-06+23%3A40+%28Bras%C3%ADlia%29",
-     "furo": {
-      "semPortalHa": "20 h 25"
-     },
-     "local": "Los Angeles, EUA",
-     "localComo": "matéria (RSS do veículo): parágrafo 1 (los angeles); parágrafo 12 (los angeles)",
-     "titulo": "O Skyline Festival 2027 revela um grande line-up underground",
-     "tituloOriginal": "Skyline Festival 2027 Reveals Huge Underground Lineup",
-     "traduzido": "traduzido do inglês",
-     "link": "https://edmhousenetwork.com/skyline-festival-2027-reveals-huge-underground-lineup/",
-     "veiculo": "EDM House Network",
-     "dominio": "edmhousenetwork.com",
-     "publicado": "2026-12-06T23:40",
-     "primeiroVisto": "2026-12-04T05:21",
-     "fontes": 2,
-     "confirmado": true,
-     "quente": true,
-     "regiao": "int",
-     "regiaoMotivo": "cidade: matéria (RSS do veículo): parágrafo 1 (los angeles); parágrafo 12 (los angeles)",
-     "categoria": "Música",
-     "linkDireto": true,
-     "tambemEm": [
-      {
-       "veiculo": "SceneNoise",
-       "titulo": "O Snoopy Beats Festival dos Emirados Árabes Unidos revela o tema e o line-up de 2026 para o período de 30 de outubro a 1º de novembro",
-       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbmVBQndtMHZybHRUWERmR21DMEFHb3NOaXp0OEotS2hDR3NyelVNTTdFLXJheG1STzNuVmhKcDRjYzlCR2tQNUVrMnExM045Q1pkVDhKNkdBakw3eWJvMU9ySUNuME5CVWwtRF9ONTFZaUVJcko4UUlEZXptaFJSYU9LSWN1TmVWZ01LVndNTDVXSnVGVEpr?oc=5"
-      }
-     ],
-     "via": "Google Notícias: DJs (EUA)"
-    },
-    {
-     "primeiroANoticiar": {
       "veiculo": "Voxtrendy",
       "hora": "21:00"
      },
@@ -7107,7 +7032,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=DJ+Maphorisa+%E2%80%93+Ma+Wake+Up+Ft.+Xduppy%2C+Focalistic%2C+Optimist+Music+ZA+%26+Madumane&noticia=https%3A%2F%2Fwww2.trendyhiphop.com%2Fsongs%2Fdj-maphorisa-ma-wake-up-ft-xduppy-focalistic-optimist-music-za-madumane%2F&texto=DJ+Maphorisa+%E2%80%93+Ma+Wake+Up+Ft.+Xduppy%2C+Focalistic%2C+Optimist+Music+ZA+%26+Madumane%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+TrendyHipHop+%C2%B7+2026-12-06+21%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fweb.voxtrendy.net%2Fsouth-african%2Fdimphowadiwave-kunyeke-ft-dj-maphorisa-sia_thebee-xduppy-focalistic%2F",
      "furo": {
-      "semPortalHa": "38 h 08"
+      "semPortalHa": "38 h 12"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -7148,7 +7073,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=DJ+Tshegu+%E2%80%93+Jewa+Ft.+Ez+Maestro%2C+Statik_012%2C+Ch%E2%80%99cco+%26+Carter+IV&noticia=https%3A%2F%2Fwww2.trendyhiphop.com%2Fsongs%2Fdj-tshegu-jewa-ft-ez-maestro-statik_012-chcco-carter-iv%2F&texto=DJ+Tshegu+%E2%80%93+Jewa+Ft.+Ez+Maestro%2C+Statik_012%2C+Ch%E2%80%99cco+%26+Carter+IV%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+TrendyHipHop+%C2%B7+2026-12-06+21%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fweb.voxtrendy.net%2Fsouth-african%2Fdj-tshegu-jewa-ft-ez-maestro-statik_012-chcco-carter-iv%2F",
      "furo": {
-      "semPortalHa": "38 h 08"
+      "semPortalHa": "38 h 12"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -7189,7 +7114,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=DJ+Mecky+Tz+%E2%80%93+Amapiano+Mix+Vol+1+Ft.+DJ+Alfa+Tz&noticia=https%3A%2F%2Fwww2.trendyhiphop.com%2Fsongs%2Fdj-mecky-tz-amapiano-mix-vol-1-ft-dj-alfa-tz%2F&texto=DJ+Mecky+Tz+%E2%80%93+Amapiano+Mix+Vol+1+Ft.+DJ+Alfa+Tz%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+TrendyHipHop+%C2%B7+2026-12-05+21%3A00+%28Bras%C3%ADlia%29",
      "furo": {
-      "semPortalHa": "38 h 08"
+      "semPortalHa": "38 h 12"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -7226,7 +7151,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 06"
+      "semPortalHa": "3 h 10"
      },
      "local": "Lançamento/assunto sem cidade (pelo título; matéria não aberta)",
      "semCidadeMotivo": "matéria marcada como paga (isAccessibleForFree=false), não lida",
@@ -7259,7 +7184,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 12"
+      "semPortalHa": "3 h 16"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -7290,7 +7215,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 38"
+      "semPortalHa": "3 h 42"
      },
      "local": "Nova York, EUA",
      "localComo": "matéria (link direto): parágrafo 3 (brooklyn)",
@@ -7321,7 +7246,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 08"
+      "semPortalHa": "4 h 12"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -7372,6 +7297,39 @@
      "via": "Terra Música"
     },
     {
+     "id": "7e137a98f902",
+     "pot": {
+      "nota": 31,
+      "faixa": "opcional",
+      "provisoria": true,
+      "rotulo": "⏳ 31% provisória · opcional",
+      "motivo": "tema: festival · nota provisória: só 1 veículo até agora"
+     },
+     "emApuracao": true,
+     "furo": {
+      "semPortalHa": "11 h 32"
+     },
+     "local": "Los Angeles, EUA",
+     "localComo": "matéria (RSS do veículo): parágrafo 1 (los angeles); parágrafo 12 (los angeles)",
+     "titulo": "O Skyline Festival 2027 revela um grande line-up underground",
+     "tituloOriginal": "Skyline Festival 2027 Reveals Huge Underground Lineup",
+     "traduzido": "traduzido do inglês",
+     "link": "https://edmhousenetwork.com/skyline-festival-2027-reveals-huge-underground-lineup/",
+     "veiculo": "EDM House Network",
+     "dominio": "edmhousenetwork.com",
+     "publicado": "2026-12-06T23:40",
+     "primeiroVisto": "2026-12-04T05:21",
+     "fontes": 1,
+     "confirmado": false,
+     "quente": true,
+     "regiao": "int",
+     "regiaoMotivo": "cidade: matéria (RSS do veículo): parágrafo 1 (los angeles); parágrafo 12 (los angeles)",
+     "categoria": "Música",
+     "linkDireto": true,
+     "tambemEm": [],
+     "via": "Google Notícias: DJs (EUA)"
+    },
+    {
      "id": "5f1b67033c59",
      "pot": {
       "nota": 19,
@@ -7382,7 +7340,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "14 h 08"
+      "semPortalHa": "14 h 12"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (4 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -7413,7 +7371,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "14 h 08"
+      "semPortalHa": "14 h 12"
      },
      "local": "África do Sul (cidade não citada)",
      "localComo": "matéria (busca WordPress do veículo): país citado \"south africa\", cidade não citada",
@@ -7435,37 +7393,6 @@
      "via": "Google Notícias: DJs (EUA)"
     },
     {
-     "id": "2b78e4a28862",
-     "pot": {
-      "nota": 19,
-      "faixa": "opcional",
-      "provisoria": true,
-      "rotulo": "⏳ 19% provisória · opcional",
-      "motivo": "saiu há 14 h · nota provisória: só 1 veículo até agora"
-     },
-     "emApuracao": true,
-     "furo": {
-      "semPortalHa": "14 h 08"
-     },
-     "local": "Exterior (cidade não citada)",
-     "semCidadeMotivo": "matéria lida (9 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
-     "titulo": "Focalistic – Gumba Fire ft. Optimist Music ZA, Benzoo, Mellow & Sleazy",
-     "link": "https://www2.trendyhiphop.com/songs/focalistic-gumba-fire-mr-jazziq/",
-     "veiculo": "TrendyHipHop",
-     "dominio": "www2.trendyhiphop.com",
-     "publicado": "2026-12-06T21:00",
-     "primeiroVisto": "2026-12-05T22:45",
-     "fontes": 1,
-     "confirmado": false,
-     "quente": false,
-     "regiao": "int",
-     "regiaoMotivo": "Internacional: busca DJs (EUA)",
-     "categoria": "Música",
-     "linkDireto": true,
-     "tambemEm": [],
-     "via": "Google Notícias: DJs (EUA)"
-    },
-    {
      "id": "e4f7089e96fd",
      "pot": {
       "nota": 31,
@@ -7476,7 +7403,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "14 h 57"
+      "semPortalHa": "15 h 01"
      },
      "local": "México (cidade não citada)",
      "localComo": "matéria (página inicial do veículo): país citado \"mexico\", cidade não citada",
@@ -7508,7 +7435,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "17 h 14"
+      "semPortalHa": "17 h 18"
      },
      "local": "EUA (cidade não citada)",
      "localComo": "matéria (RSS do veículo): país citado \"estados unidos\", cidade não citada",
@@ -7540,7 +7467,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "17 h 38"
+      "semPortalHa": "17 h 42"
      },
      "local": "Los Angeles, EUA",
      "localComo": "matéria (página inicial do veículo): linha de abertura \"Los Angeles\" (los angeles); parágrafo 1 (los angeles)",
@@ -7561,6 +7488,39 @@
      "via": "Google Notícias: festivais 1"
     },
     {
+     "id": "834a1427031a",
+     "pot": {
+      "nota": 19,
+      "faixa": "opcional",
+      "provisoria": true,
+      "rotulo": "⏳ 19% provisória · opcional",
+      "motivo": "saiu há 19 h · nota provisória: só 1 veículo até agora"
+     },
+     "emApuracao": true,
+     "furo": {
+      "semPortalHa": "19 h 26"
+     },
+     "local": "Londres, Reino Unido",
+     "localComo": "matéria (sitemap do veículo): parágrafo 1 (londres); parágrafo 3 (londres)",
+     "titulo": "Mick Jagger se abre para Rick Beato",
+     "tituloOriginal": "Mick Jagger opens up to Rick Beato",
+     "traduzido": "traduzido do inglês",
+     "link": "https://www.radiorock.com.br/es/noticias/mick-jagger-entrevista-rick-beato-samba-sympathy-brasil",
+     "veiculo": "89 A Rádio Rock",
+     "dominio": "radiorock.com.br",
+     "publicado": "2026-12-06T15:45",
+     "primeiroVisto": "2026-12-07T03:00",
+     "fontes": 1,
+     "confirmado": false,
+     "quente": false,
+     "regiao": "int",
+     "regiaoMotivo": "cidade: matéria (sitemap do veículo): parágrafo 1 (londres); parágrafo 3 (londres)",
+     "categoria": "Música",
+     "linkDireto": true,
+     "tambemEm": [],
+     "via": "Google Notícias: samba (EUA)"
+    },
+    {
      "id": "f0c428514dd6",
      "pot": {
       "nota": 31,
@@ -7571,7 +7531,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "20 h 02"
+      "semPortalHa": "20 h 06"
      },
      "local": "cidade não identificada",
      "semCidadeMotivo": "erro ao abrir a matéria: HTTP 403",
@@ -7604,7 +7564,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "20 h 16"
+      "semPortalHa": "20 h 20"
      },
      "local": "Austrália (cidade não citada)",
      "localComo": "matéria (busca WordPress do veículo): país citado \"australia\", cidade não citada",
@@ -7638,7 +7598,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "23 h 50"
+      "semPortalHa": "23 h 54"
      },
      "local": "EUA (cidade não citada)",
      "localComo": "matéria (página inicial do veículo): país citado \"usa\", cidade não citada",
@@ -7672,7 +7632,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "35 h 23"
+      "semPortalHa": "35 h 28"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (8 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -7742,21 +7702,15 @@
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
-    "titulo": "Projeto 'Céu nas Praças' leva pagode gospel e arrecada alimentos hoje no Sá Viana",
-    "veiculo": "G1",
-    "dominio": "g1.globo.com",
-    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
-   },
-   {
-    "titulo": "Sorriso Maroto faz balanço de 2026 e prepara aniversário de 30 an",
-    "veiculo": "Billboard Brasil",
-    "dominio": "billboard.com.br",
-    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
-   },
-   {
     "titulo": "Aos 82 anos e após vencer o Grammy Latino, Leci Brandão é homenageada por Cissa Guimarães no Dia Nacional do Samba",
     "veiculo": "Terra",
     "dominio": "terra.com.br",
+    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
+   },
+   {
+    "titulo": "Projeto 'Céu nas Praças' leva pagode gospel e arrecada alimentos hoje no Sá Viana",
+    "veiculo": "G1",
+    "dominio": "g1.globo.com",
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
@@ -7832,15 +7786,15 @@
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
-    "titulo": "Sarau de samba e poesia negra acontece nesta segunda-feira na Uniso - PORQUE - O Jornalismo que faltava",
-    "veiculo": "www.portalporque.com.br",
-    "dominio": "portalporque.com.br",
-    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
-   },
-   {
     "titulo": "Theresa Rachel anima o domingo com clássicos do samba",
     "veiculo": "G1",
     "dominio": "g1.globo.com",
+    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
+   },
+   {
+    "titulo": "Sarau de samba e poesia negra acontece nesta segunda-feira na Uniso - PORQUE - O Jornalismo que faltava",
+    "veiculo": "www.portalporque.com.br",
+    "dominio": "portalporque.com.br",
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
@@ -7884,6 +7838,12 @@
     "veiculo": "Folha de S.Paulo",
     "dominio": "www1.folha.uol.com.br",
     "motivo": "veículo com paywall (www1.folha.uol.com.br), não lido"
+   },
+   {
+    "titulo": "Sorriso Maroto faz balanço de 2026 e prepara aniversário de 30 an",
+    "veiculo": "Billboard Brasil",
+    "dominio": "billboard.com.br",
+    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
     "titulo": "Emílio Santiago tem obra redescoberta e será regravado por Mumuzinho: 'Ele era referência para todos nós'",
@@ -7952,12 +7912,6 @@
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
-    "titulo": "Leonid Desyatnikov and the afterlife of Soviet musical culture",
-    "veiculo": "New Eastern Europe",
-    "dominio": "neweasterneurope.eu",
-    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
-   },
-   {
     "titulo": "Alness man caught smuggling drugs into major music festival is sentenced",
     "veiculo": "Ross-shire Journal",
     "dominio": "ross-shirejournal.co.uk",
@@ -7968,6 +7922,12 @@
     "veiculo": "We Rave You",
     "dominio": "weraveyou.com",
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
+   },
+   {
+    "titulo": "Nicki Minaj – If It’s Okay Ft. David Guetta & Davido",
+    "veiculo": "Voxtrendy",
+    "dominio": "web.voxtrendy.net",
+    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    }
   ],
   "nacional": [
@@ -7975,11 +7935,6 @@
     "titulo": "AO VIVO: Fábrica do Samba recebe minidesfiles do Carnaval SP 2027",
     "veiculo": "SRzd",
     "motivo": "matéria lida (2 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto"
-   },
-   {
-    "titulo": "Belo e Rodriguinho revelam motivo de briga que os deixou 15 anos sem se falar",
-    "veiculo": "Portal Márcia Piovesan",
-    "motivo": "matéria lida (2 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
    },
    {
     "titulo": "Nem a chuva desanima: Fabinho faz a festa com muito pagode na Quinta da Boa Vista",
@@ -7997,14 +7952,14 @@
     "motivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
    },
    {
-    "titulo": "Rancho Alegre D’Oeste valoriza artistas locais em apresentações musicais",
-    "veiculo": "Gazeta Regional",
-    "motivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
-   },
-   {
     "titulo": "Sesc PR recebe inscrições para edital de música até 28 de dezembro",
     "veiculo": "Preto no Branco",
     "motivo": "matéria lida (15 parágrafos, página inicial do veículo), nenhuma cidade citada no texto"
+   },
+   {
+    "titulo": "Rancho Alegre D’Oeste valoriza artistas locais em apresentações musicais",
+    "veiculo": "Gazeta Regional",
+    "motivo": "matéria lida (7 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
    },
    {
     "titulo": "Lagoa Santa inaugura Natal Iluminado nesta segunda-feira com luzes, música e neve na praça",
@@ -8060,6 +8015,11 @@
     "titulo": "Supernova lança segunda mixtape, com 18 faixas e cinco videoclipes, em parceria com a Interscope",
     "veiculo": "Rolling Stone Brasil",
     "motivo": "matéria lida (8 parágrafos, link direto), nenhuma cidade citada no texto"
+   },
+   {
+    "titulo": "Sudan Governor Warns of Attack Near Ethiopia",
+    "veiculo": "The Rio Times",
+    "motivo": "matéria lida (18 parágrafos, link direto), nenhuma cidade citada no texto"
    },
    {
     "titulo": "Martinho da Vila: 'A tentativa de mudar a nossa história é mais uma forma de racismo'",
@@ -8150,6 +8110,11 @@
     "titulo": "Damon Albarn lança duas músicas da trilha de Artificial, filme de Luca Guadagnino sobre a OpenAI",
     "veiculo": "Moodgate",
     "motivo": "matéria lida (6 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
+   },
+   {
+    "titulo": "Banco do Brasil e Visa levam experiência com IA ao Primavera Sound",
+    "veiculo": "Live MKT News",
+    "motivo": "matéria lida (18 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
    }
   ]
  }
