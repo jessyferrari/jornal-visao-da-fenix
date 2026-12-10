@@ -46,4 +46,4 @@ fetch('paradas.json',{cache:'no-store'}).then(r=>r.json()).then(P=>{let o='<h2 i
  o+='<details class="gen"><summary>Top 10 geral de cada parada</summary>'+P.topGeral.map(t=>lst({...t,deTotal:'',soDoGenero:false,fonte:t.fonte}).replace(/posição na parada geral \(\s*músicas\)/,'top 10 geral')).join('')+'</details>';
  const f=P.fontes.filter(x=>!x.ok);o+='<div class="m">Fontes: Spotify (kworb.net), Apple Music e iTunes (Apple), Deezer, Billboard e Google Notícias. '+(f.length?'Não responderam nesta rodada: '+f.map(x=>e(x.nome)).join(', ')+'.':'Todas responderam.')+' Gênero: o da própria Apple, ou a lista do jornal quando a Apple não separa (arrocha, piseiro).</div>';
  document.getElementById('pd').innerHTML=o;}).catch(()=>{document.getElementById('pd').innerHTML='<h2 id="paradas">5. 📊 Paradas por gênero</h2><div class="vz">As paradas ainda não foram geradas.</div>';});
-</script></body></html>
+</script><script src="postar.js" defer></script></body></html>

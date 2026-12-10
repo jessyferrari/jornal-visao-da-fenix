@@ -42,4 +42,4 @@ fetch('series.json?'+Date.now()).then(r=>r.json()).then(j=>{
  '<h2 id="fontes">Fontes desta rodada</h2><div class="m">'+j.fontes.map(f=>(f.ok?'✅ ':'⚠️ ')+e(f.nome)+(f.ok?' ('+f.itens+')':' ('+e(f.erro)+')')).join(' · ')+'</div>';
  const q=document.getElementById('q');q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('[data-t]').forEach(d=>d.style.display=!v||d.dataset.t.includes(v)?'':'none');};
 }).catch(()=>{document.getElementById('at').textContent='Não consegui carregar agora. Tente de novo em instantes.';});
-</script></body></html>
+</script><script src="postar.js" defer></script></body></html>

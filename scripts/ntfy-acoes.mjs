@@ -34,10 +34,15 @@ export function botoesApurar({ link, titulo, texto, pot, origem, id, CMD, ASS, S
 // 18/11 (Jessyca): prioridade 1 (Opcional ou nota provisória) não vai ao celular: segue para <tópico>-mesa, que só a Mesa de Postagem do agente lê
 export const MESA = '-mesa';
 export const paraMesa = (m) => (m && m.priority === 1 && m.topic && !String(m.topic).endsWith(MESA) ? { ...m, topic: String(m.topic) + MESA } : m);
-export function toqueNoNtfy(m0) {
+/** 10/12 (Jessyca: "clico na notificação e não consigo escolher no ato como aquela notícia vai ser postada"): o toque no aviso de UMA notícia
+ *  abre a Mesa já na escolha do formato (Carrossel, Reel, Vídeo, Imagem). Os botões continuam no aviso (segurar o aviso). */
+export const linkPostarAgora = (CMD, link, titulo) => (CMD && /^https?:\/\//.test(link || '') ? JORNAL + '/mesa.html#' + new URLSearchParams({ c: CMD + '-mesa', a: 'agora', l: link, t: String(titulo || '').replace(/^[^\p{L}\p{N}]+/u, '').replace(/^(Possível exclusivo|Diz que é exclusivo|Confirmado|Subindo agora)\s*:\s*/i, '').slice(0, 200) }).toString() : '');
+export function toqueNoNtfy(m0, CMD = process.env.NTFY_TOPIC_COMANDO || '') {
   const m = paraMesa(m0);
   const c = String(m.click || ''), a = m.actions || [];
   if (!/^https?:\/\//.test(c) || c.startsWith(JORNAL) || !a.length) return m;   // resumos e páginas do jornal continuam abrindo o jornal
+  const pa = linkPostarAgora(CMD, c, m.title);
+  if (pa) { const r = { ...m, click: pa }; if (!a.some((x) => x.action === 'view' && x.url === c) && a.length < 3) r.actions = [...a, { action: 'view', label: 'Ver notícia', url: c, clear: false }]; return r; }
   const temLink = a.some((x) => x.action === 'view' && x.url === c);
   if (!temLink && a.length >= 3) return m;   // sem espaço para o botão Ver notícia: mantém o toque no site para não perder o link
   const r = { ...m }; delete r.click;

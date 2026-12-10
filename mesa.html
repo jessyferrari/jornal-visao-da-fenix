@@ -39,7 +39,11 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
 // Não dá para mandar o POST daqui (outro site é bloqueado de propósito, e o túnel pede senha). Depois de confirmar, o celular abre a página
 // do agente que já existe no notebook (/fenix-os/painel/agente.html#reiniciar): o botão está no topo. Com #c=...&atualizar=1, a confirmação já aparece.
 (() => {
-  const q = new URLSearchParams(location.hash.slice(1)), c = q.get('c') || '', aba = (q.get('a') || '').replace(/[^\w-]/g, '');
+  // 10/12 (Jessyca: "dentre todas as notícias, eu já quero postar aquela naquele momento e escolher como"): a página guarda o tópico neste celular
+  // (os botões ⚡ Postar das listas do jornal usam o mesmo), e #...&a=agora&l=<link>&t=<título>&f=<formato> abre a Mesa já na escolha do formato.
+  const q = new URLSearchParams(location.hash.slice(1)), aba = (q.get('a') || '').replace(/[^\w-]/g, '');
+  let c = q.get('c') || ''; try { if (/^[\w-]{6,80}$/.test(c)) localStorage.setItem('fenixMesaC', c); else c = localStorage.getItem('fenixMesaC') || ''; } catch {}
+  const agora = aba === 'agora' ? new URLSearchParams({ l: q.get('l') || '', t: q.get('t') || '', ...(q.get('f') ? { f: q.get('f') } : {}) }).toString() : '';
   const querHash = q.get('atualizar') === '1';
   const $ = (id) => document.getElementById(id), inicio = Date.now();
   let timer = 0, timerMesa = 0, timerTravou = 0, rodando = false, rodandoDesde = 0, querAtualizar = false, destino = '';
@@ -58,7 +62,7 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
     mostrar('O notebook está ocupado', 'Ele não respondeu em 20 segundos (deve estar terminando uma produção). Tento de novo sozinha a cada 5 s e abro a Mesa assim que ele responder.', true, tentarJa);
     depois(5000);
   }
-  const caminhoMesa = () => '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '');
+  const caminhoMesa = () => '/fenix-os/painel/mesa.html' + (agora ? '#agora&' + agora : aba ? '#' + aba : '');
   const caminhoAgente = '/fenix-os/painel/agente.html?voltar=mesa#reiniciar';   // 10/12: depois de atualizar, o agente novo volta para a Mesa
   if (!/^[\w-]{6,80}$/.test(c)) { atzVisivel(false); return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>'); }
   // todo pedido de rede tem prazo: sem ele, uma resposta que nunca vem deixava a tela girando para sempre

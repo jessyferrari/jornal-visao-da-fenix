@@ -264,6 +264,8 @@ if (changed) {
     if (!html.includes('src="nota.js"')) html = html.replace(/<\/body>/, '<script src="nota.js" defer></script></body>');
     // 🌐 busca universal (20/11): jornal + internet ao vivo (busca-web.js, fora do app), incluída uma vez só
     if (!html.includes('src="busca-web.js"')) html = html.replace(/<\/body>/, '<script src="busca-web.js" defer></script></body>');
+    // ⚡ Postar agora (10/12): cada manchete abre os 4 formatos na Mesa (postar.js, fora do app), incluído uma vez só
+    if (!html.includes('src="postar.js"')) html = html.replace(/<\/body>/, '<script src="postar.js" defer></script></body>');
     fs.writeFileSync('index.html', html);
     // nova versão do service worker a cada edição → bust do cache no cliente
     if (fs.existsSync('sw.js')) {

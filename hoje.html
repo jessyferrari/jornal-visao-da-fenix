@@ -46,5 +46,5 @@ fetch('hoje.json',{cache:'no-cache'}).then(r=>r.json()).then(h=>{
  document.getElementById('imp').innerHTML=h.importantes.length?h.importantes.map(item).join(''):'<div class="vazio">Nada com 3 ou mais veículos fora da lista acima.</div>';
 }).catch(()=>{document.getElementById('atual').textContent='O painel aparece depois da próxima rodada do robô.';});
 </script>
-</body>
+<script src="postar.js" defer></script></body>
 </html>

@@ -48,4 +48,4 @@ fetch('games.json?'+Date.now()).then(r=>r.json()).then(j=>{
  M.innerHTML=['Todos',...(j.modalidades||[])].map(m=>'<button data-m="'+(m==='Todos'?'':e(m))+'"'+(m==='Todos'?' class="on"':'')+'>'+e(m)+'</button>').join('');
  M.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;mod=b.dataset.m;M.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filtra();};q.oninput=filtra;
 }).catch(()=>{document.getElementById('at').textContent='Não consegui carregar agora. Tente de novo em instantes.';});
-</script></body></html>
+</script><script src="postar.js" defer></script></body></html>
