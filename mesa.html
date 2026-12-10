@@ -59,7 +59,7 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
     depois(5000);
   }
   const caminhoMesa = () => '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '');
-  const caminhoAgente = '/fenix-os/painel/agente.html#reiniciar';
+  const caminhoAgente = '/fenix-os/painel/agente.html?voltar=mesa#reiniciar';   // 10/12: depois de atualizar, o agente novo volta para a Mesa
   if (!/^[\w-]{6,80}$/.test(c)) { atzVisivel(false); return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>'); }
   // todo pedido de rede tem prazo: sem ele, uma resposta que nunca vem deixava a tela girando para sempre
   const prazo = (ms) => { const a = new AbortController(); setTimeout(() => a.abort(), ms); return a.signal; };
