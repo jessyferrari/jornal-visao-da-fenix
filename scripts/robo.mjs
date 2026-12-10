@@ -5,7 +5,9 @@ import { aplicarAtalhos } from './atalhos.mjs';
 import { botoesApurar, toqueNoNtfy, confirmadosDeApuracao, podeConfirmar, marcarConfirmado, linkMesa, rotuloCurto } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
-import { paraPtBr } from './pt-br.mjs';   // 10/12 (t463u): português de Portugal vira português do Brasil em todo aviso
+import { paraPtBr } from './pt-br.mjs';
+import { corrigirNomes as _corrigirNomes } from './nomes.mjs';   // 10/12: grafia certa dos nomes confirmados em todo aviso
+const corrigirNomes = (t) => _corrigirNomes(t).texto;   // 10/12 (t463u): português de Portugal vira português do Brasil em todo aviso
 import { arquivar } from './busca-arquivo.mjs';
 import { tituloDoItem } from './titulo.mjs';
 import { alegaExclusivo, rastrear, googleParaMarcados, selo, textoConfirmado, primeiro, campoSelo } from './exclusivo.mjs';
@@ -389,8 +391,8 @@ function decidirAviso(st, i, agora) {
 }
 function marcarHistoria(st, dec) { if (dec && dec.k) { st.historiasAvisadas = st.historiasAvisadas || {}; st.historiasAvisadas[dec.k] = dec.atual; } }
 const post = async m => {
-  if (m && typeof m.title === 'string') m = { ...m, title: paraPtBr(m.title) };
-  if (m && typeof m.message === 'string') m = { ...m, message: paraPtBr(m.message) };
+  if (m && typeof m.title === 'string') m = { ...m, title: corrigirNomes(paraPtBr(m.title)) };
+  if (m && typeof m.message === 'string') m = { ...m, message: corrigirNomes(paraPtBr(m.message)) };
   if (DISJ.aberto()) { FALHAS.push('ntfy fora nesta rodada: ' + m.title); console.log('ntfy fora nesta rodada, fica para a próxima:', m.title); return false; }
   const corpo = JSON.stringify(toqueNoNtfy({ topic: TOPIC, icon: ICONE, actions: [ABRIR], ...m }));   // 17/11: aviso de uma notícia abre o ntfy com os botões
   for (let t = 0; t < 5; t++) {
