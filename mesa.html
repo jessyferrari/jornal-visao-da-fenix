@@ -42,24 +42,36 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
   const q = new URLSearchParams(location.hash.slice(1)), c = q.get('c') || '', aba = (q.get('a') || '').replace(/[^\w-]/g, '');
   const querHash = q.get('atualizar') === '1';
   const $ = (id) => document.getElementById(id), inicio = Date.now();
-  let timer = 0, timerMesa = 0, rodando = false, querAtualizar = false, destino = '';
+  let timer = 0, timerMesa = 0, timerTravou = 0, rodando = false, rodandoDesde = 0, querAtualizar = false, destino = '';
   const mostrar = (t, m, girando = true, botoes = '') => { $('t').textContent = t; $('m').textContent = m; $('anel').style.display = girando ? '' : 'none'; $('bt').innerHTML = botoes; };
   const tentarJa = '<a class="b lin" href="#" id="ja">Tentar agora</a>';
   const abrirMesa = '<a class="b lin" href="#" id="mesaJa">Abrir a Mesa agora</a>';
   const atzVisivel = (v) => { $('atz').hidden = !v; if (!v) $('atzConfirma').hidden = true; };
-  const ir = (u, caminho) => { clearTimeout(timer); clearTimeout(timerMesa); location.replace(u + caminho); };
+  // 10/12 (Jessyca: ficou em "Abrindo a Mesa de Postagem" girando, com o agente verde no notebook): o notebook ocupado deixa a página do endereço novo sem resposta
+  // e a navegação fica pendurada com ESTA tela por cima. Agora, 20 s depois de ir, confere se o notebook responde: se não, cancela a navegação, avisa em português e
+  // volta a procurar; se responde (pedido de usuário e senha na tela), só orienta e espera.
+  const ir = (u, caminho) => { clearTimeout(timer); clearTimeout(timerMesa); clearTimeout(timerTravou); timerTravou = setTimeout(() => travou(u), 20000); location.replace(u + caminho); };
+  async function travou(u) {
+    if (await responde(u)) { mostrar('Abrindo a Mesa de Postagem', 'Se aparecer o pedido de usuário e senha, digite fenix e a senha do celular. Se não aparecer nada, toque em Tentar agora.', true, tentarJa); timerTravou = setTimeout(() => travou(u), 20000); return; }
+    try { window.stop(); } catch {}
+    destino = '';
+    mostrar('O notebook está ocupado', 'Ele não respondeu em 20 segundos (deve estar terminando uma produção). Tento de novo sozinha a cada 5 s e abro a Mesa assim que ele responder.', true, tentarJa);
+    depois(5000);
+  }
   const caminhoMesa = () => '/fenix-os/painel/mesa.html' + (aba ? '#' + aba : '');
   const caminhoAgente = '/fenix-os/painel/agente.html#reiniciar';
   if (!/^[\w-]{6,80}$/.test(c)) { atzVisivel(false); return mostrar('Link incompleto', 'Abra a Mesa pelo link fixo do painel do Fênix (QR code) ou pela notificação.', false, '<a class="b lin" href="./">Abrir o jornal</a>'); }
+  // todo pedido de rede tem prazo: sem ele, uma resposta que nunca vem deixava a tela girando para sempre
+  const prazo = (ms) => { const a = new AbortController(); setTimeout(() => a.abort(), ms); return a.signal; };
   async function links() {
-    const r = await fetch('https://ntfy.sh/' + c + '/json?poll=1&since=12h', { cache: 'no-store' });
+    const r = await fetch('https://ntfy.sh/' + c + '/json?poll=1&since=12h', { cache: 'no-store', signal: prazo(10000) });
     const ls = (await r.text()).trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && x.event === 'message').reverse();
     const out = [];
     for (const x of ls) { try { const u = String(JSON.parse(x.message).url || '').replace(/\/$/, ''); if (/^https:\/\/[^\s"<>]+$/.test(u) && !out.includes(u)) out.push(u); } catch {} }
     return out.slice(0, 3);
   }
   // o túnel pede senha (401): no-cors não mostra a resposta, mas só termina se o endereço existe e responde; endereço morto cai no catch
-  async function responde(u) { try { await fetch(u + '/fenix-os/painel/index.html?v=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) }); return true; } catch { return false; } }
+  async function responde(u) { try { await fetch(u + '/fenix-os/painel/index.html?v=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: prazo(8000) }); return true; } catch { return false; } }
   const depois = (ms) => { clearTimeout(timer); timer = setTimeout(rodada, ms); };
   function irAoEncontrar(u) {
     destino = u;
@@ -73,7 +85,7 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
     timerMesa = setTimeout(() => ir(u, caminhoMesa()), 4000);
   }
   async function rodada() {
-    if (rodando) return; rodando = true;
+    if (rodando && Date.now() - rodandoDesde < 45000) return; rodando = true; rodandoDesde = Date.now();   // 45 s: rodada pendurada não impede a próxima
     try {
       const confirmando = () => !$('atzConfirma').hidden;
       let ls; try { ls = await links(); } catch { if (confirmando()) return depois(10000); mostrar('Sem internet no celular agora', 'Tento de novo sozinha em 10 s.', true, tentarJa); return depois(10000); }
@@ -114,7 +126,7 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
   }
   document.addEventListener('click', (e) => {
     const id = e.target && e.target.id;
-    if (id === 'ja') { e.preventDefault(); mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); }
+    if (id === 'ja') { e.preventDefault(); clearTimeout(timerTravou); try { window.stop(); } catch {} destino = ''; mostrar('Procurando o link do notebook', 'Um instante.'); rodada(); }
     if (id === 'mesaJa' && destino) { e.preventDefault(); ir(destino, caminhoMesa()); }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !querAtualizar && !destino) rodada(); });

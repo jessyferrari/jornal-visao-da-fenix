@@ -41,6 +41,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
   const path = u.pathname;
+  // 10/12: a página do link fixo (mesa.html) nunca passa pelo cache: ela lê o endereço vivo do notebook e uma cópia velha ou um pedido sem prazo a deixava girando
+  if (/\/mesa\.html$/.test(path)) return;
   const isNav = e.request.mode === 'navigate';
 
   // edicao.json: chave estável + ignoreSearch (ignora ?t= do cliente)
