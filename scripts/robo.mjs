@@ -5,6 +5,7 @@ import { aplicarAtalhos } from './atalhos.mjs';
 import { botoesApurar, toqueNoNtfy, confirmadosDeApuracao, podeConfirmar, marcarConfirmado, linkMesa, rotuloCurto } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
+import { paraPtBr } from './pt-br.mjs';   // 10/12 (t463u): português de Portugal vira português do Brasil em todo aviso
 import { arquivar } from './busca-arquivo.mjs';
 import { tituloDoItem } from './titulo.mjs';
 import { alegaExclusivo, rastrear, googleParaMarcados, selo, textoConfirmado, primeiro, campoSelo } from './exclusivo.mjs';
@@ -366,7 +367,30 @@ const ABRIR = { action: 'view', label: 'Abrir jornal', url: B, clear: false };
 const espera = ms => new Promise(z => setTimeout(z, ms));
 const FALHAS = [];
 const DISJ = criarDisjuntor();   // 20/11: prazo total para avisos e disjuntor (ver scripts/disjuntor.mjs)
+
+// 10/12 (t463u): a mesma peça (Prêmio Multishow 2026, 71%, Gshow) avisou 3 vezes (01:53, 01:54, 02:01). Uma história = um aviso.
+// Só volta a avisar se mudou de verdade (ganhou fonte ou a nota subiu de faixa); aí o título diz "atualizada".
+const faixaDe = (pot) => !pot ? '' : (pot.nota >= 90 ? 'nao-deixe' : pot.nota >= 70 ? 'vale' : 'opcional') + (pot.provisoria ? '-prov' : '');
+function chaveHistoria(i) {
+  const t = String(i.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return t.slice(0, 120) || String(i.key || '');
+}
+function decidirAviso(st, i, agora) {
+  st.historiasAvisadas = st.historiasAvisadas || {};
+  const k = chaveHistoria(i), ant = st.historiasAvisadas[k];
+  const atual = { fontes: (i.cov && i.cov.n) || 1, faixa: faixaDe(i.pot), t: agora };
+  if (ant && agora - ant.t < 48 * 3600e3) {
+    const ordem = { '': 0, 'opcional': 1, 'opcional-prov': 1, 'vale-prov': 1, 'vale': 2, 'nao-deixe-prov': 2, 'nao-deixe': 3 };
+    const mudou = atual.fontes > (ant.fontes || 1) || (ordem[atual.faixa] || 0) > (ordem[ant.faixa] || 0);
+    if (!mudou) return { enviar: false };
+    return { enviar: true, atualizada: true, k, atual };
+  }
+  return { enviar: true, atualizada: false, k, atual };
+}
+function marcarHistoria(st, dec) { if (dec && dec.k) { st.historiasAvisadas = st.historiasAvisadas || {}; st.historiasAvisadas[dec.k] = dec.atual; } }
 const post = async m => {
+  if (m && typeof m.title === 'string') m = { ...m, title: paraPtBr(m.title) };
+  if (m && typeof m.message === 'string') m = { ...m, message: paraPtBr(m.message) };
   if (DISJ.aberto()) { FALHAS.push('ntfy fora nesta rodada: ' + m.title); console.log('ntfy fora nesta rodada, fica para a próxima:', m.title); return false; }
   const corpo = JSON.stringify(toqueNoNtfy({ topic: TOPIC, icon: ICONE, actions: [ABRIR], ...m }));   // 17/11: aviso de uma notícia abre o ntfy com os botões
   for (let t = 0; t < 5; t++) {
@@ -394,10 +418,10 @@ if (!seed) {
   // URGENTE sempre primeiro (novos já vem ordenado: urgente, depois mais recente)
   // URGENTE não espera a janela: até 3 urgentes extras por janela de 15 min
   const naHora = novos.filter((x, ix) => ix < livres || (x.urg && (R.urg || 0) + novos.slice(livres, ix).filter(y => y.urg).length < 3));
-  for (const i of naHora) { const ok = await post({ title: tituloComNota(i.pot, i.title), message: (i.urg ? '🚨 Urgente: acabou de acontecer\n' : '') + (i.pot ? linhaNota(i.pot) + '\n' : '') + (i.fmt && ((i.cov && i.cov.n) || 1) >= 2 ? linhaFormato(i.fmt) + '\n' : '') + i.src + ' · ' + fmtB(i.pub) + (i.tr ? ' · ' + i.tr : '') + (i.outros.length ? ' · também em ' + i.outros.slice(0,3).join(', ') : '') + (i.excl && i.excl.tipo !== 'confirmado' ? '\n' + i.excl.texto : '') + (((i.cov && i.cov.n) || 1) < 2 ? '\n🔎 Em apuração: só 1 fonte até agora (sem Sim, publicar até a 2ª fonte)' : ''), click: i.link, priority: prioridadeNota(i.pot, i.urg ? 4 : 2), tags: [i.urg ? 'rotating_light' : (i.sec === 'tech' ? 'computer' : 'newspaper')], ...botoes(i) });
+  for (const i of naHora) { const decH = decidirAviso(st, i, now); if (!decH.enviar) { console.log('aviso repetido da mesma história, não sai de novo:', i.title.slice(0, 80)); continue; } const ok = await post({ title: (decH.atualizada ? '🔄 Atualizada · ' : '') + tituloComNota(i.pot, i.title), message: (i.urg ? '🚨 Urgente: acabou de acontecer\n' : '') + (i.pot ? linhaNota(i.pot) + '\n' : '') + (i.fmt && ((i.cov && i.cov.n) || 1) >= 2 ? linhaFormato(i.fmt) + '\n' : '') + i.src + ' · ' + fmtB(i.pub) + (i.tr ? ' · ' + i.tr : '') + (i.outros.length ? ' · também em ' + i.outros.slice(0,3).join(', ') : '') + (i.excl && i.excl.tipo !== 'confirmado' ? '\n' + i.excl.texto : '') + (((i.cov && i.cov.n) || 1) < 2 ? '\n🔎 Em apuração: só 1 fonte até agora (sem Sim, publicar até a 2ª fonte)' : ''), click: i.link, priority: prioridadeNota(i.pot, i.urg ? 4 : 2), tags: [i.urg ? 'rotating_light' : (i.sec === 'tech' ? 'computer' : 'newspaper')], ...botoes(i) });
     if (ok && ((i.cov && i.cov.n) || 1) >= 2) limparApuracao(i);
     if (ok && ((i.cov && i.cov.n) || 1) < 2) st.apuracao[i.key] = { t: now, titulo: String(i.title).slice(0, 160) };   // 17/11: volta com Sim, publicar quando confirmar
-    if (ok) { enviados++; if (naHora.indexOf(i) < livres) R.n++; else R.urg = (R.urg || 0) + 1; if (EX.excl[i.key]) EX.excl[i.key].avisado = brIso(new Date(now)); } else naoSaiu.add(i.key); }
+    if (ok) marcarHistoria(st, decH); if (ok) { enviados++; if (naHora.indexOf(i) < livres) R.n++; else R.urg = (R.urg || 0) + 1; if (EX.excl[i.key]) EX.excl[i.key].avisado = brIso(new Date(now)); } else naoSaiu.add(i.key); }
   // o resto vai INTEIRO em resumos (nada cortado em 12): cada resumo cabe no limite de 4.000 caracteres do ntfy
   const extra = novos.filter(x => !naHora.includes(x)); if (!podeResumo) { for (const i of extra) naoSaiu.add(i.key); extra.length = 0; }   // resumo só a cada 15 min: o resto espera
   // 17/11: no resumo, o que vale postar (70%+) vem primeiro, em ordem de horário; depois o resto, também por horário
@@ -421,8 +445,9 @@ const SUB = subindo(all.filter(i => (!i.lang || i.tr) && i.cov && i.cov.n >= 3),
 if (seed) { for (const x of SUB) for (const k of x.chaves) st.subindo[k] = 'semente'; }
 else for (const x of SUB) { const i = x.i, vs = valePostar(i.pot);
   if (!podeSubindo(st, { agora: now, vale: vs })) continue;   // 20/11 (t330): Vale postar sai 24 h; o resto, só das 7h em diante; sem nota de Vale postar chega sem som (2)
+  const decS = decidirAviso(st, i, now); if (!decS.enviar) { console.log('subindo repetido da mesma história, não sai:', i.title.slice(0, 80)); continue; }
   const ok = await post({ title: vs ? tituloComNota(i.pot, '📈 Subindo agora: ' + i.title.slice(0, 140)) : '📈 Subindo agora: ' + i.title.slice(0, 150), message: (vs ? linhaNota(i.pot) + '\n' : '') + textoSubindo(x), click: i.link, priority: vs ? prioridadeNota(i.pot) : 2, tags: ['chart_with_upwards_trend', 'newspaper'], ...botoes(i) });
-  if (ok) { marcarSubindo(st, x, now); subEnv++; limparApuracao(i); } }
+  if (ok) { marcarHistoria(st, decS); marcarSubindo(st, x, now); subEnv++; limparApuracao(i); } }
 console.log('subindo agora:', SUB.length, 'fatos com 3+ veículos em 30 min | enviados', subEnv, '| hoje', (st.subindoDia || {}).n || 0);
 // ✅ confirmação de um "possível exclusivo": um 2º veículo publicou; chega com Sim, publicar (no máximo 3 por rodada)
 let confEnv = 0;
@@ -437,8 +462,9 @@ const jaConf = new Set([...EXC.map((c) => c.i.key), ...SUB.map((x) => x.i.key)])
 const CONF = confirmadosDeApuracao(all.filter(i => (!i.lang || i.tr) && i.cov && i.cov.n >= 2 && !jaConf.has(i.key)), st, { agora: now });
 let conf2 = 0;
 if (!seed) for (const { i, chave } of CONF) { if (conf2 >= 3 || !podeConfirmar(st, { agora: now })) break;
+  const decC = decidirAviso(st, i, now); if (!decC.enviar) { marcarConfirmado(st, chave, { agora: now }); console.log('confirmação repetida da mesma história, não sai:', i.title.slice(0, 80)); continue; }
   const ok = await post({ title: tituloComNota(i.pot, '✅ Confirmado: ' + i.title.slice(0, 140)), message: (i.pot ? linhaNota(i.pot) + '\n' : '') + 'Antes em apuração, agora em ' + i.cov.n + ' veículos: ' + [i.src, ...i.grp.map(g => g.src)].slice(0, 4).join(', '), click: i.link, priority: prioridadeNota(i.pot, 2), tags: ['white_check_mark', 'newspaper'], ...botoes(i) });
-  if (ok) { marcarConfirmado(st, chave, { agora: now }); conf2++; } }
+  if (ok) { marcarHistoria(st, decC); marcarConfirmado(st, chave, { agora: now }); conf2++; } }
 console.log('em apuração que confirmou: ' + CONF.length + ' | avisos enviados ' + conf2 + ' | em apuração guardadas ' + Object.keys(st.apuracao).length);
 console.log('push enviados', enviados, 'novos', novos.length, '| não saíram (voltam na próxima rodada):', naoSaiu.size, FALHAS.length ? '| falhas: ' + FALHAS.join(' / ') : '');
-fs.writeFileSync(STATE, JSON.stringify({ apuracao: st.apuracao, confDia: st.confDia, edicao1min: st.edicao1min, ritmo: st.ritmo, subindo: st.subindo, subindoDia: st.subindoDia, atualizado: new Date(now).toISOString(), vistos: [...all.map(i => i.key).filter(k => !vistos.has(k) && !naoSaiu.has(k)), ...st.vistos].slice(0,6000) }));
+fs.writeFileSync(STATE, JSON.stringify({ historiasAvisadas: st.historiasAvisadas, apuracao: st.apuracao, confDia: st.confDia, edicao1min: st.edicao1min, ritmo: st.ritmo, subindo: st.subindo, subindoDia: st.subindoDia, atualizado: new Date(now).toISOString(), vistos: [...all.map(i => i.key).filter(k => !vistos.has(k) && !naoSaiu.has(k)), ...st.vistos].slice(0,6000) }));
