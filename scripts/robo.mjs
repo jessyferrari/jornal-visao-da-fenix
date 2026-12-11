@@ -11,6 +11,7 @@ const corrigirNomes = (t) => _corrigirNomes(t).texto;   // 10/12 (t463u): portug
 import { arquivar } from './busca-arquivo.mjs';
 import { tituloDoItem } from './titulo.mjs';
 import { lerDataFeed, separarPlantao } from './data-feed.mjs';
+import { ehGoogleNews, resolverGoogleNews } from './google-link.mjs';
 import { alegaExclusivo, rastrear, googleParaMarcados, selo, textoConfirmado, primeiro, campoSelo } from './exclusivo.mjs';
 import { subindo, podeSubindo, marcarSubindo, textoSubindo } from './subindo.mjs';
 import { notaPotencial, prioridadeNota, tituloComNota, linhaNota, PRIORIDADE_EXCLUSIVO, valePostar } from './potencial.mjs';
@@ -92,6 +93,17 @@ const words = t => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 
 const now = Date.now();
 const lidos = (await Promise.all(FEEDS.map(ler))).flat().filter(i => i.ts <= now + 5*60e3);
+// 11/12: Reuters e AP chegam com link do Google Notícias; vira o link real da matéria (cache em imagens.json). Sem link real, o item fica fora.
+{
+  const GNC = (() => { try { return JSON.parse(fs.readFileSync('imagens.json', 'utf8')).gn || {}; } catch { return {}; } })();
+  const alvo = lidos.filter(i => i.tipo === 'gn' && ehGoogleNews(i.link));
+  const pend = [...new Set(alvo.filter(i => !GNC[i.link]).map(i => i.link))];
+  for (let x = 0; x < pend.length; x += 6) await Promise.all(pend.slice(x, x + 6).map(async l => { const u = await resolverGoogleNews(l); if (u) GNC[l] = u; }));
+  for (const i of alvo) { const u = GNC[i.link]; if (u) { i.gn = i.link; i.link = u; i.key = canon(u); } else i.semLink = true; }
+  globalThis.__GNC = GNC;
+  const antesGN = lidos.length; for (let k = lidos.length - 1; k >= 0; k--) if (lidos[k].semLink) lidos.splice(k, 1);
+  console.log('Google Notícias (Reuters/AP): links reais', alvo.filter(i => i.gn).length, 'de', alvo.length, '| sem link real, fora:', antesGN - lidos.length);
+}
 // arquivo de busca: tudo o que foi lido (até 100 por feed, Google Notícias, cultura e entretenimento), mesmo o que não cabe na edição
 const ARQ = lidos.slice();
 // edição e notificações: como antes (40 por feed, sem os feeds só de busca); cultura/entretenimento só com 2 fontes ou mais (abaixo)
@@ -133,8 +145,8 @@ if (antesSp !== all.length) console.log('filtrados patrocinados/ofertas', antesS
 
 // ===== imagens em alta resolução: og:image/twitter:image da página + CDN no maior tamanho + largura real medida =====
 const IF = 'imagens.json'; let IC = { og: {}, dim: {} }; try { IC = { og: {}, dim: {}, ...JSON.parse(fs.readFileSync(IF, 'utf8')) }; } catch {}
-async function metaImgs(url) {
-  if (url in IC.og) return IC.og[url];
+async function metaImgs(url, denovo = false) {
+  if (url in IC.og && !(denovo && !IC.og[url].length)) return IC.og[url];
   let out = [];
   try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(10000) }); const t = (await r.text()).slice(0, 400000);
     for (const k of ['og:image:secure_url', 'og:image', 'twitter:image', 'twitter:image:src']) { const re1 = new RegExp('<meta[^>]+(?:property|name)=["\']' + k + '["\'][^>]*content=["\']([^"\']+)', 'i'), re2 = new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' + k + '["\']', 'i'); const m = t.match(re1) || t.match(re2); if (m) out.push(ent(m[1])); }
@@ -166,24 +178,30 @@ async function probe(u) {
 }
 const MINW = 600; const fila0 = all.slice(0, 220);
 for (let x = 0; x < fila0.length; x += 12) await Promise.all(fila0.slice(x, x + 12).map(async i => {
-  const cands = [...new Set([up(i.img), ...(await metaImgs(i.link)).map(up), i.img].filter(Boolean))];
+  const exigeFoto = i.tipo === 'gn' || /(^|\.)uol\.com\.br/.test((() => { try { return new URL(i.link).hostname; } catch { return ''; } })());
+  const cands = [...new Set([up(i.img), ...(await metaImgs(i.link, exigeFoto && !i.img)).map(up), i.img].filter(Boolean))];
   let best = '', bw = 0; for (const c of cands) { const w = await probe(c); if (w > bw) { best = c; bw = w; } if (bw >= 1500) break; }
   if (bw >= MINW) { i.img = best; i.imgW = bw; if (/ichef\.bbci\.co\.uk\/ace\/standard\/1536\//.test(best)) i.srcset = [800, 1024, 1536, 2048].map(z => best.replace('/1536/', '/' + z + '/') + ' ' + z + 'w').join(', '); } else { i.img = ''; }
 }));
 const usedL = new Set(fila0.map(i => i.link)), usedI = new Set(fila0.flatMap(i => [i.img, ...(IC.og[i.link] || []).map(up)]));
-fs.writeFileSync(IF, JSON.stringify({ og: Object.fromEntries(Object.entries(IC.og).filter(([k]) => usedL.has(k))), dim: Object.fromEntries(Object.entries(IC.dim).filter(([k, v]) => usedI.has(k))) }));
+fs.writeFileSync(IF, JSON.stringify({ gn: Object.fromEntries(Object.entries(globalThis.__GNC || {}).slice(-1500)), og: Object.fromEntries(Object.entries(IC.og).filter(([k]) => usedL.has(k))), dim: Object.fromEntries(Object.entries(IC.dim).filter(([k, v]) => usedI.has(k))) }));
 console.log('imagens', fila0.filter(i => i.img).length, 'de', fila0.length, 'min', Math.min(...fila0.filter(i => i.img).map(i => i.imgW)));
 // ===== tradução gratuita (gtx do Google, depois MyMemory), com cache em traducoes.json =====
 const LC = { 'inglês': 'en', 'francês': 'fr', 'espanhol': 'es' };
 const eng = {}; const TF = 'traducoes.json'; let cache = {}; try { cache = JSON.parse(fs.readFileSync(TF, 'utf8')); } catch {}
 async function gtx(q, sl) { const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + sl + '&tl=pt&dt=t&q=' + encodeURIComponent(q), { headers: UA, signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error('gtx ' + r.status); const j = await r.json(); return j[0].map(x => x[0]).join(''); }
 async function mym(q, sl) { const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + sl + '|pt-BR', { signal: AbortSignal.timeout(12000) }); const j = await r.json(); if (j.responseStatus != 200 || j.quotaFinished) throw new Error('mymemory ' + j.responseStatus); return ent(j.responseData.translatedText); }
-async function traduz(q, sl) { const k = sl + ':' + q; if (cache[k]) return cache[k]; let out = ''; for (const f of [gtx, mym]) { try { out = (await f(q, sl)).trim(); if (out && out.toLowerCase() !== q.toLowerCase() && !/MYMEMORY WARNING|QUERY LENGTH/i.test(out)) { eng[f.name] = (eng[f.name] || 0) + 1; break; } out = ''; } catch (e) { out = ''; } } if (out) cache[k] = out; return out; }
+async function gtx2(q, sl) { const r = await fetch('https://translate.google.com/translate_a/single?client=gtx&sl=' + sl + '&tl=pt&dt=t&q=' + encodeURIComponent(q), { headers: UA, signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error('gtx2 ' + r.status); const j = await r.json(); return j[0].map(x => x[0]).join(''); }
+async function traduz(q, sl) { const k = sl + ':' + q; if (cache[k]) return cache[k]; let out = ''; for (let volta = 0; volta < 2 && !out; volta++) { if (volta) await new Promise(z => setTimeout(z, 1500)); for (const f of [gtx, mym, gtx2]) { try { out = (await f(q, sl)).trim(); if (out && out.toLowerCase() !== q.toLowerCase() && !/MYMEMORY WARNING|QUERY LENGTH/i.test(out)) { eng[f.name] = (eng[f.name] || 0) + 1; break; } out = ''; } catch (e) { out = ''; } } } if (out) cache[k] = out; return out; }
 let okT = 0, failT = 0; const fila = all.slice(0,220).filter(i => i.lang);
 for (let x = 0; x < fila.length; x += 4) await Promise.all(fila.slice(x, x + 4).map(async i => { const tr = await traduz(i.title, LC[i.lang]); if (tr) { i.orig = i.title; i.title = tr; i.tr = 'Traduzido do ' + i.lang; okT++; } else failT++; if (i.sum) { const ts2 = await traduz(i.sum, LC[i.lang]); i.osum = i.sum; i.sum = ts2 || ''; } }));
 const keep = new Set(fila.flatMap(i => [LC[i.lang] + ':' + (i.orig || i.title), LC[i.lang] + ':' + (i.osum || '')]));
 fs.writeFileSync(TF, JSON.stringify(Object.fromEntries(Object.entries(cache).filter(([k]) => keep.has(k)))));
 console.log('tradução ok', okT, 'falhou', failT, 'novas por serviço', JSON.stringify(eng));
+// 11/12: nada em inglês. Estrangeira sem tradução fica fora da edição e dos avisos até uma rodada seguinte traduzir.
+{ const antesT = all.length; all = all.filter(i => !i.lang || i.tr); if (antesT !== all.length) console.log('sem tradução, seguradas para a próxima rodada:', antesT - all.length); }
+// 11/12: toda notícia precisa da foto real. Reuters, AP e UOL sem foto real ficam fora da edição e dos avisos (voltam se a foto aparecer).
+{ const precisa = i => i.tipo === 'gn' || i.src === 'UOL' || i.src === 'UOL Entretenimento'; const antesF = all.length; const fora = all.filter(i => precisa(i) && !i.img); all = all.filter(i => !(precisa(i) && !i.img)); console.log('sem foto real, fora da edição:', antesF - all.length, JSON.stringify(fora.reduce((o, i) => (o[i.src] = (o[i.src] || 0) + 1, o), {}))); }
 
 // ===== agrupamento estrito do mesmo fato (títulos já traduzidos) =====
 const ents = t => nomesPelaCaixa(t, /(?<!^)(?<![.:!?]\s)\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ÿ'-]{3,}/g);   // 20/11 (t339): título em CAIXA ALTA herda os nomes próprios do outro veículo; emojis/#/@ saem
