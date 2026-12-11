@@ -10,6 +10,7 @@ import { corrigirNomes as _corrigirNomes } from './nomes.mjs';   // 10/12: grafi
 const corrigirNomes = (t) => _corrigirNomes(t).texto;   // 10/12 (t463u): português de Portugal vira português do Brasil em todo aviso
 import { arquivar } from './busca-arquivo.mjs';
 import { tituloDoItem } from './titulo.mjs';
+import { lerDataFeed, separarPlantao } from './data-feed.mjs';
 import { alegaExclusivo, rastrear, googleParaMarcados, selo, textoConfirmado, primeiro, campoSelo } from './exclusivo.mjs';
 import { subindo, podeSubindo, marcarSubindo, textoSubindo } from './subindo.mjs';
 import { notaPotencial, prioridadeNota, tituloComNota, linhaNota, PRIORIDADE_EXCLUSIVO, valePostar } from './potencial.mjs';
@@ -26,7 +27,12 @@ const FEEDS = [
  ['BBC News Brasil','https://feeds.bbci.co.uk/portuguese/rss.xml','mundo',''],['Poder360','https://www.poder360.com.br/feed/','br',''],
  ['Agência Brasil','https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml','br',''],['DW Brasil','https://rss.dw.com/rdf/rss-br-all','mundo',''],
  ['The New York Times','https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml','mundo','inglês'],['The New York Times','https://rss.nytimes.com/services/xml/rss/nyt/World.xml','mundo','inglês'],
- ['The Guardian','https://www.theguardian.com/world/rss','mundo','inglês'],
+
+ // 11/12: The Guardian passou a responder HTTP 403 (bloqueia o robô). No lugar entra a NPR (World), feed público estável.
+ ['NPR','https://feeds.npr.org/1004/rss.xml','mundo','inglês'],
+ // 11/12: Reuters e AP não têm RSS público próprio estável; entram pelo Google Notícias filtrado ao site de cada uma, traduzidas para pt-BR como as outras estrangeiras.
+ ['Reuters','https://news.google.com/rss/search?q=site:reuters.com+when:6h&hl=en-US&gl=US&ceid=US:en','mundo','inglês','gn'],
+ ['AP','https://news.google.com/rss/search?q=site:apnews.com+when:6h&hl=en-US&gl=US&ceid=US:en','mundo','inglês','gn'],
  ['Financial Times','https://www.ft.com/?format=rss','neg','inglês'],
  ['The Economist','https://www.economist.com/finance-and-economics/rss.xml','neg','inglês'],
  ['Bloomberg','https://feeds.bloomberg.com/markets/news.rss','neg','inglês'],
@@ -63,11 +69,14 @@ async function ler([src,url,sec,lang,tipo]) {
     let x; try { x = new TextDecoder(cs.trim().toLowerCase()).decode(buf); } catch { x = buf.toString('utf8'); } const out = [];
     let pos = 0; for (const b of (x.match(/<(item|entry)[\s>][\s\S]*?<\/(item|entry)>/gi) || []).slice(0,100)) { pos++;
       let link = tag(b,'link'); link = link.replace(/^.*\/\*(https?:)/, '$1'); if (!/^https?:/.test(link)) { const m = b.match(/<link[^>]*href=["']([^"']+)/i); link = m ? ent(m[1]) : ''; }
-      let title = tituloDoItem(tag(b,'title'), b); let src2 = src; if (tipo === 'arq') { const mm = title.match(/^(.*\S)\s+-\s+([^-]{2,60})$/); if (mm) { title = mm[1]; src2 = mm[2].trim(); } } const pubS = tag(b,'pubDate') || tag(b,'published') || tag(b,'dc:date') || tag(b,'updated');
-      const ts = Date.parse(pubS); if (!link || !title || !ts) continue; // sem horário real, não entra
+      let title = tituloDoItem(tag(b,'title'), b); let src2 = src; if (tipo === 'arq' || tipo === 'gn') { const mm = title.match(/^(.*\S)\s+-\s+([^-]{2,60})$/); if (mm) { title = mm[1]; if (tipo !== 'gn') src2 = mm[2].trim(); }   // 11/12: Reuters e AP ficam com o nome fixo da fonte
+} const pubS = tag(b,'pubDate') || tag(b,'published') || tag(b,'dc:date') || tag(b,'updated');
+      const ts = lerDataFeed(pubS); if (!link || !title || !ts) continue; // sem horário real, não entra
       let img = (b.match(/<media:(?:content|thumbnail)[^>]*url=["']([^"']+)["'][^>]*>/i) || b.match(/<enclosure[^>]*url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i) || [])[1] || '';
       
       if (/\.(mp4|mp3|m3u8)(\?|$)/i.test(img) || !/^https:\/\//.test(img)) img = '';
+      // 11/12: o UOL põe no feed só a miniatura 142x100 dentro da descrição; a versão 1200x800 da mesma foto existe e é a foto real da notícia.
+      if (!img && /uol\.com\.br/.test(link)) { const mu = b.match(/<img[^>]+src=['"](https:\/\/conteudo\.imguol\.com\.br\/[^'"]+?)_v2_\d+x\d+(\.(?:jpe?g|png|webp))['"]/i); if (mu) img = mu[1] + '_v2_1200x675' + mu[2]; }
       let sum = tag(b,'description'); if (sum.startsWith(title)) sum = sum.slice(title.length).trim(); if (sum.length > 220) sum = sum.slice(0,217).replace(/\s\S*$/,'') + '…';
       out.push({src:src2,tipo:tipo||'',arqSo:tipo==='arq'||pos>40,title,link:link.replace(/\?(utm_|traffic_source|maca)[^#]*$/,''),key:canon(link),ts,pub:brIso(new Date(ts)),sec:secOf(link,sec),lang,img:ent(img),sum});
     }
@@ -326,7 +335,7 @@ if (changed) {
     }),
     '',
     '## Observações',
-    '- Washington Post, Reuters, AP e Valor Econômico: sem feed RSS público estável no teste de 05/11/2026.',
+    '- Washington Post e Valor Econômico: sem feed RSS público estável no teste de 05/11/2026. Reuters e AP entram pelo Google Notícias desde 11/12.',
     '- Ranking e metodologia não são expostos no site público.',
     ''
   ];
@@ -421,11 +430,13 @@ if (!seed) {
   const livres = Math.max(0, 3 - R.n), podeResumo = !R.resumo || now - R.resumo >= 14 * 60e3;
   // URGENTE sempre primeiro (novos já vem ordenado: urgente, depois mais recente)
   // URGENTE não espera a janela: até 3 urgentes extras por janela de 15 min
-  const naHora = novos.filter((x, ix) => ix < livres || (x.urg && (R.urg || 0) + novos.slice(livres, ix).filter(y => y.urg).length < 3));
+  // 11/12 (aprovado pela Jessyca): plantão (última hora, ou 2+ veículos em menos de 1 h) sai SEMPRE na hora, fora do limite de 3 por 15 min.
+  // O limite de 3 continua para todo o resto.
+  const naHora = separarPlantao(novos, livres).naHora;
   for (const i of naHora) { const decH = decidirAviso(st, i, now); if (!decH.enviar) { console.log('aviso repetido da mesma história, não sai de novo:', i.title.slice(0, 80)); continue; } const ok = await post({ title: (decH.atualizada ? '🔄 Atualizada · ' : '') + tituloComNota(i.pot, i.title), message: (i.urg ? '🚨 Urgente: acabou de acontecer\n' : '') + (i.pot ? linhaNota(i.pot) + '\n' : '') + (i.fmt && ((i.cov && i.cov.n) || 1) >= 2 ? linhaFormato(i.fmt) + '\n' : '') + i.src + ' · ' + fmtB(i.pub) + (i.tr ? ' · ' + i.tr : '') + (i.outros.length ? ' · também em ' + i.outros.slice(0,3).join(', ') : '') + (i.excl && i.excl.tipo !== 'confirmado' ? '\n' + i.excl.texto : '') + (((i.cov && i.cov.n) || 1) < 2 ? '\n🔎 Em apuração: só 1 fonte até agora (sem Sim, publicar até a 2ª fonte)' : ''), click: i.link, priority: prioridadeNota(i.pot, i.urg ? 4 : 2), tags: [i.urg ? 'rotating_light' : (i.sec === 'tech' ? 'computer' : 'newspaper')], ...botoes(i) });
     if (ok && ((i.cov && i.cov.n) || 1) >= 2) limparApuracao(i);
     if (ok && ((i.cov && i.cov.n) || 1) < 2) st.apuracao[i.key] = { t: now, titulo: String(i.title).slice(0, 160) };   // 17/11: volta com Sim, publicar quando confirmar
-    if (ok) marcarHistoria(st, decH); if (ok) { enviados++; if (naHora.indexOf(i) < livres) R.n++; else R.urg = (R.urg || 0) + 1; if (EX.excl[i.key]) EX.excl[i.key].avisado = brIso(new Date(now)); } else naoSaiu.add(i.key); }
+    if (ok) marcarHistoria(st, decH); if (ok) { enviados++; if (!i.urg) R.n++; else R.urg = (R.urg || 0) + 1; if (EX.excl[i.key]) EX.excl[i.key].avisado = brIso(new Date(now)); } else naoSaiu.add(i.key); }
   // o resto vai INTEIRO em resumos (nada cortado em 12): cada resumo cabe no limite de 4.000 caracteres do ntfy
   const extra = novos.filter(x => !naHora.includes(x)); if (!podeResumo) { for (const i of extra) naoSaiu.add(i.key); extra.length = 0; }   // resumo só a cada 15 min: o resto espera
   // 17/11: no resumo, o que vale postar (70%+) vem primeiro, em ordem de horário; depois o resto, também por horário
