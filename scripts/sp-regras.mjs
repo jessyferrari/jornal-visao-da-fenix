@@ -258,10 +258,11 @@ export function aviso(i, { agora, CMD, ASS, SRV, icone }) {
   if (/^https:\/\/[^\s"']+\.(jpe?g|png|webp)(\?[^\s"']*)?$/i.test(i.img || '')) m.attach = i.img;   // foto real do veículo (nunca gerada)
   return m;
 }
-/** o texto que chega à Mesa: título, veículos, serviço (só o que o texto diz) e a etiqueta da série */
+/** o texto que chega à Mesa: título, veículos e serviço (só o que o texto diz). A etiqueta e o nome da série não vão no texto (28/12): são da arte
+ *  e da legenda, e o agente já sabe pela origem; aqui poderiam vazar para o título ou a fala */
 export function textoMesa(i, s) {
   return [i.title, 'Veículo: ' + i.src + ' · ' + brIso(i.ts).replace('T', ' ') + ' (Brasília)', i.sum ? String(i.sum).slice(0, 260) : '',
-    ['Etiqueta: ' + ETIQUETA, 'Série: ' + SERIE, zonaDe(i), ehGratuito(i) ? 'Gratuito' : '', quando(s) ? 'Quando: ' + quando(s) : ''].filter(Boolean).join(' · ')].filter(Boolean).join('\n').slice(0, 500);
+    [zonaDe(i), ehGratuito(i) ? 'Gratuito' : '', quando(s) ? 'Quando: ' + quando(s) : ''].filter(Boolean).join(' · ')].filter(Boolean).join('\n').slice(0, 500);
 }
 // botões (máx. 3): Sim, publicar / Ver notícia / Não, com 1 ou mais fontes (28/12, Jessyca: "só mostra apurar"). Lugar pouco conhecido raramente sai
 // em 2 veículos: com 1 fonte o agente procura outras depois do toque dela, pergunta o formato e atribui na peça o que só uma disser

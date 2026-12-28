@@ -87,7 +87,7 @@ t('notificação: etiqueta no título, série, serviço, foto real e botões que
   const dois = { ...um, n: 2, grp: [{ src: 'G1 SP', title: um.title, link: 'https://g1.globo.com/x', ts: PUB, key: 'g1' }] };
   const m2 = S.aviso(dois, { agora: AG, CMD: 'cmd', ASS: 'segredo', SRV: 'https://ntfy.sh' });
   assert.match(m2.actions[0].label, /Sim, publicar/); const b = JSON.parse(m2.actions[0].body); assert.equal(b.origem, 'sp-unveiled'); assert.equal(b.fontes, 2);
-  assert.match(b.texto, /Etiqueta: SP UNVEILED  •  O\.S · Série: Sampa Desvendada/);
+  assert.ok(!/UNVEILED|Sampa/.test(b.texto), 'etiqueta e série fora do texto que vira peça');
   assert.ok(!/[\u2014]/.test(m1.title + m1.message + m2.message), 'sem travessão');
 });
 t('rodada completa com fontes locais: só capital, só vertente, sem evento passado, sp.json pronto', () => {
