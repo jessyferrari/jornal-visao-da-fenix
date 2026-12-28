@@ -23,4 +23,5 @@ export async function listaParaMesa({ titulo, itens, CMD, SRV = 'https://ntfy.sh
   const url = linkLista(CMD, p.chave); return { chave: p.chave, n: p.n, click: url, botao: { action: 'view', label: '📋 Escolher entre os ' + p.n, url, clear: false } };
 }
 /** aplica no aviso: 1º botão = lista; o toque também abre a lista; os outros botões que couberem continuam (máx. 3) */
-export const comLista = (m, L) => (L ? { ...m, click: L.click, actions: [L.botao, ...(m.actions || [])].slice(0, 3) } : m);
+// 28/12 (o 3º botão saía cortado na tela dela): com a lista, os botões que só abrem página saem (o toque e a lista já levam lá); ficam no máximo 2
+export const comLista = (m, L) => (L ? { ...m, click: L.click, actions: [L.botao, ...(m.actions || []).filter((a) => a.action === 'http')].slice(0, 2) } : m);

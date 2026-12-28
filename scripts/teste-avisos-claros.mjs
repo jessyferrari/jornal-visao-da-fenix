@@ -1,0 +1,10 @@
+// 28/12 (Jessyca: "acertos totais da conferência das notificações a mim em detalhes"): emoji dobrado, horário repetido, "32% prov.", ícone no lugar da palavra, título cortado no meio, botão de notícia que não está na tela.
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import { linhaResumo, semEmojiDobrado, tituloDaLinha, toqueNoNtfy } from './ntfy-acoes.mjs'; import { comLista } from './lista-mesa.mjs';
+const l = linhaResumo({ titulo: 'Cariocas sofrem com falta de luz e água em meio a onda de calor', veiculo: 'UOL', hora: '16:22', pot: { nota: 32, provisoria: true }, formato: 'imagem' });
+assert.equal(l, '• Cariocas sofrem com falta de luz e água em meio a onda de calor (UOL, 16:22) · Imagem'); assert.equal((l.match(/16:22/g) || []).length, 1);
+assert.equal(linhaResumo({ titulo: 'Fachin propõe regras', veiculo: 'g1', hora: '16:40', pot: { nota: 82 }, formato: 'carrossel', nVeiculos: 4 }), '• 🔥 82% · Fachin propõe regras (g1 e mais 3, 16:40) · Carrossel');
+const c = tituloDaLinha('Corpos de homens desaparecidos após tiroteio são encontrados em área de mata na zona oeste do Rio de Janeiro neste domingo'); assert.ok(c.length <= 97 && /[\p{L}\d]…$/u.test(c) && !/ (de|do|da|em|na|no|a|o)…$/.test(c), c);
+assert.deepEqual(semEmojiDobrado({ title: '🎵 +5 de música', tags: ['musical_note', 'sp'] }).tags, ['sp']); assert.deepEqual(semEmojiDobrado({ title: '+23 notícias', tags: ['newspaper'] }).tags, ['newspaper']); assert.deepEqual(toqueNoNtfy({ topic: 't', title: '📈 Subindo agora: x', tags: ['chart_with_upwards_trend'], priority: 3 }).tags, []);
+const a = comLista({ actions: [{ action: 'http', label: '✅ Post: A' }, { action: 'view', label: 'Abrir jornal' }, { action: 'view', label: 'Abrir na Mesa' }] }, { click: 'x', botao: { action: 'view', label: 'Escolher' } }).actions; assert.deepEqual(a.map((x) => x.label), ['Escolher', '✅ Post: A']);
+for (const f of ['robo', 'emalta', 'musica']) assert.ok(!/' prov\.'/.test(fs.readFileSync(new URL('./' + f + '.mjs', import.meta.url), 'utf8')), f + ' ainda escreve "prov."');
+console.log('avisos claros: OK');

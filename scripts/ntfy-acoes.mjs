@@ -37,8 +37,17 @@ export const paraMesa = (m) => (m && m.priority === 1 && m.topic && !String(m.to
 /** 10/12 (Jessyca: "clico na notificação e não consigo escolher no ato como aquela notícia vai ser postada"): o toque no aviso de UMA notícia
  *  abre a Mesa já na escolha do formato (Carrossel, Reel, Vídeo, Imagem). Os botões continuam no aviso (segurar o aviso). */
 export const linkPostarAgora = (CMD, link, titulo) => (CMD && /^https?:\/\//.test(link || '') ? JORNAL + '/mesa.html#' + new URLSearchParams({ c: CMD + '-mesa', a: 'agora', l: link, t: String(titulo || '').replace(/^[^\p{L}\p{N}]+/u, '').replace(/^(Possível exclusivo|Diz que é exclusivo|Confirmado|Subindo agora)\s*:\s*/i, '').slice(0, 200) }).toString() : '');
+// 28/12 (Jessyca: conferência das notificações em detalhes): "📝 📝", "🎵 🎵". O app desenha o emoji da tag NA FRENTE do título; título que já abre com
+// emoji fica só com o dele. As tags que não são emoji ('sp') continuam.
+export const semEmojiDobrado = (m) => (m && Array.isArray(m.tags) && m.tags.length && /^\s*\p{Extended_Pictographic}/u.test(String(m.title || '')) ? { ...m, tags: m.tags.filter((t) => t === 'sp') } : m);
+/** título da lista: inteiro até 96 letras; maior que isso, corta em palavra inteira (nunca "Corpos de homens desaparecidos a…") */
+export const tituloDaLinha = (t, max = 96) => { let s = String(t || '').replace(/\s+/g, ' ').trim(); if (s.length <= max) return s; s = s.slice(0, max); s = s.slice(0, s.lastIndexOf(' ')).replace(/\s+(d[aeo]s?|em|n[ao]s?|e|a|o|as|os|que|para|por|com|sem|ao|à|um|uma|após|entre)$/i, '').replace(/[\s,;:]+$/, ''); return s + '…'; };
+const FMT_NOME = { video: 'Reel', carrossel: 'Carrossel', imagem: 'Imagem', videolongo: 'Vídeo' };
+/** 28/12: uma linha por notícia, sem dado repetido e com palavra no lugar de código: "• 🔥 82% · Título (UOL, 16:22) · Carrossel".
+ *  A nota só aparece quando diz algo (70% ou mais, "vale postar"); nota provisória ou baixa não vai para a tela. */
+export const linhaResumo = ({ titulo, veiculo = '', hora = '', pot = null, formato = '', urgente = false, exclusivo = false, nVeiculos = 1 }) => '• ' + (urgente ? '🚨 ' : '') + (exclusivo ? '⭐ ' : '') + (pot && !pot.provisoria && pot.nota >= 70 ? '🔥 ' + pot.nota + '% · ' : '') + tituloDaLinha(titulo) + (veiculo || hora ? ' (' + [veiculo + (veiculo && nVeiculos > 1 ? ' e mais ' + (nVeiculos - 1) : ''), hora].filter(Boolean).join(', ') + ')' : '') + (FMT_NOME[formato] ? ' · ' + FMT_NOME[formato] : '');
 export function toqueNoNtfy(m0, CMD = process.env.NTFY_TOPIC_COMANDO || '') {
-  const m = paraMesa(m0);
+  const m = semEmojiDobrado(paraMesa(m0));
   const c = String(m.click || ''), a = m.actions || [];
   if (!/^https?:\/\//.test(c) || c.startsWith(JORNAL) || !a.length) return m;   // resumos e páginas do jornal continuam abrindo o jornal
   const pa = linkPostarAgora(CMD, c, m.title);

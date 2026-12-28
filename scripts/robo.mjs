@@ -3,7 +3,7 @@ import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { veiculoDe, veiculosDistintos, mesmoVeiculo } from './veiculo.mjs';   // 20/11: mesmo veículo (g1 = G1, www./m./subdomínio) nunca confirma a si mesmo
 import { limparComparar, nomesPelaCaixa, nomesDoPar } from './titulo-norm.mjs';
 import { aplicarAtalhos } from './atalhos.mjs';
-import { botoesApurar, toqueNoNtfy, confirmadosDeApuracao, podeConfirmar, marcarConfirmado, linkMesa, rotuloCurto } from './ntfy-acoes.mjs';
+import { botoesApurar, toqueNoNtfy, confirmadosDeApuracao, podeConfirmar, marcarConfirmado, linkMesa, rotuloCurto, linhaResumo } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
 import { paraPtBr } from './pt-br.mjs';
@@ -460,14 +460,15 @@ if (!seed) {
   // o resto vai INTEIRO em resumos (nada cortado em 12): cada resumo cabe no limite de 4.000 caracteres do ntfy
   const extra = novos.filter(x => !naHora.includes(x)); if (!podeResumo) { for (const i of extra) naoSaiu.add(i.key); extra.length = 0; }   // resumo só a cada 15 min: o resto espera
   // 17/11: no resumo, o que vale postar (70%+) vem primeiro, em ordem de horário; depois o resto, também por horário
-  extra.sort((a, b) => ((b.pot && b.pot.nota >= 70) - (a.pot && a.pot.nota >= 70)) || a.pub.localeCompare(b.pub));
+  // 28/12: no celular aparecem só as 4 primeiras linhas: urgente, depois o que vale postar, depois o que mais veículos deram e a nota; a 1ª linha é a do botão
+  const pesoR = (i) => (i.urg ? 1e6 : 0) + (i.pot && !i.pot.provisoria && i.pot.nota >= 70 ? 1e5 : 0) + (((i.cov && i.cov.n) || 1) >= 2 ? 1e4 : 0) + ((i.pot && i.pot.nota) || 0); extra.sort((a, b) => pesoR(b) - pesoR(a) || b.pub.localeCompare(a.pub));
   const partes = []; let atual = [], tam = 0;
-  for (const i of extra) { const l = '• ' + i.pub.slice(11,16) + ' ' + (i.pot ? (i.pot.nota >= 70 ? '🔥' : '') + i.pot.nota + '%' + (i.pot.provisoria ? ' prov.' : '') + ' · ' : '') + (i.urg ? '🚨 ' : '') + (i.excl && i.excl.tipo !== 'confirmado' ? '⭐ ' : '') + (i.fmt ? iconeFormato(i.fmt) + ' ' : '') + i.title + ' (' + i.src + ', ' + i.pub.slice(11,16) + ')'; if (atual.length && tam + l.length + 1 > 3800) { partes.push(atual); atual = []; tam = 0; } atual.push([i, l]); tam += l.length + 1; }
+  for (const i of extra) { const l = linhaResumo({ titulo: i.title, veiculo: i.src, hora: i.pub.slice(11, 16), pot: i.pot, formato: i.fmt && i.fmt.formato, urgente: i.urg, exclusivo: i.excl && i.excl.tipo !== 'confirmado', nVeiculos: (i.cov && i.cov.n) || 1 }); if (atual.length && tam + l.length + 1 > 3800) { partes.push(atual); atual = []; tam = 0; } atual.push([i, l]); tam += l.length + 1; }
   if (atual.length) partes.push(atual);
   // 25/11 (Jessyca: aviso sem ação não serve): a notícia mais forte de cada resumo ganha o botão "Post" (2+ fontes) ou "Apurar" (1 fonte),
   // o 2º botão abre a Mesa em Sua decisão (link vivo do Fênix) e o 3º, o jornal
-  const acoesResumo = (pt) => { const nota = x => (x.pot && x.pot.nota) || 0, nf = x => (x.cov && x.cov.n) || 1;
-    const conf = pt.map(x => x[0]).filter(x => nf(x) >= 2).sort((a, b) => nota(b) - nota(a))[0], forte = conf || pt.map(x => x[0]).sort((a, b) => nota(b) - nota(a))[0];
+  const acoesResumo = (pt) => { const nf = x => (x.cov && x.cov.n) || 1;
+    const forte = pt[0][0], conf = nf(forte) >= 2;   // 28/12 (botão "Apurar: Fachin" de uma notícia que não aparecia na tela): o botão é sempre o da 1ª linha
     const a0 = forte && (botoes(forte).actions || [])[0], acoes = [];
     if (a0 && a0.action === 'http') acoes.push({ ...a0, label: rotuloCurto(conf ? '✅ Post: ' : '🔎 Apurar: ', forte.title), clear: false });
     if (CMD) acoes.push({ action: 'view', label: 'Abrir na Mesa', url: linkMesa(CMD, 'decidir'), clear: false });
