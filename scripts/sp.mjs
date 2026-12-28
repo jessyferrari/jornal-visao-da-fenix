@@ -57,6 +57,7 @@ const ESTF = 'sp-estado.json', seed = !fs.existsSync(ESTF); const E = lerJ(ESTF,
 const grupos = S.agrupar(validos).map((g) => { const s = S.situacaoEvento(g, AGORA); return { g, s, nota: S.nota(g, s, AGORA) }; })
   .filter((x) => !x.s.passou).sort((a, b) => b.nota - a.nota || b.g.ts - a.g.ts);
 // nível de descoberta (medido no Google Notícias, guardado 14 dias) e o que falta para ela decidir: resumo e foto da própria matéria
+const REGRA = 2; if (E.nivelRegra !== REGRA) { E.nivel = {}; E.nivelRegra = REGRA; }   // regra nova de medida: mede tudo de novo
 E.nivel = E.nivel || {}; E.og = E.og || {};
 { const falta = grupos.filter((x) => { const c = E.nivel[x.g.key]; return !c || AGORA - c.t > 14 * 86400e3; }).slice(0, 40); let nOk = 0;
   if (!FONTES_URL) for (let k = 0; k < falta.length; k += 4) await Promise.all(falta.slice(k, k + 4).map(async (x) => { const v = await medirNivel(x.g.title, { headers: UA }); if (v) { E.nivel[x.g.key] = { t: AGORA, v }; nOk++; } }));

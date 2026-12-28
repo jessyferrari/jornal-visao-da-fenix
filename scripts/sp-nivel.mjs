@@ -13,7 +13,7 @@ const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" };
 const ent = (s) => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&(#?\w+);/g, (m, k) => ENT[k] ?? (/^#\d+$/.test(k) ? String.fromCodePoint(+k.slice(1)) : m));
 
 // roteiro com vários lugares: não há um nome só para medir; o tema (bares, exposições, o que abre) já é coberto pelos guias da cidade
-export const ehLista = (t) => /^\W*(\d+|cinco|seis|sete|oito|nove|dez|doze|quinze)\s+\p{L}|:\s*(\d+|cinco|seis|sete|oito|dez)\s+\p{L}|\b(os|as) (melhores|mais aguardad\w+|grandes estreias)|^melhores\b|\b(novidades gastron\w+)\b|^(veja|confira|saiba)\b.*\b(o que (funciona|abre)|restaurantes|bares|lugares)|\b(baladas|restaurantes|bares), \p{L}+/iu.test(String(t || '').trim());
+export const ehLista = (t) => /^\W*(\d+|cinco|seis|sete|oito|nove|dez|doze|quinze)\s+\p{L}|:\s*(\d+|cinco|seis|sete|oito|dez)\s+\p{L}|\b(os|as) (melhores|mais aguardad\w+|grandes estreias)|^melhores\b|\bnovidades (gastron\w+|d[aeo])\b|\bnovos sescs\b|^(veja|confira|saiba)\b.*\b(o que (funciona|abre)|restaurantes|bares|lugares)|\b(baladas|restaurantes|bares), \p{L}+/iu.test(String(t || '').trim());
 // nome de cidade, rua conhecida ou época não é o assunto; é onde ou quando ele acontece
 const LOCAL = /^(sao paulo|sp|sampa|brasil|capital|capital paulista|centro|zona (sul|norte|leste|oeste)|avenida paulista|av paulista|paulista|rua .+|praca .+|alameda .+|avenida .+|jardins?|jardim europa|cj jardins|brooklin|pinheiros|vila madalena|consolacao|barra funda|tatuape|mooca|xv de novembro|natal|ano novo|ano-novo|verao|ferias|sul|norte|leste|oeste|janeiro|fevereiro|dezembro|prefeitura( de sp| de sao paulo)?|governo|liberdade)$/;
 // casa famosa é o endereço; o assunto é o que acontece nela (só vira o assunto quando não há outro nome)
@@ -58,8 +58,9 @@ export function veiculosNaManchete(xml, c) {
   return [...vs.values()];
 }
 export function nivelPor(n, c) {
-  const N = n >= CORTES.conhecido ? NIVEIS.conhecido : n >= CORTES.quase ? NIVEIS.quase : NIVEIS.descobrir;
-  const oq = c.nome ? '"' + c.nome + '"' + (c.apoio ? ' e essa história' : '') : 'o assunto';
+  // sem um nome próprio na manchete a comparação é pelo tema e pode deixar veículo de fora: nunca promete "a descobrir"
+  const N = !c.nome && n < CORTES.quase ? NIVEIS.quase : n >= CORTES.conhecido ? NIVEIS.conhecido : n >= CORTES.quase ? NIVEIS.quase : NIVEIS.descobrir;
+  const oq = c.nome ? '"' + c.nome + '"' + (c.apoio ? ' e essa história' : '') : 'esse tema';
   const motivo = n >= CORTES.conhecido ? oq + ' já foi manchete em ' + n + ' veículos no último ano' : n >= CORTES.quase ? 'só ' + n + ' veículos deram manchete sobre ' + oq + ' no último ano' : n === 1 ? 'só 1 veículo deu manchete sobre ' + oq + ' no último ano' : 'nenhuma outra manchete sobre ' + oq + ' no último ano';
   return { ...N, veiculos: n, assunto: c.nome || undefined, motivo };
 }
