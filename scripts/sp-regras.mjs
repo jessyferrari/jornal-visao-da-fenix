@@ -8,7 +8,7 @@
 import { createHmac } from 'node:crypto';
 import fs from 'node:fs';
 import { botoesApurar } from './ntfy-acoes.mjs';
-import { lerFeed, canon, brIso, agrupar, idNoticia, partes } from './series-regras.mjs';
+import { lerFeed, canon, brIso, agrupar as agruparBase, idNoticia, partes } from './series-regras.mjs';
 import { primeiro, hhmm } from './exclusivo.mjs';
 import { topicoSP } from './musica-regras.mjs';
 
@@ -16,7 +16,7 @@ export const ETIQUETA = 'SP UNVEILED  •  O.S';
 export const SERIE = 'Sampa Desvendada';
 export const ORIGEM = 'sp-unveiled';
 export const PAGINA = 'https://jessyferrari.github.io/jornal-visao-da-fenix/sp.html';
-export { canon, brIso, agrupar, idNoticia, partes, primeiro, hhmm, topicoSP };
+export { canon, brIso, idNoticia, partes, primeiro, hhmm, topicoSP };
 
 // [veículo, url, tipo, '', rótulo do feed, { nota }]
 // tipo: 'noticia' (redação com checagem editorial), 'oficial' (quem organiza ou administra: datas e horários de primeira mão),
@@ -83,7 +83,7 @@ const RX_FORTE = new RegExp('\\b(' + BAIRROS_FORTES.map((b) => b.replace(/[.*+?^
 const RX_CAPITAL = /\b((na|da|a) paulista|capital paulista|cidade de sao paulo|paulistan[oa]s?|sampa|zona (sul|norte|leste|oeste) (de |da capital|paulistana|de sao paulo|de sp)|centro (de sp|de sao paulo|da capital|historico de sao paulo)|prefeitura de sao paulo|na capital|em sp|de sp)\b/;
 const RX_SAO_PAULO = /\bsao paulo\b/;
 // "São Paulo" como clube, estado ou cidade-nome de time não conta como a cidade
-const RX_SP_NAO_CIDADE = /\b(sao paulo fc|tricolor paulista|estado de sao paulo|interior de sao paulo|litoral de sao paulo|governo de sao paulo|grande sao paulo)\b/;
+const RX_SP_NAO_CIDADE = /\b(sao paulo fc|grande sp|sp global|tricolor paulista|estado de sao paulo|interior de sao paulo|litoral de sao paulo|governo de sao paulo|grande sao paulo)\b/;
 let OUTRAS = null;
 function outrasCidades() {
   if (OUTRAS) return OUTRAS;
@@ -91,7 +91,7 @@ function outrasCidades() {
   try { const m = JSON.parse(fs.readFileSync(new URL('./municipios.json', import.meta.url), 'utf8')).municipios || [];
     lista = m.filter((x) => x[1] === 'SP' && x[0] !== 'São Paulo').map((x) => sem(x[0])); } catch {}
   // cidades de fora que aparecem muito em agenda e não são a capital
-  lista.push('rio de janeiro', 'belo horizonte', 'curitiba', 'brasilia', 'salvador', 'recife', 'porto alegre', 'fortaleza', 'florianopolis');
+  lista.push('paranapiacaba', 'grande sp', 'grande sao paulo', 'abc paulista', 'no abc', 'riviera de sao lourenco', 'rio de janeiro', 'belo horizonte', 'curitiba', 'brasilia', 'salvador', 'recife', 'porto alegre', 'fortaleza', 'florianopolis');
   const fortes = new Set(BAIRROS_FORTES);
   OUTRAS = new RegExp('\\b(' + lista.filter((c) => c.length > 3 && !fortes.has(c) && !/^(sao paulo|bela vista|barra funda|aparecida|paulista|saude|luz|lapa|santana|penha|liberdade)$/.test(c))
     .sort((a, b) => b.length - a.length).map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b');
@@ -116,7 +116,7 @@ export function ehDaCapital(i) {
 
 // ---- é programa para viver a cidade (a vertente), e não notícia dura?
 const RX_PROGRAMA = /\b(o que fazer|onde (ir|comer|beber)|roteiros?|passeios?|lugar(es)?|role|restaurantes?|bares?|bar\b|cafes?|cafeterias?|padarias?|confeitarias?|doceri|sorveteri|pizzari|hamburgueri|botecos?|gastronomi|comida|culinaria|chef|cardapio|feiras?|mercados?|mirantes?|rooftops?|parques?|trilhas?|cachoeiras?|exposic|mostras?|museus?|galerias?|centros? culturais?|casas? de cultura|bibliotecas?|livrari|sebos?|teatros?|espetaculos?|pecas?|shows?|concertos?|apresentac|festivais?|festas?|baladas?|djs?|roda de samba|samba|forro|jazz|cinema|sessao|sessoes|filmes? ao ar livre|oficinas?|cursos? (gratuitos?|livres?)|aulas? abertas?|inscric(ao|oes) (abertas?|gratuitas?)|vagas? (abertas?|gratuitas?)|oportunidades?|programac|agenda|atrac|eventos?|inaugur|abre|abriu|reabre|novidades?|novos? endereco|endereco novo|gratis|gratuit|de graca|entrada (franca|livre)|visitas? guiadas?|tour|arte de rua|grafite|graffiti|murais?|patinac|decorac(ao|oes) de natal|natal (iluminado|luz)|feira de natal|vila de natal|reveillon|ano-?novo|virada do ano|o que (funciona|abre)|abert[ao]s? (para|aos?) pedestres|ruas abertas|carnaval|bloco|virada|aniversario de sao paulo|curiosidades?|historias?|segredos?|escondid|pouco conhecid|desconhecid|iniciativas?|coletivos?|projetos? (social|sociais|cultural|culturais)|empreendedor|confraria)/;
-const RX_FORA = /\b(credito|financiament|emprestimo|produtor(es|as)? rura|agronegocio|nova york|londres|paris|lisboa|toquio|buenos aires|miami|orlando|madri|roma|berlim|dubai|no exterior|incendio|fogo atinge|explos|desab|soterr|custou|orcamento|licitac|superfatur|denuncia|irregular|ministerio publico|tcm|tce|voos?|aereo|aeroporto|litoral|praia|interior paulista|interior de sp|pousada|resort|unhas?|esmalte|maquiagem|skincare|horoscopo|signos?|receita de|dieta|emagrec|policia|policial|pm\b|gcm\b|crime|assalt|roubo|furto|homicid|morte|morre|morto|presos?|prisao|tiroteio|baleado|esfaque|trafico|pcc|governador|tarcisio|prefeito|nunes|camara municipal|vereador|deputad|alesp|eleic|stf|tribunal|justica|processo|investigac|transito|congestionamento|engarrafamento|acidente|batida|atropel|chuva|temporal|alagament|enchente|frio intenso|onda de calor|defesa civil|apagao|falta de luz|enel|sabesp|greve|metro (para|fecha)|futebol|corinthians|palmeiras|santos fc|sao paulo fc|brasileirao|paulistao|libertadores|campeonato|clasico|dengue|surto|hospital|ubs|sus\b|vacina)/;
+const RX_FORA = /\b(supermercados?|atacarejo|atacadistas?|atacadao|startups?|negocios projetados|faturamento|franquias?|cartorios?|sedes? internaciona|comfort movies|filmes (para|de natal)|series para (ver|assistir)|streaming|credito|financiament|emprestimo|produtor(es|as)? rura|agronegocio|nova york|londres|paris|lisboa|toquio|buenos aires|miami|orlando|madri|roma|berlim|dubai|no exterior|incendio|fogo atinge|explos|desab|soterr|custou|orcamento|licitac|superfatur|denuncia|irregular|ministerio publico|tcm|tce|voos?|aereo|aeroporto|litoral|praia|interior paulista|interior de sp|pousada|resort|unhas?|esmalte|maquiagem|skincare|horoscopo|signos?|receita de|dieta|emagrec|policia|policial|pm\b|gcm\b|crime|assalt|roubo|furto|homicid|morte|morre|morto|presos?|prisao|tiroteio|baleado|esfaque|trafico|pcc|governador|tarcisio|prefeito|nunes|camara municipal|vereador|deputad|alesp|eleic|stf|tribunal|justica|processo|investigac|transito|congestionamento|engarrafamento|acidente|batida|atropel|chuva|temporal|alagament|enchente|frio intenso|onda de calor|defesa civil|apagao|falta de luz|enel|sabesp|greve|metro (para|fecha)|futebol|corinthians|palmeiras|santos fc|sao paulo fc|brasileirao|paulistao|libertadores|campeonato|clasico|dengue|surto|hospital|ubs|sus\b|vacina)/;
 /** programa para viver a cidade (atração, evento, local, cultura, gastronomia, gratuito, oportunidade, história pouco conhecida)? */
 export function ehVertente(i) {
   const t = sem(i.title), x = sem([i.title, i.sum, i.cats].filter(Boolean).join(' '));
@@ -154,10 +154,21 @@ export function datasDoTexto(texto, pub) {
   // "hoje" e "amanhã" soltos não viram data: na história de um lugar ("hoje, a recriação...") não é o dia do evento (28/12, Café Girondino)
   return [...new Set(out)].sort((a, b) => a - b);
 }
+/** dia (meio-dia) da festa citada na manchete, quando ela já passou: Natal sem Ano-Novo depois de 25/12; Réveillon depois de 1º/1. 0 = nada passou */
+export function festaPassada(titulo, pub, agora) {
+  const t = String(titulo), a = new Date(pub - 3 * 3600e3).getUTCFullYear(), mes = new Date(pub - 3 * 3600e3).getUTCMonth() + 1;
+  if (mes < 10) return 0;   // fora da época, "Natal" na manchete é outra coisa
+  const virada = /\b(ano[- ]?novo|reveillon|virada)\b/.test(t);
+  if (virada) { const f = meioDia(a + 1, 1, 1); return agora > f + 12 * 3600e3 ? f : 0; }
+  if (/\b(natal|natalin[oa]s?|vespera)\b/.test(t)) { const f = meioDia(a, 12, 25); return agora > f + 12 * 3600e3 ? f : 0; }
+  return 0;
+}
 /** situação do evento: { evento, datas, fim, passou, emDias } (emDias: dias até a próxima data de hoje em diante; 0 = hoje) */
 export function situacaoEvento(i, agora) {
   const texto = [i.title, i.sum].filter(Boolean).join('\n'), evento = RX_EVENTO.test(sem(texto));
   const datas = datasDoTexto(texto, i.ts || agora);
+  // festa com dia marcado no calendário: depois dela, "o que abre no Natal" já passou, mesmo sem data escrita (28/12)
+  if (!datas.some((d) => d >= agora - 12 * 3600e3)) { const f = festaPassada(sem(i.title), i.ts || agora, agora); if (f) return { evento: true, datas, fim: f, prox: null, passou: true, emDias: null }; }
   if (!datas.length) return { evento, datas, fim: null, prox: null, passou: false, emDias: null };
   const hoje = Date.parse(diaBR(agora) + 'T00:00:00-03:00'), fim = datas[datas.length - 1];
   const prox = datas.find((d) => d >= hoje) ?? null;
@@ -169,7 +180,7 @@ const ZONAS = [['Zona Sul', /\b(zona sul|santo amaro|capao redondo|grajau|jardim
   ['Zona Norte', /\b(zona norte|santana|tucuruvi|brasilandia|freguesia do o|pirituba|perus|jaragua|casa verde|jacana|vila maria|vila guilherme)\b/],
   ['Zona Leste', /\b(zona leste|itaquera|sao mateus|cidade tiradentes|guaianases|sapopemba|ermelino matarazzo|sao miguel paulista|itaim paulista|vila formosa|aricanduva|vila prudente|tatuape|mooca|belenzinho|penha)\b/],
   ['Zona Oeste', /\b(zona oeste|pinheiros|vila madalena|butanta|rio pequeno|jaguare|vila leopoldina|pompeia|perdizes|barra funda|agua branca|lapa|vila sonia|jardins)\b/],
-  ['Centro', /\b(centro (de sp|de sao paulo|da capital|historico)|regiao central|se\b|republica|bom retiro|bras|cambuci|liberdade|bela vista|bixiga|consolacao|santa cecilia|luz|anhangabau|avenida paulista|minhocao|farol santander|theatro municipal|mosteiro de sao bento|praca da se|centro cultural banco do brasil|ccbb)\b/]];
+  ['Centro', /\b(centro (de sp|de sao paulo|da capital|historico)|regiao central|(praca|catedral|bairro|largo|estacao) da se|(praca da|na|bairro da) republica|bom retiro|(no|do) bras|cambuci|(bairro|ruas|praca|feira) da liberdade|na liberdade|bela vista|bixiga|consolacao|santa cecilia|(estacao|bairro|jardim|parque) da luz|anhangabau|avenida paulista|minhocao|farol santander|theatro municipal|mosteiro de sao bento|praca da se|centro cultural banco do brasil|ccbb)\b/]];
 export const zonaDe = (i) => { const x = sem([i.title, i.sum].join(' ')); const z = ZONAS.find(([, r]) => r.test(x)); return z ? z[0] : ''; };
 
 const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -183,6 +194,34 @@ export function quando(s) {
   if (s.datas[0] < prox || (s.ate && s.datas.length === 1)) return 'Até ' + dataCurta(s.fim);   // já começou e segue em cartaz
   return s.datas.length > 1 && s.fim > prox ? 'De ' + dataCurta(prox) + ' até ' + dataCurta(s.fim) : dataCurta(prox);
 }
+
+// ---- 2ª fonte: a casa editorial (Folha e Guia Folha são a mesma; Veja SP e Veja São Paulo também) e o mesmo assunto em casas diferentes
+export function casa(i) {
+  const h = (() => { try { return new URL(i.link).hostname.replace(/^www\./, ''); } catch { return ''; } })(), x = h + ' ' + sem(i.src);
+  for (const [n, rx] of [['folha', /folha/], ['veja', /abril\.com|\bveja\b/], ['estadao', /estad/], ['globo', /globo|\bg1\b|cbn/], ['uol', /uol/]]) if (rx.test(x)) return n;
+  return h.split('.').slice(/\.(com|gov|org|net)\.br$/.test(h) ? -3 : -2).join('.') || sem(i.src);
+}
+// palavras que não identificam o assunto (tipo de programa, serviço, época): sem elas sobra o nome do lugar, do evento e de quem participa
+const COMUNS = new Set(('sao paulo capital cidade paulistana paulistano sobre para como entre com mais veja saiba confira onde quando quais qual tudo novo nova novos novas primeiro primeira melhor melhores exposicao exposicoes mostra restaurante restaurantes ' +
+  'bares cafe cafes padaria padarias museu museus parque parques show shows festival festivais festa festas feira evento eventos teatro espetaculo programacao agenda atracoes atracao horarios horario chegar ingressos ingresso comprar gratis gratuito gratuita gratuitos gratuitas ' +
+  'zona leste norte oeste abre abrem abriu abertos abertas inaugura inaugurou recebe ganha tera terao fazer passeio passeios lugar lugares dicas roteiro sesc centro avenida bairro natal ferias verao semana sabado domingo janeiro fevereiro dezembro 2026 2027 anos pela pelo esta este ainda ultimas ultimos sessoes').split(' '));
+const fichas = (t) => new Set(sem(t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !COMUNS.has(w)));
+export function mesmoAssunto(a, b) {
+  if (casa(a) === casa(b) || Math.abs(a.ts - b.ts) > 7 * 86400e3) return false;
+  const A = fichas(a.title), B = fichas(b.title), m = Math.min(A.size, B.size); if (m < 2) return false;
+  let c = 0; for (const w of A) if (B.has(w)) c++; return c >= 2 && c / m >= 0.6;
+}
+/** agrupa pelo motor do jornal e depois junta o mesmo assunto de casas editoriais diferentes; a mesma casa nunca conta duas vezes */
+export function agrupar(itens) {
+  const gs = [];
+  for (const g of agruparBase(itens)) { const { grp, n, ...eu } = g; const todos = [eu, ...grp];
+    const alvo = gs.find((x) => x.some((y) => todos.some((z) => mesmoAssunto(y, z) || (casa(y) === casa(z) && canonTit(y) === canonTit(z)))));
+    if (alvo) alvo.push(...todos); else gs.push(todos); }
+  return gs.map((l) => { const vistas = new Set(), grp = [], dup = []; l.sort((a, b) => (b.sum ? 1 : 0) - (a.sum ? 1 : 0) || a.ts - b.ts); const p = l[0]; vistas.add(casa(p));
+    for (const x of l.slice(1)) { if (vistas.has(casa(x)) || x.republicada) { dup.push(x.key); continue; } vistas.add(casa(x)); grp.push(x); }
+    return { ...p, grp, dup, n: 1 + grp.length }; });
+}
+const canonTit = (i) => sem(i.title).replace(/[^a-z0-9]+/g, ' ').trim();
 
 // ---- nota da vertente (o que vale avisar primeiro): próximos dias e gratuito na frente, depois confirmação e descoberta
 export function nota(i, s, agora) {

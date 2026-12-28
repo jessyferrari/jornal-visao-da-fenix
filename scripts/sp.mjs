@@ -65,7 +65,7 @@ const MUS = process.env.NTFY_TOPIC_MUSICA || '', CANAL = S.canal(MUS);
 const CMD = process.env.NTFY_TOPIC_COMANDO || '', ASS = process.env.NTFY_ASSINATURA || '';
 const SRV = (process.env.NTFY_SERVIDOR || 'https://ntfy.sh').replace(/\/$/, '');
 const salvar = () => fs.writeFileSync(ESTF, JSON.stringify(E));
-const chaves = (g) => [g.key, ...g.grp.map((x) => x.key)];
+const chaves = (g) => [g.key, ...g.grp.map((x) => x.key), ...(g.dup || [])];
 const visto = (g) => { const v = chaves(g).map((k) => E.vistos[k]).filter((x) => x != null); if (!v.length) return false; return g.n >= 2 ? v.some((n) => n >= 2) : true; };   // 1 fonte vista e depois confirmada = novo (vai com Sim, publicar)
 const marcar = (g) => { for (const k of chaves(g)) E.vistos[k] = Math.max(E.vistos[k] || 0, g.n); };
 const limpar = () => { const l = Object.entries(E.vistos); if (l.length > 4000) { const vivos = new Set(lidos.map((i) => i.key)); E.vistos = Object.fromEntries(l.filter(([k]) => vivos.has(k)).slice(-4000)); } };

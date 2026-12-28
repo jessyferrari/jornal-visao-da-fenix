@@ -39,6 +39,25 @@ t('datas do evento: o que já passou nunca entra', () => {
   const cartaz = it('Quebra-Nozes vira exposição no Farol Santander até 14/02'); assert.equal(S.quando(S.situacaoEvento(cartaz, AG)), 'Até domingo, 14 de fevereiro'); assert.equal(S.zonaDe(cartaz), 'Centro');
   const girondino = it('Em 1875, o Café Girondino abriu na Praça da Sé; hoje, a recriação tem nhoque da sorte todo dia 29'); assert.equal(S.quando(S.situacaoEvento(girondino, AG)), '');
 });
+t('festa que já passou, notícia de negócio e cidade vizinha ficam fora', () => {
+  const P = Date.parse('2026-12-23T10:00:00-03:00'), sit = (x) => S.situacaoEvento(it(x, '', { ts: P }), AG).passou;
+  assert.equal(sit('O que abre no Natal em São Paulo: conheça 6 parques'), true);
+  assert.equal(sit('Veja restaurantes de SP abertos entre o Natal e o Ano-Novo'), false);
+  assert.equal(sit('Decoração de Natal da Paulista fica até 6 de janeiro'), false);
+  assert.equal(sit('Réveillon na Paulista terá Joelma'), false);
+  assert.equal(S.situacaoEvento(it('Réveillon na Paulista terá Joelma', '', { ts: P }), Date.parse('2027-01-02T10:00:00-03:00')).passou, true);
+  for (const x of ['Gigante de R$ 17 bilhões abre primeiro Fort Atacadista em São Paulo', 'Comfort movies: 8 filmes para curar a ressaca das festas', 'Cartórios de São Paulo e Cinemark promovem casamentos em salas de cinema']) assert.ok(!S.ehVertente(it(x)), x);
+  assert.ok(!S.ehDaCapital(it('Lugar onde se vê o mar: Paranapiacaba (SP)'))); assert.ok(!S.ehDaCapital(it('Curso gratuito abre vagas em seis municípios na Grande SP')));
+  assert.equal(S.zonaDe(it('Lugar onde se come bem')), '');
+});
+t('2ª fonte: mesmo assunto em casas diferentes confirma; a mesma casa e assuntos parecidos não', () => {
+  const a = it('Réveillon na Paulista terá Joelma, Jão, Alcione e fogos silenciosos', 'x', { src: 'Veja SP', link: 'https://vejasp.abril.com.br/a' }), b = it('Réveillon na Paulista 2027: atrações, horários e como chegar', '', { src: 'Exame', link: 'https://exame.com/b' });
+  const g = S.agrupar([a, b]); assert.equal(g.length, 1); assert.equal(g[0].n, 2);
+  const c = it('Quebra-Nozes vira exposição no Farol Santander até 14/02', '', { src: 'Veja SP', link: 'https://vejasp.abril.com.br/c' }), d = it("'O Quebra-Nozes' da Cisne Negro Cia. de Dança faz últimas sessões em SP", '', { src: 'Guia Folha', link: 'https://guia.folha.uol.com.br/d' });
+  assert.ok(S.agrupar([c, d]).every((x) => x.n === 1));
+  const e = it('Veja restaurantes e lanchonetes de SP que ficam abertos entre o Natal e o Ano-Novo', '', { src: 'Folha', link: 'https://redir.folha.com.br/e' }), f = it(e.title, '', { src: 'Guia Folha', link: 'https://guia.folha.uol.com.br/f' });
+  const h = S.agrupar([e, f]); assert.equal(h.length, 1); assert.equal(h[0].n, 1);
+});
 t('gratuito, zona e nota: próximos dias e gratuito na frente', () => {
   const a = it('Show gratuito de samba no Sesc Itaquera neste domingo (3)'), b = it('Restaurante novo nos Jardins');
   assert.ok(S.ehGratuito(a)); assert.equal(S.zonaDe(a), 'Zona Leste'); assert.equal(S.zonaDe(b), 'Zona Oeste');
