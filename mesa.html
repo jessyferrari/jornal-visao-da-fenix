@@ -74,8 +74,9 @@ a.b{display:block;margin-top:10px;padding:12px;border-radius:12px;text-decoratio
     for (const x of ls) { try { const u = String(JSON.parse(x.message).url || '').replace(/\/$/, ''); if (/^https:\/\/[^\s"<>]+$/.test(u) && !out.includes(u)) out.push(u); } catch {} }
     return out.slice(0, 3);
   }
-  // o túnel pede senha (401): no-cors não mostra a resposta, mas só termina se o endereço existe e responde; endereço morto cai no catch
-  async function responde(u) { try { await fetch(u + '/fenix-os/painel/index.html?v=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: prazo(8000) }); return true; } catch { return false; } }
+  // 28/12 (Jessyca: tocou em "Escolher entre os 5" e caiu no "Error 1033" da Cloudflare): endereço morto também devolve uma página, a de erro da
+  // Cloudflare, e contava como vivo. Agora só vale quem responde "fenix" em /vivo (sinal do próprio notebook); erro da Cloudflare nunca abre.
+  async function responde(u) { try { const r = await fetch(u + '/vivo?v=' + Date.now(), { cache: 'no-store', credentials: 'omit', signal: prazo(8000) }); return r.ok && (await r.text()).trim() === 'fenix'; } catch { return false; } }
   const depois = (ms) => { clearTimeout(timer); timer = setTimeout(rodada, ms); };
   function irAoEncontrar(u) {
     destino = u;

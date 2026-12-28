@@ -17,7 +17,7 @@ async function rodar({ ntfy, probe }) {
   const fetchF = (u, o = {}) => {
     u = String(u); pedidos.push(u.replace(/\/\/ntfy\.sh\/[^/]+/, '//ntfy.sh/<topico>'));
     if (u.includes('ntfy.sh/')) return ntfy === 'pendurado' ? comPrazo('pendurado', o.signal) : Promise.resolve({ text: async () => JSON.stringify({ event: 'message', message: JSON.stringify({ url: 'https://t-1.trycloudflare.com' }) }) + '\n' });
-    return probe() === 'pendurado' ? comPrazo('pendurado', o.signal) : Promise.resolve({});
+    const pr = probe(); return pr === 'pendurado' ? comPrazo('pendurado', o.signal) : pr === 'erro1033' ? (o.mode === 'no-cors' ? Promise.resolve({ ok: false, status: 0, text: async () => '' }) : Promise.reject(new TypeError('Failed to fetch'))) : Promise.resolve({ ok: true, text: async () => 'fenix' });
   };
   const location = { hash: '#c=segredo-de-teste-123', replace: (u) => nav.push(u) };
   const FDate = { now: () => agora };
@@ -46,6 +46,11 @@ async function rodar({ ntfy, probe }) {
   const r = await rodar({ ntfy: 'ok', probe: () => 'ok' });
   await r.avancar(5500); assert.equal(r.nav.length, 1);
   await r.avancar(21000); assert.equal(r.paradas.length, 0); assert.match(r.m(), /usuário e senha/);
+}
+{ // 4) 28/12: endereço morto devolve a tela de erro 1033 da Cloudflare: nunca abre, espera e entra sozinha quando o notebook volta
+  let p = 'erro1033'; const r = await rodar({ ntfy: 'ok', probe: () => p });
+  await r.avancar(30000); assert.equal(r.nav.length, 0, 'não abre a tela de erro'); assert.equal(r.t(), 'O agente está renovando o acesso');
+  p = 'ok'; await r.avancar(12000); assert.equal(r.nav.length, 1, 'abre a Mesa quando o endereço vivo aparece');
 }
 assert.match(sw, /\/\\\/mesa\\\.html\$\/\.test\(path\)\) return;/, 'o service worker do jornal deixa a mesa.html passar direto, sem cache');
 assert.ok(!/AbortSignal\.timeout/.test(codigo), 'sem API nova que navegador antigo não tem');
