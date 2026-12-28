@@ -1,6 +1,7 @@
 // Protótipo do setor MÚSICA do Jornal Visão da Fênix (Samba > Samba e Pagode > Música geral).
 // Só fontes públicas (RSS, páginas públicas, APIs abertas). Sem login, sem cookie, sem chave paga.
 // Uso: node scripts/musica.mjs [--sem-push]   (push só com NTFY_TOPIC_MUSICA e sem --sem-push)
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { chaveVeiculo, mesmoVeiculo } from './veiculo.mjs';   // 20/11: mesmo veículo (www., m., subdomínio) nunca confirma a si mesmo
 import { limparComparar, nomesPelaCaixa, nomesDoPar } from './titulo-norm.mjs';
 import { botoesApurar, toqueNoNtfy } from './ntfy-acoes.mjs';
@@ -399,7 +400,8 @@ if (!silencio && E.madrugada.length) { for (const rg of ['sp', '']) { const m = 
     // a lista inteira, em partes de até 3.800 caracteres; só sai do estado o que o ntfy aceitou
     const linhas = m.map(x => '• ' + x.t.replace(/^\S+ /, '') + ': ' + x.titulo); const partes = []; let at = [], tam = 0;
     for (const [n, l] of linhas.entries()) { if (at.length && tam + l.length > 3800) { partes.push(at); at = []; tam = 0; } at.push(n); tam += l.length + 1; } if (at.length) partes.push(at);
-    for (const [k, pt] of partes.entries()) { const ok = await envia({ title: '🌅 Música da madrugada' + (rg === 'sp' ? ' SP' : '') + ': ' + m.length + (m.length > 1 ? ' notícias' : ' notícia') + (partes.length > 1 ? ' (' + (k + 1) + '/' + partes.length + ')' : ''), message: pt.map(n => linhas[n]).join('\n'), click: 'https://jessyferrari.github.io/jornal-visao-da-fenix/musica.html', priority: 2, tags: ['sunrise', 'resumo'] }, rg);
+    const LM = TOPIC ? await listaParaMesa({ titulo: 'Música da madrugada', itens: m.map(x => ({ titulo: x.titulo, link: x.link })), CMD, SRV: NTFY_SRV }) : null;
+    for (const [k, pt] of partes.entries()) { const ok = await envia(comLista({ title: '🌅 Música da madrugada' + (rg === 'sp' ? ' SP' : '') + ': ' + m.length + (m.length > 1 ? ' notícias' : ' notícia') + (partes.length > 1 ? ' (' + (k + 1) + '/' + partes.length + ')' : ''), message: pt.map(n => linhas[n]).join('\n'), click: 'https://jessyferrari.github.io/jornal-visao-da-fenix/musica.html', priority: 2, tags: ['sunrise', 'resumo'], ...(LM ? { actions: [{ action: 'view', label: 'Abrir Música', url: MUSICA_URL, clear: false }] } : {}) }, LM), rg);
       if (ok || !TOPIC) { const sai = new Set(pt.map(n => m[n])); E.madrugada = E.madrugada.filter(x => !sai.has(x)); } } } }
 console.log('SILÊNCIO:', silencio ? 'sim (hora ' + horaBR + 'h Brasília): só Quente confirmado e luto confirmado' : 'não (hora ' + horaBR + 'h Brasília)');
 for (const c of candAlerta.slice(0, 3).filter(c => silencio && c.i.alerta !== 'luto' && !valePostar(c.i.pot) ? (segura(c), false) : true)) { const i = c.i; await envia({ title: tituloComNota(i.pot, c.t), message: tit(i) + (i.traduzido ? ' (' + i.traduzido + ')' : '') + '\n📍 ' + i.local + '\n' + i.veic + ' · ' + brIso(new Date(i.ts)).slice(11) + ' (Brasília)' + (i.fontes > 1 ? ' · ' + i.fontes + ' fontes' : '') + (i.pot ? '\n📊 ' + i.pot.motivo : ''), click: i.link, priority: prioridadeNota(i.pot, c.p), tags: c.tags, actions: acoesPost(i) }, i.reg).then(ok => ok || !TOPIC ? (E.notificadas.unshift('alerta:' + chave(i), chave(i)), true) : false); }
@@ -415,7 +417,8 @@ RIT.n += OKS - oksAntes;
 if (fila.length > LV && silencio) { for (const c of fila.slice(LV, LV + 10)) segura(c); for (const c of fila.slice(LV + 10)) E.notificadas.unshift(chave(c.i)); }
 else if (fila.length > LV && podeResumoM) { const resto = fila.slice(LV); RIT.resumo = agora; for (const rg of ['sp', '']) { const l = resto.filter(c => (c.i.reg === 'sp' ? 'sp' : '') === rg); if (!l.length) continue; const partes = []; let at = [], tam = 0;   // a lista INTEIRA, em partes de até 3.800 caracteres (limite do ntfy)
     for (const c of l) { const x = '• ' + (c.i.pot ? '[' + c.i.pot.nota + '%' + (c.i.pot.provisoria ? ' prov.' : '') + '] ' : '') + c.t.replace(/^\S+ /, '') + ': ' + tit(c.i); if (at.length && tam + x.length > 3800) { partes.push(at); at = []; tam = 0; } at.push([c, x]); tam += x.length + 1; } if (at.length) partes.push(at);
-    for (const [n, pt] of partes.entries()) { const ok = await envia({ title: '🎵 +' + pt.length + ' de música' + (rg === 'sp' ? ' SP' : '') + (partes.length > 1 ? ' (' + (n + 1) + '/' + partes.length + ')' : ''), message: pt.map(x => x[1]).join('\n'), click: 'https://jessyferrari.github.io/jornal-visao-da-fenix/musica.html', priority: 2, tags: ['musical_note'] }, rg);
+    const LM = TOPIC ? await listaParaMesa({ titulo: '+' + l.length + ' de música', itens: l.map(c => ({ titulo: tit(c.i), link: c.i.link, veiculo: c.i.veic, fontes: c.i.fontes, nota: c.i.pot && c.i.pot.nota })), CMD, SRV: NTFY_SRV }) : null;
+    for (const [n, pt] of partes.entries()) { const ok = await envia(comLista({ title: '🎵 +' + pt.length + ' de música' + (rg === 'sp' ? ' SP' : '') + (partes.length > 1 ? ' (' + (n + 1) + '/' + partes.length + ')' : ''), message: pt.map(x => x[1]).join('\n'), click: 'https://jessyferrari.github.io/jornal-visao-da-fenix/musica.html', priority: 2, tags: ['musical_note'], ...(LM ? { actions: [{ action: 'view', label: 'Abrir Música', url: MUSICA_URL, clear: false }] } : {}) }, LM), rg);
       if (ok || !TOPIC) for (const [c] of pt) E.notificadas.unshift(chave(c.i)); } } }
 E.notificadas = E.notificadas.slice(0, 2000);
 if (!TOPIC && !process.env.MUSICA_TESTE_ESTADO) { E.notificadas = NOTIF0; E.madrugada = MAD0; } // simulação (--sem-push) não marca nada como notificado

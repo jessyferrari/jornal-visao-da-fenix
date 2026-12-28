@@ -1,4 +1,5 @@
 // Robô gratuito do Jornal Visão da Fênix: lê RSS reais, gera edicao.json/feed.xml/sitemap.xml e envia push ntfy.
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { veiculoDe, veiculosDistintos, mesmoVeiculo } from './veiculo.mjs';   // 20/11: mesmo veículo (g1 = G1, www./m./subdomínio) nunca confirma a si mesmo
 import { limparComparar, nomesPelaCaixa, nomesDoPar } from './titulo-norm.mjs';
 import { aplicarAtalhos } from './atalhos.mjs';
@@ -437,7 +438,8 @@ const hojeBR = brIso(new Date(now)).slice(0, 10), horaBR = +brIso(new Date(now))
 if (!seed && horaBR === 7 && st.edicao1min !== hojeBR) {
   const top = [...all].filter(i => (!i.lang || i.tr) && now - i.ts < 18*3600e3).sort((a, b) => b.score - a.score); const vis = new Set(); const t5 = [];
   for (const i of top) { if (t5.length >= 5) break; if (vis.has(i.key) || i.grp.some(g => vis.has(g.key))) continue; vis.add(i.key); t5.push(i); }
-  if (t5.length && await post({ title: 'Edição de 1 minuto · ' + hojeBR.slice(8, 10) + '/' + hojeBR.slice(5, 7), message: t5.map((i, n) => (n + 1) + '. ' + i.title + ' (' + i.src + (i.cov.n > 1 ? ', ' + i.cov.n + ' veículos' : '') + ')').join('\n'), click: B, priority: 2, tags: ['sunrise', 'newspaper'] })) { st.edicao1min = hojeBR; console.log('edição de 1 minuto enviada'); }
+  const L5 = t5.length ? await listaParaMesa({ titulo: 'Edição de 1 minuto', itens: t5.map(i => ({ titulo: i.title, link: i.link, veiculo: i.src, fontes: i.cov.n, nota: i.pot && i.pot.nota })), CMD, SRV: process.env.NTFY_SERVIDOR || 'https://ntfy.sh' }) : null;
+  if (t5.length && await post(comLista({ title: 'Edição de 1 minuto · ' + hojeBR.slice(8, 10) + '/' + hojeBR.slice(5, 7), message: t5.map((i, n) => (n + 1) + '. ' + i.title + ' (' + i.src + (i.cov.n > 1 ? ', ' + i.cov.n + ' veículos' : '') + ')').join('\n'), click: B, priority: 2, tags: ['sunrise', 'newspaper'], ...(L5 ? { actions: [ABRIR] } : {}) }, L5))) { st.edicao1min = hojeBR; console.log('edição de 1 minuto enviada'); }
 }
 const naoSaiu = new Set();   // chaves de notícias cujo aviso falhou: não entram em 'vistos' e voltam na próxima rodada
 let enviados = 0;
@@ -470,7 +472,8 @@ if (!seed) {
     if (a0 && a0.action === 'http') acoes.push({ ...a0, label: rotuloCurto(conf ? '✅ Post: ' : '🔎 Apurar: ', forte.title), clear: false });
     if (CMD) acoes.push({ action: 'view', label: 'Abrir na Mesa', url: linkMesa(CMD, 'decidir'), clear: false });
     acoes.push(ABRIR); return acoes.slice(0, 3); };
-  for (const [n, pt] of partes.entries()) { const ok = await post({ title: '+' + pt.length + ' notícias novas no Jornal' + (pt.some(x => x[0].pot && x[0].pot.nota >= 70) ? ' · ' + pt.filter(x => x[0].pot && x[0].pot.nota >= 70).length + ' vale postar' : '') + (partes.length > 1 ? ' (' + (n + 1) + '/' + partes.length + ')' : ''), message: pt.map(x => x[1]).join('\n'), click: B, priority: pt.some(x => x[0].urg) ? 4 : 2, tags: ['newspaper'], actions: acoesResumo(pt) });
+  const LM = partes.length && !DISJ.aberto() ? await listaParaMesa({ titulo: '+' + extra.length + ' notícias novas no Jornal', itens: extra.map(i => ({ titulo: i.title, link: i.link, veiculo: i.src, fontes: (i.cov && i.cov.n) || 1, nota: i.pot && i.pot.nota })), CMD, SRV: process.env.NTFY_SERVIDOR || 'https://ntfy.sh' }) : null;   // 28/12: a lista inteira para escolher
+  for (const [n, pt] of partes.entries()) { const ok = await post(comLista({ title: '+' + pt.length + ' notícias novas no Jornal' + (pt.some(x => x[0].pot && x[0].pot.nota >= 70) ? ' · ' + pt.filter(x => x[0].pot && x[0].pot.nota >= 70).length + ' vale postar' : '') + (partes.length > 1 ? ' (' + (n + 1) + '/' + partes.length + ')' : ''), message: pt.map(x => x[1]).join('\n'), click: B, priority: pt.some(x => x[0].urg) ? 4 : 2, tags: ['newspaper'], actions: acoesResumo(pt) }, LM));
     if (ok) { enviados++; R.resumo = now; for (const [i] of pt) if (((i.cov && i.cov.n) || 1) < 2) st.apuracao[i.key] = { t: now, titulo: String(i.title).slice(0, 160) }; } else for (const [i] of pt) naoSaiu.add(i.key); }
 }
 // 📈 Subindo agora (17/11): o mesmo fato em 3+ veículos em até 30 min; até 6 por dia (de madrugada só Vale postar, t330), com Sim, publicar (já tem 2+ fontes)

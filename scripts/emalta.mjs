@@ -3,6 +3,7 @@
 // imprensa que o robô já agrupa e as mais lidas da Wikipedia). Gera emalta.json (página emalta.html e painel do agente),
 // atencao.json (curva de atenção por hora, Wikipedia pt) e manda o canal ntfy "Fenix Em Alta" (<canal Música>-alta).
 // Zero IA, zero login, zero API paga. Uso: node scripts/emalta.mjs [--agora 2026-11-14T07:05-03:00] [--sem-envio]
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
@@ -157,7 +158,8 @@ for (const r of RESUMOS) {
   const fortes = itens.filter((i) => i.tipos.length >= 2 || i.publicavel), soUma = itens.filter((i) => !fortes.includes(i));
   const porFonte = {}; for (const i of soUma) (porFonte[R.TIPOS[i.tipos[0]]] = porFonte[R.TIPOS[i.tipos[0]]] || []).push(i.nome);
   const L = [...cab, ...fortes.map(linhaItem), ...(soUma.length ? ['', 'Só em 1 fonte (ainda sem confirmação):', ...Object.entries(porFonte).map(([f, l]) => '• ' + f + ': ' + l.join(', '))] : [])]; const P = partes(L); let tudo = true;
-  for (const [n, p] of P.entries()) { const ok1 = await post(ALTA, { title: (r === '07:00' ? '☀️ Bom dia · ' : '🚀 ') + 'Em Alta ' + r.replace(':', 'h') + ' · ' + itens.length + (itens.length > 1 ? ' assuntos' : ' assunto') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: p.join('\n'), click: PAGINA, priority: 2, tags: ['rocket'], actions: n === 0 ? botoesAgenda(plano) : [{ action: 'view', label: 'Abrir Em Alta', url: PAGINA, clear: false }] }); if (!ok1) tudo = false; }
+  const LM = await listaParaMesa({ titulo: 'Em Alta ' + r, itens: [...fortes, ...soUma].map((i) => ({ id: i.id, titulo: i.nome, link: i.link, fontes: (i.veiculos || []).length, nota: i.pot && i.pot.nota })), CMD, SRV });
+  for (const [n, p] of P.entries()) { const ok1 = await post(ALTA, comLista({ title: (r === '07:00' ? '☀️ Bom dia · ' : '🚀 ') + 'Em Alta ' + r.replace(':', 'h') + ' · ' + itens.length + (itens.length > 1 ? ' assuntos' : ' assunto') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: p.join('\n'), click: PAGINA, priority: 2, tags: ['rocket'], actions: n === 0 ? botoesAgenda(plano) : [{ action: 'view', label: 'Abrir Em Alta', url: PAGINA, clear: false }] }, LM)); if (!ok1) tudo = false; }
   if (tudo) { N.resumos[r] = R.brIso(AGORA); if (comAgenda) N.planos.ultimo = plano.filter((s) => !s.passou).map((s) => ({ h: s.hora, id: s.item && s.item.id })); }
 }
 // replanejamento das 13h: só chega se a agenda das próximas horas mudou (algo novo estourou)

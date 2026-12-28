@@ -4,6 +4,7 @@
 // contagem do Google Notícias só para esses itens, e o aviso "Confirmado por N veículos, X saiu primeiro às HH:MM".
 // Gera esportes.json (página esportes.html, busca e painel) e manda o canal ntfy "Fenix Esportes" (<canal Música>-esportes).
 // Zero IA, zero login, zero API paga. Uso: node scripts/esportes.mjs [--agora 2026-11-17T09:05-03:00] [--sem-envio] [--sem-google]
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
@@ -150,7 +151,8 @@ for (const r of ['09:00', '14:00', '20:00']) {
     ...(um.length ? ['🔎 ' + um.length + (um.length > 1 ? ' notícias' : ' notícia') + ' com só 1 fonte até agora (em apuração, sem post): lista completa na página Esportes'] : []),
     ...(ops.length ? ['🗣️ Opinião/Crítica (colunas, não é confirmação de fato):', ...ops.map((o) => '• ' + o.title + ' (' + o.src + ', ' + hhmm(o.ts) + ')')] : [])];
   const P = S.partes(L).slice(0, 3); let tudoOk = true;
-  for (const [n, pt] of P.entries()) { const ok = await post(SER, { title: '⚽ Esportes ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' notícias' : ' notícia') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: PAGINA, priority: 2, tags: ['soccer'], actions: [{ action: 'view', label: 'Abrir Esportes', url: PAGINA, clear: false }] }); if (!ok) tudoOk = false; }
+  const LM = await listaParaMesa({ titulo: 'Esportes ' + r, itens: (conf.length ? conf : pend).map((g) => ({ titulo: g.title, link: g.link, veiculo: g.src, fontes: g.n, nota: g.pot && g.pot.nota })), CMD, SRV });
+  for (const [n, pt] of P.entries()) { const ok = await post(SER, comLista({ title: '⚽ Esportes ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' notícias' : ' notícia') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: PAGINA, priority: 2, tags: ['soccer'], actions: [{ action: 'view', label: 'Abrir Esportes', url: PAGINA, clear: false }] }, LM)); if (!ok) tudoOk = false; }
   if (tudoOk) { for (const g of pend) marcar(g); D.resumos[r] = S.brIso(AGORA); }
 }
 // fora da janela de 24 h e nunca avisado: sai da fila em silêncio (notícia velha não vira aviso)

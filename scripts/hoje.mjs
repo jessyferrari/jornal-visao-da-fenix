@@ -5,6 +5,7 @@
 // 4) Também importantes: 3 ou mais veículos, para ela não perder nada grande.
 // Lê edicao.json, musica.json, series.json, esportes.json e emalta.json. Gera hoje.json e manda 2 avisos por dia (7h e 19h, prioridade 2).
 // Uso: node scripts/hoje.mjs [--agora 2026-11-17T07:05-03:00] [--sem-envio]
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import fs from 'node:fs';
 import { createHash, createHmac } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -132,9 +133,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const vez = hora >= 19 ? 'noite' : hora >= 7 ? 'manha' : null, chave = h.dia + '-' + vez;
   if (!TOPIC || process.argv.includes('--sem-envio') || !vez || E[chave]) { console.log('aviso do dia:', !vez ? 'antes das 7h' : E[chave] ? 'já enviado' : 'sem envio'); process.exit(0); }
   const m = aviso(h, { quando: vez });
+  const LM = await listaParaMesa({ titulo: vez === 'noite' ? 'Painel da noite' : 'Painel do dia', itens: h.valePostar.flatMap((p) => p.itens).sort((a, b) => b.nota - a.nota).map((i) => ({ titulo: i.titulo, link: i.link, veiculo: i.veiculo, fontes: i.fontes, nota: i.nota })), CMD: process.env.NTFY_TOPIC_COMANDO || '', SRV: process.env.NTFY_SERVIDOR || 'https://ntfy.sh' });
   const r = await fetch(process.env.NTFY_SERVIDOR || 'https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
-    body: JSON.stringify({ topic: TOPIC, title: m.title, message: m.message, click: PAGINA, priority: 2, tags: ['calendar'], icon: 'https://jessyferrari.github.io/jornal-visao-da-fenix/assets/icone-ntfy-v2.png',
-      actions: botoesDatas(h) }) }).catch((e) => ({ ok: false, status: String(e.message) }));
+    body: JSON.stringify(comLista({ topic: TOPIC, title: m.title, message: m.message, click: PAGINA, priority: 2, tags: ['calendar'], icon: 'https://jessyferrari.github.io/jornal-visao-da-fenix/assets/icone-ntfy-v2.png',
+      actions: botoesDatas(h) }, LM)) }).catch((e) => ({ ok: false, status: String(e.message) }));
   console.log('aviso do dia', vez, r.ok ? 'enviado' : 'falhou: ' + r.status);
   if (r.ok && vez === 'noite') { const t = avisoTopNoite(h);
     if (t) { await new Promise((z) => setTimeout(z, 1500)); const r2 = await fetch(process.env.NTFY_SERVIDOR || 'https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ icon: 'https://jessyferrari.github.io/jornal-visao-da-fenix/assets/icone-ntfy-v2.png', ...t }) }).catch((e) => ({ ok: false, status: String(e.message) }));

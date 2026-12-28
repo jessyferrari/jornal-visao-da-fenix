@@ -18,6 +18,7 @@ const rodar = (hh) => new Promise((ok) => { rodada = hh; const p = spawn(process
   let o = ''; p.stdout.on('data', (c) => (o += c)); p.stderr.on('data', (c) => (o += c)); p.on('close', (c) => { console.log('--- rodada ' + hh + ' (saída ' + c + ')\n' + o.trim()); assert.equal(c, 0, 'emalta.mjs terminou com erro'); ok(o); }); });
 for (const h of ['07:10', '07:40', '13:05', '17:10', '20:05']) await rodar(h);
 srv.close();
+{ const L = posts.filter((p) => String(p.topic).endsWith('-mesa') && p.title === 'lista da mesa'); for (const x of L) posts.splice(posts.indexOf(x), 1); }   // 28/12: a lista vai para a Mesa, não é aviso
 const J = JSON.parse(readFileSync(join(T, 'emalta.json'), 'utf8')); const A = JSON.parse(readFileSync(join(T, 'atencao.json'), 'utf8'));
 const avisos = posts.filter((p) => p.title === 'Fênix: assine o canal Em Alta');
 assert.equal(avisos.length, 1, 'aviso de assinatura uma vez só'); assert.equal(avisos[0].topic, MUS, 'aviso vai no canal Música que ela já assina');

@@ -4,6 +4,7 @@
 // contagem do Google Notícias só para esses itens, e o aviso "Confirmado por N veículos, X saiu primeiro às HH:MM".
 // Gera series.json (página series.html, busca e painel) e manda o canal ntfy "Fenix Séries e Filmes" (<canal Música>-series).
 // Zero IA, zero login, zero API paga. Uso: node scripts/series.mjs [--agora 2026-11-17T09:05-03:00] [--sem-envio] [--sem-google]
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import fs from 'node:fs';
@@ -141,7 +142,8 @@ for (const r of ['09:00', '14:00', '20:00']) {
   const conf = pend.filter((g) => g.n >= 2), um = pend.filter((g) => g.n < 2);
   const L = [...(conf.length ? ['✅ Confirmados (2+ veículos, podem virar post):', ...conf.map(S.linha)] : []), ...(um.length ? [(conf.length ? '' : '') + '🔎 Só 1 fonte até agora (em apuração):', ...um.map(S.linha)] : [])];
   const P = S.partes(L); let tudoOk = true;
-  for (const [n, pt] of P.entries()) { const ok = await post(SER, { title: '🎬 Séries e Filmes ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' notícias' : ' notícia') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: PAGINA, priority: 2, tags: ['clapper'], actions: [{ action: 'view', label: 'Abrir Séries e Filmes', url: PAGINA, clear: false }] }); if (!ok) tudoOk = false; }
+  const LM = await listaParaMesa({ titulo: 'Séries e Filmes ' + r, itens: pend.map((g) => ({ titulo: g.title, link: g.link, veiculo: g.src, fontes: g.n, nota: g.pot && g.pot.nota })), CMD, SRV });
+  for (const [n, pt] of P.entries()) { const ok = await post(SER, comLista({ title: '🎬 Séries e Filmes ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' notícias' : ' notícia') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: PAGINA, priority: 2, tags: ['clapper'], actions: [{ action: 'view', label: 'Abrir Séries e Filmes', url: PAGINA, clear: false }] }, LM)); if (!ok) tudoOk = false; }
   if (tudoOk) { for (const g of pend) marcar(g); D.resumos[r] = S.brIso(AGORA); }
 }
 // fora da janela de 24 h e nunca avisado: sai da fila em silêncio (notícia velha não vira aviso)

@@ -5,6 +5,7 @@
 // pelo mesmo caminho de sempre). Gera sp.json (página sp.html e Mesa) e avisa no canal Fenix Música SP, que ela já assina (sem passo extra).
 // As outras seções e os avisos que já existem não mudam. Zero IA, zero login, zero API paga.
 // Uso: node scripts/sp.mjs [--agora 2026-12-28T10:00-03:00] [--sem-envio]
+import { listaParaMesa, comLista } from './lista-mesa.mjs';
 import fs from 'node:fs';
 import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
@@ -128,7 +129,8 @@ for (const r of S.LIM.resumo) {
   if (!pend.length) { D.resumos[r] = 'vazio'; continue; }
   const L = pend.slice(0, 40).map((x) => S.linha(x.g, x.s));
   const P = S.partes(L).slice(0, 2); let tudoOk = true;
-  for (const [n, pt] of P.entries()) { const ok = await post({ title: S.ETIQUETA + ' | ' + S.SERIE + ' ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' programas' : ' programa') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: S.PAGINA, priority: 2, tags: ['round_pushpin'], icon: ICONE, actions: [{ action: 'view', label: 'Abrir Sampa Desvendada', url: S.PAGINA, clear: false }] }); if (!ok) tudoOk = false; }
+  const LM = await listaParaMesa({ titulo: S.SERIE + ' ' + r, itens: pend.map((x) => ({ id: S.idNoticia(x.g.link), titulo: x.g.title, link: x.g.link, veiculo: x.g.src, fontes: x.g.n, nota: S.relDe(x.g, x.s, AGORA).nota, nivel: x.g.nivel, sp: true })), CMD, SRV });
+  for (const [n, pt] of P.entries()) { const ok = await post(comLista({ title: S.ETIQUETA + ' | ' + S.SERIE + ' ' + r.replace(':', 'h') + ' · ' + pend.length + (pend.length > 1 ? ' programas' : ' programa') + (P.length > 1 ? ' (' + (n + 1) + '/' + P.length + ')' : ''), message: pt.join('\n'), click: S.PAGINA, priority: 2, tags: ['round_pushpin'], icon: ICONE, actions: [{ action: 'view', label: 'Abrir Sampa Desvendada', url: S.PAGINA, clear: false }] }, LM)); if (!ok) tudoOk = false; }
   if (tudoOk) { for (const x of pend) marcar(x.g); D.resumos[r] = S.brIso(AGORA); }
 }
 limpar(); salvar();
