@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T12:34",
+ "atualizado": "2026-12-28T12:38",
  "ordem": [
   "samba",
   "sambaPagode",
@@ -126,10 +126,10 @@
  },
  "placar": {
   "periodo": "últimas 48 h",
-  "furos": 4,
-  "chegaramDepois": 9,
-  "aindaSoNoJornal": 228,
-  "medianaAntes": "10 h 48",
+  "furos": 5,
+  "chegaramDepois": 8,
+  "aindaSoNoJornal": 231,
+  "medianaAntes": "3 h 02",
   "melhores": [
    {
     "titulo": "Alok em Fortaleza, Ivete em Salvador e Djavan no Rio: veja shows grátis no Réveillon",
@@ -138,10 +138,10 @@
     "portal": "Gshow"
    },
    {
-    "titulo": "Walmir Lima, bamba baiano que compôs 'Ilha de maré' e lançou Zeca Pagodinho, fez história no samba de Salvador",
-    "veiculo": "G1",
-    "antes": "10 h 48",
-    "portal": "G1"
+    "titulo": "Morre Walmir Lima, grande referência do samba da Bahia, aos 95 anos",
+    "veiculo": "em.com.br",
+    "antes": "7 h 09",
+    "portal": "oglobo.globo.com"
    },
    {
     "titulo": "Carlinhos Maia expõe Vini Jr. por expulsá-lo de camarote de show: \"Vá jogar bola\"",
@@ -150,9 +150,15 @@
     "portal": "UOL"
    },
    {
+    "titulo": "Walmir Lima, bamba baiano que compôs 'Ilha de maré' e lançou Zeca Pagodinho, fez história no samba de Salvador",
+    "veiculo": "G1",
+    "antes": "2 h 26",
+    "portal": "G1"
+   },
+   {
     "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
     "veiculo": "Instagram",
-    "antes": "40 min",
+    "antes": "1 h 06",
     "portal": "G1"
    }
   ]
@@ -227,15 +233,15 @@
       "local": "Exterior (cidade não citada)"
      },
      {
-      "titulo": "Solomun lança seu mix anual “Christmas in Bed”",
-      "link": "https://www.ravejungle.com/2026/12/27/solomun-christmas-in-bed-mix/",
-      "veiculo": "Rave Jungle",
-      "local": "Exterior (cidade não citada)"
-     },
-     {
       "titulo": "Solomun compartilha sua mixagem anual \"Christmas in Bed\"",
       "link": "https://electronicgroove.com/solomun-shares-his-annual-christmas-in-bed-mix/",
       "veiculo": "Electronic Groove",
+      "local": "Exterior (cidade não citada)"
+     },
+     {
+      "titulo": "Solomun lança seu mix anual “Christmas in Bed”",
+      "link": "https://www.ravejungle.com/2026/12/27/solomun-christmas-in-bed-mix/",
+      "veiculo": "Rave Jungle",
       "local": "Exterior (cidade não citada)"
      }
     ]
@@ -256,14 +262,6 @@
       "cidade": "Rio de Janeiro, RJ",
       "link": "https://grandetijuca.com.br/noticia/10617/moacyr-luz-esquenta-o-ultimo-samba-do-trabalhador-de-2026-no-renascenca-clube-nesta-segunda-28.html?utm_source=rss&utm_medium=feed&utm_campaign=distribuicao-rss&utm_content=noticia-moacyr-luz-esquenta-o-ultimo-samba-do-trabalhador-de-2026-no-renascenca-clube-nesta-segunda-28",
       "fonte": "Portal Grande Tijuca (notícia)"
-     },
-     {
-      "data": "2027-01-02",
-      "quando": "este sabado",
-      "titulo": "Copacabana rende-se ao samba: Alcione, Zeca Pagodinho e Jorge Aragão juntam 500 mil pessoas",
-      "cidade": "Rio de Janeiro, RJ",
-      "link": "https://cnnportugal.iol.pt/geral/20271227/copacabana-rende-se-ao-samba-alcione-zeca-pagodinho-e-jorge-aragao-juntam-500-mil-pessoas/20271227/6b3116a40cf2c0fc744bb22b",
-      "fonte": "CNN Portugal (Bing Notícias)"
      }
     ]
    }
@@ -284,14 +282,194 @@
    }
   ],
   "est": {
-   "noticias": 16,
-   "bing": 1,
+   "noticias": 15,
+   "bing": 0,
    "bilheteria": 0,
    "bingConsultas": 5,
    "bilheteriaOk": true
   }
  },
  "alertas": [
+  {
+   "tipo": "luto",
+   "nome": "sambista",
+   "primeiroANoticiar": {
+    "veiculo": "Sou Mais Pop",
+    "hora": "12:46"
+   },
+   "id": "1052c23be543",
+   "pot": {
+    "nota": 69,
+    "faixa": "opcional",
+    "provisoria": false,
+    "rotulo": "69% · opcional",
+    "motivo": "notícia de 2 dia(s) atrás · veículo grande (oglobo.globo.com) · 6 veículos · tema forte: morte"
+   },
+   "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=6&nota=69&faixa=opcional&titulo=JER%C3%94NIMO+LAMENTA+MORTE+DE+WALMIR+LIMA+E+DESTACA+LEGADO+DO+SAMBISTA&noticia=https%3A%2F%2Fbahiaeconomica.com.br%2Fdestaque-do-dia%2Fjeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172&texto=JER%C3%94NIMO+LAMENTA+MORTE+DE+WALMIR+LIMA+E+DESTACA+LEGADO+DO+SAMBISTA%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+Bahia+Econ%C3%B4mica+%C2%B7+2026-12-27+08%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Foglobo.globo.com%2Fcultura%2Fmusica%2Fnoticia%2F2026%2F12%2F26%2Fmorre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml%0Ahttps%3A%2F%2Fsoumaispop.com.br%2F2026%2F12%2F26%2Fmorre-walmir-lima-sambista-baiano-aos-95-anos%2F%0Ahttps%3A%2F%2Fwww.acordacidade.com.br%2Fbahia%2Fgovernador-da-bahia-lamenta-morte-do-sambista-walmir-lima%2F",
+   "furo": {
+    "antes": "1 h 06",
+    "portal": "G1",
+    "jornalAntes": "27 h 29"
+   },
+   "local": "Salvador, BA",
+   "localComo": "mesmo fato em Portal N1N: título/resumo: título; resumo",
+   "titulo": "JERÔNIMO LAMENTA MORTE DE WALMIR LIMA E DESTACA LEGADO DO SAMBISTA",
+   "link": "https://bahiaeconomica.com.br/destaque-do-dia/jeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172",
+   "veiculo": "Bahia Econômica",
+   "dominio": "bahiaeconomica.com.br",
+   "publicado": "2026-12-27T08:00",
+   "primeiroVisto": "2026-12-25T10:22",
+   "fontes": 6,
+   "confirmado": true,
+   "quente": false,
+   "regiao": "br",
+   "regiaoMotivo": "cidade herdada de Portal N1N",
+   "categoria": "Música",
+   "linkDireto": true,
+   "tambemEm": [
+    {
+     "veiculo": "oglobo.globo.com",
+     "titulo": "Morre o sambista Walmir Lima",
+     "link": "https://oglobo.globo.com/cultura/musica/noticia/2026/12/26/morre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml"
+    },
+    {
+     "veiculo": "Sou Mais Pop",
+     "titulo": "Morre Walmir Lima, Sambista Baiano, Aos 95 Anos.",
+     "link": "https://soumaispop.com.br/2026/12/26/morre-walmir-lima-sambista-baiano-aos-95-anos/"
+    },
+    {
+     "veiculo": "Acorda Cidade",
+     "titulo": "Governador da Bahia lamenta morte do sambista Walmir Lima",
+     "link": "https://www.acordacidade.com.br/bahia/governador-da-bahia-lamenta-morte-do-sambista-walmir-lima/"
+    },
+    {
+     "veiculo": "Portal N1N",
+     "titulo": "Sambista Walmir Lima morre aos 95 anos em Salvador",
+     "link": "https://n1n.com.br/bahia/124001/samba-morre-sambista-walmir-lima-aos-95-anos/"
+    }
+   ],
+   "via": "Google Notícias: sambista"
+  },
+  {
+   "tipo": "luto",
+   "nome": "sambista",
+   "primeiroANoticiar": {
+    "veiculo": "Sou Mais Pop",
+    "hora": "12:46"
+   },
+   "id": "957b297ae115",
+   "pot": {
+    "nota": 69,
+    "faixa": "opcional",
+    "provisoria": false,
+    "rotulo": "69% · opcional",
+    "motivo": "notícia de 2 dia(s) atrás · veículo grande (oglobo.globo.com) · 17 veículos · tema forte: morre"
+   },
+   "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=17&nota=69&faixa=opcional&titulo=Morre+Walmir+Lima%3A+relembre+sucessos+do+sambista+baiano&noticia=https%3A%2F%2Fgpsbrasilia.com.br%2Fmorre-walmir-lima-relembre-sucessos%2F&texto=Morre+Walmir+Lima%3A+relembre+sucessos+do+sambista+baiano%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+GPS+Bras%C3%ADlia+%C2%B7+2026-12-26+20%3A29+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.em.com.br%2Fcultura%2F2026%2F12%2F7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html%0Ahttps%3A%2F%2Fsalvadorshow.com.br%2Fmorre-walmir-lima-autor-do-hino-informal-da-lavagem-do%0Ahttps%3A%2F%2Foglobo.globo.com%2Fcultura%2Fmusica%2Fnoticia%2F2026%2F12%2F26%2Fmorre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml",
+   "furo": {
+    "antes": "2 h 26",
+    "portal": "G1",
+    "jornalAntes": "28 h 49"
+   },
+   "local": "Salvador, BA",
+   "localComo": "matéria (busca WordPress do veículo): parágrafo 1; parágrafo 2",
+   "titulo": "Morre Walmir Lima: relembre sucessos do sambista baiano",
+   "link": "https://gpsbrasilia.com.br/morre-walmir-lima-relembre-sucessos/",
+   "veiculo": "GPS Brasília",
+   "dominio": "gpsbrasilia.com.br",
+   "publicado": "2026-12-26T20:29",
+   "primeiroVisto": "2026-12-25T10:22",
+   "fontes": 17,
+   "confirmado": true,
+   "quente": false,
+   "regiao": "br",
+   "regiaoMotivo": "cidade: matéria (busca WordPress do veículo): parágrafo 1; parágrafo 2",
+   "categoria": "Música",
+   "linkDireto": true,
+   "tambemEm": [
+    {
+     "veiculo": "em.com.br",
+     "titulo": "Morre Walmir Lima, grande referência do samba da Bahia, aos 95 anos",
+     "link": "https://www.em.com.br/cultura/2026/12/7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html"
+    },
+    {
+     "veiculo": "salvadorshow.com.br",
+     "titulo": "Morre Walmir Lima, autor do hino informal da Lavagem do Bonfim",
+     "link": "https://salvadorshow.com.br/morre-walmir-lima-autor-do-hino-informal-da-lavagem-do"
+    },
+    {
+     "veiculo": "oglobo.globo.com",
+     "titulo": "Morre o sambista Walmir Lima",
+     "link": "https://oglobo.globo.com/cultura/musica/noticia/2026/12/26/morre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml"
+    },
+    {
+     "veiculo": "tmc.com.br",
+     "titulo": "Morre aos 95 anos Walmir Lima, sambista baiano autor de “Ilha de Maré”",
+     "link": "https://tmc.com.br/brasil/morre-aos-95-anos-walmir-lima-sambista-baiano-autor-de-ilha-de-mare/"
+    }
+   ],
+   "via": "Google Notícias: sambista"
+  },
+  {
+   "tipo": "luto",
+   "nome": "sambista",
+   "primeiroANoticiar": {
+    "veiculo": "Sou Mais Pop",
+    "hora": "12:46"
+   },
+   "id": "1634320449c3",
+   "pot": {
+    "nota": 50,
+    "faixa": "opcional",
+    "provisoria": false,
+    "rotulo": "50% · opcional",
+    "motivo": "notícia de 2 dia(s) atrás · veículo grande (oglobo.globo.com) · 10 veículos"
+   },
+   "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=10&nota=50&faixa=opcional&titulo=Corpo+do+sambista+Walmir+Lima+ser%C3%A1+enterrado+nesse+domingo+em+Salvador&noticia=https%3A%2F%2Faloalobahia.com%2Fnoticias%2F2026%2F12%2F26%2Fcorpo-do-sambista-walmir-lima-sera-enterrado-nesse-domingo-em-salvador%2F&texto=Corpo+do+sambista+Walmir+Lima+ser%C3%A1+enterrado+nesse+domingo+em+Salvador%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+Al%C3%B4+Al%C3%B4+Bahia+%C2%B7+2026-12-26+20%3A05+%28Bras%C3%ADlia%29&links=https%3A%2F%2Foglobo.globo.com%2Fcultura%2Fmusica%2Fnoticia%2F2026%2F12%2F26%2Fmorre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml%0Ahttps%3A%2F%2Ftmc.com.br%2Fbrasil%2Fmorre-aos-95-anos-walmir-lima-sambista-baiano-autor-de-ilha-de-mare%2F%0Ahttps%3A%2F%2Fwww.cartacapital.com.br%2Fblogs%2Faugusto-diniz%2Fartista-que-exaltou-o-samba-da-bahia-walmir-lima-morre-aos-95-anos%2F",
+   "furo": {
+    "antes": "1 h 06",
+    "portal": "G1",
+    "jornalAntes": "27 h 29"
+   },
+   "local": "Salvador, BA",
+   "localComo": "título/resumo: título; resumo",
+   "titulo": "Corpo do sambista Walmir Lima será enterrado nesse domingo em Salvador",
+   "link": "https://aloalobahia.com/noticias/2026/12/26/corpo-do-sambista-walmir-lima-sera-enterrado-nesse-domingo-em-salvador/",
+   "veiculo": "Alô Alô Bahia",
+   "dominio": "aloalobahia.com",
+   "publicado": "2026-12-26T20:05",
+   "primeiroVisto": "2026-12-25T10:22",
+   "fontes": 10,
+   "confirmado": true,
+   "quente": false,
+   "regiao": "br",
+   "regiaoMotivo": "cidade: título/resumo: título; resumo",
+   "categoria": "Música",
+   "linkDireto": true,
+   "tambemEm": [
+    {
+     "veiculo": "Instagram",
+     "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45cVhfWGJaRW9UWDVWVEhCTVByXzJFQ1c3c0ppZkNJRzZqRDl4TVR2ZXp0MGtKRExYSk9JNmw0Ykpwc3V1S1NuZ0xfYnZSMmx4a0xiWVNn?oc=5"
+    },
+    {
+     "veiculo": "oglobo.globo.com",
+     "titulo": "Morre o sambista Walmir Lima",
+     "link": "https://oglobo.globo.com/cultura/musica/noticia/2026/12/26/morre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml"
+    },
+    {
+     "veiculo": "tmc.com.br",
+     "titulo": "Morre aos 95 anos Walmir Lima, sambista baiano autor de “Ilha de Maré”",
+     "link": "https://tmc.com.br/brasil/morre-aos-95-anos-walmir-lima-sambista-baiano-autor-de-ilha-de-mare/"
+    },
+    {
+     "veiculo": "CartaCapital",
+     "titulo": "Artista que exaltou o samba da Bahia, Walmir Lima morre aos 95 anos",
+     "link": "https://www.cartacapital.com.br/blogs/augusto-diniz/artista-que-exaltou-o-samba-da-bahia-walmir-lima-morre-aos-95-anos/"
+    }
+   ],
+   "via": "Google Notícias: sambista"
+  },
   {
    "tipo": "lancamento",
    "nome": "Alexandre Pires",
@@ -309,7 +487,7 @@
    },
    "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=62&faixa=opcional&titulo=Alexandre+Pires+anuncia+Ivete+Sangalo+em+seu+novo+DVD%2C+%E2%80%98Sampagode%E2%80%99&noticia=https%3A%2F%2Fbillboard.com.br%2Falexandre-pires-anuncia-ivete-sangalo-sampagode%2F&texto=Alexandre+Pires+anuncia+Ivete+Sangalo+em+seu+novo+DVD%2C+%E2%80%98Sampagode%E2%80%99%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Billboard+Brasil+%C2%B7+2026-12-28+10%3A13+%28Bras%C3%ADlia%29",
    "furo": {
-    "semPortalHa": "12 h 35"
+    "semPortalHa": "12 h 39"
    },
    "local": "São Paulo, SP",
    "localComo": "matéria (busca WordPress do veículo): parágrafo 1",
@@ -348,7 +526,7 @@
    },
    "emApuracao": true,
    "furo": {
-    "semPortalHa": "25 h 24"
+    "semPortalHa": "25 h 28"
    },
    "local": "Cabedelo, PB",
    "localComo": "matéria (RSS do veículo): parágrafo 2; parágrafo 11 (com UF)",
@@ -381,7 +559,7 @@
    },
    "emApuracao": true,
    "furo": {
-    "semPortalHa": "46 h 38"
+    "semPortalHa": "46 h 42"
    },
    "local": "Nilópolis, RJ",
    "localComo": "título/resumo: título (escola de samba: beija-flor); resumo (escola de samba: beija-flor)",
@@ -420,7 +598,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "9 min"
+        "semPortalHa": "13 min"
        },
        "local": "São Paulo, SP",
        "localComo": "título/resumo: título (escola de samba: camisa verde e branco); resumo (escola de samba: camisa verde e branco)",
@@ -438,7 +616,7 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
+       "via": "Google Notícias: sambista"
       },
       {
        "id": "b481076fdb5c",
@@ -451,7 +629,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 44"
+        "semPortalHa": "1 h 48"
        },
        "local": "São Paulo, SP",
        "localComo": "título/resumo: título (lugar: tatuape); resumo (lugar: tatuape)",
@@ -484,7 +662,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "28 h 18"
+        "semPortalHa": "28 h 22"
        },
        "local": "Cruzeiro, SP",
        "localComo": "matéria (página inicial do veículo): parágrafo 1",
@@ -502,7 +680,7 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
+       "via": "Google Notícias: sambista"
       },
       {
        "id": "2bf55bc41a98",
@@ -515,7 +693,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "29 h 35"
+        "semPortalHa": "29 h 39"
        },
        "local": "Araraquara, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 5",
@@ -546,7 +724,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "39 h 42"
+        "semPortalHa": "39 h 46"
        },
        "local": "Ilhabela, SP",
        "localComo": "título/resumo: título; resumo",
@@ -577,7 +755,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 30"
+        "semPortalHa": "25 h 34"
        },
        "local": "Lançamento/assunto sem cidade (pelo título; matéria não aberta)",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -616,7 +794,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=40&faixa=opcional&titulo=Show+gratuito+Encontro+de+Natal+com+baluartes+do+samba+re%C3%BAne+500+mil+pessoas+em+Copacabana&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiYEFVX3lxTFBTY3Q2dHhwSEFiVExGR0U2cEYtVWJVOVYxT0xVWWtnd0pkLU00LTVhcENURFc2U0pUdl9ENy16dlo1UnRjdnlSRnpFbGo4TG0teFlDcm4xTHJReWtRQXM1RA%3Foc%3D5&texto=Show+gratuito+Encontro+de+Natal+com+baluartes+do+samba+re%C3%BAne+500+mil+pessoas+em+Copacabana%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Governo+do+Estado+do+Rio+de+Janeiro+%C2%B7+2026-12-28+10%3A17+%28Bras%C3%ADlia%29&links=https%3A%2F%2Freconcavobahia.com.br%2Fnoticia%2F63804%2Fencontro-de-natal-show-gratuito-reune-500-mil-pessoas-em-copacabana-e-abre-programacao-do-reveillon-2027%0Ahttps%3A%2F%2Fmrnews.com.br%2Findex.php%2F2026%2F12%2F27%2Fcopacabana-reune-500-mil-pessoas-em-show-de-samba-e-abre-reveillon%2F",
        "furo": {
-        "semPortalHa": "30 h 42"
+        "semPortalHa": "30 h 46"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: copacabana); resumo",
@@ -651,35 +829,45 @@
        "via": "Google Notícias: samba (Portugal)"
       },
       {
-       "id": "d0184b33ac8f",
-       "pot": {
-        "nota": 22,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 22% provisória · opcional",
-        "motivo": "sem sinal forte ainda · nota provisória: só 1 veículo até agora"
+       "primeiroANoticiar": {
+        "veiculo": "Estrelando",
+        "hora": "10:39"
        },
-       "emApuracao": true,
+       "id": "fc6e1d34d037",
+       "pot": {
+        "nota": 34,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "34% · opcional",
+        "motivo": "2 veículos em 2 h"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Lexa+samba+muito+no+ensaio+de+bateria+da+Em+Cima+da+Hora+na+Sapuca%C3%AD&noticia=https%3A%2F%2Fofuxico.com.br%2Fcarnaval%2Flexa-samba-muito-no-ensaio-de-bateria-da-em-cima-da-hora-na-sapucai%2F&texto=Lexa+samba+muito+no+ensaio+de+bateria+da+Em+Cima+da+Hora+na+Sapuca%C3%AD%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+OFuxico+%C2%B7+2026-12-28+12%3A32+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.estrelando.com.br%2Ffoto%2F2026%2F12%2F28%2Flexa-se-joga-no-samba-durante-ensaio-com-a-escola-em-cima-da-hora-na-sapucai-341114",
        "furo": {
-        "semPortalHa": "1 h 56"
+        "semPortalHa": "2 h"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: sapucai); resumo (lugar: sapucai)",
-       "titulo": "Lexa se joga no samba durante ensaio com a escola Em Cima da Hora na Sapucaí",
-       "link": "https://www.estrelando.com.br/foto/2026/12/28/lexa-se-joga-no-samba-durante-ensaio-com-a-escola-em-cima-da-hora-na-sapucai-341114",
-       "veiculo": "Estrelando",
-       "dominio": "estrelando.com.br",
-       "publicado": "2026-12-28T10:39",
+       "titulo": "Lexa samba muito no ensaio de bateria da Em Cima da Hora na Sapucaí",
+       "link": "https://ofuxico.com.br/carnaval/lexa-samba-muito-no-ensaio-de-bateria-da-em-cima-da-hora-na-sapucai/",
+       "veiculo": "OFuxico",
+       "dominio": "ofuxico.com.br",
+       "publicado": "2026-12-28T12:32",
        "primeiroVisto": "2026-12-28T10:49",
-       "fontes": 1,
-       "confirmado": false,
+       "fontes": 2,
+       "confirmado": true,
        "quente": true,
        "regiao": "rj",
        "regiaoMotivo": "cidade: título/resumo: título (lugar: sapucai); resumo (lugar: sapucai)",
        "categoria": "Música",
        "linkDireto": true,
-       "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
+       "tambemEm": [
+        {
+         "veiculo": "Estrelando",
+         "titulo": "Lexa se joga no samba durante ensaio com a escola Em Cima da Hora na Sapucaí",
+         "link": "https://www.estrelando.com.br/foto/2026/12/28/lexa-se-joga-no-samba-durante-ensaio-com-a-escola-em-cima-da-hora-na-sapucai-341114"
+        }
+       ],
+       "via": "Google Notícias: samba em SP"
       },
       {
        "id": "34765c57b16c",
@@ -692,7 +880,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "18 min"
+        "semPortalHa": "22 min"
        },
        "local": "Maricá, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -724,9 +912,9 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "65% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Band) · 8 veículos · pessoa famosa: Zeca Pagodinho"
+        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Band) · 7 veículos · pessoa famosa: Zeca Pagodinho"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=8&nota=65&faixa=opcional&titulo=Zeca+Pagodinho%2C+Alcione+e+Jorge+Arag%C3%A3o+re%C3%BAnem+500+mil+pessoas+em+Copacabana+na+abertura+do+R%C3%A9veillon+2027&noticia=https%3A%2F%2Fwww.portalin.com.br%2Fhappening%2Fzeca-pagodinho-alcione-e-jorge-aragao-reunem-500-mil-pessoas-em-copacabana-na-abertura-do-reveillon-2027%2F&texto=Zeca+Pagodinho%2C+Alcione+e+Jorge+Arag%C3%A3o+re%C3%BAnem+500+mil+pessoas+em+Copacabana+na+abertura+do+R%C3%A9veillon+2027%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Portal+IN+-+Pompeu+Vasconcelos+%C2%B7+2026-12-28+11%3A51+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fcbn.globo.com%2Frio-de-janeiro%2Fnoticia%2F2026%2F12%2F26%2Fcopacabana-recebe-zeca-pagodinho-alcione-e-jorge-aragao-em-esquenta-para-o-reveillon.ghtml%0Ahttps%3A%2F%2Fwww.band.com.br%2Fentretenimento%2Fmusica%2Fzeca-pagodinho-alcione-e-jorge-aragao-fazem-show-gratuito-em-copacabana%0Ahttps%3A%2F%2Fmrnews.com.br%2Findex.php%2F2026%2F12%2F27%2Fcopacabana-reune-500-mil-pessoas-em-show-de-samba-e-abre-reveillon%2F",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=7&nota=65&faixa=opcional&titulo=Zeca+Pagodinho%2C+Alcione+e+Jorge+Arag%C3%A3o+re%C3%BAnem+500+mil+pessoas+em+Copacabana+na+abertura+do+R%C3%A9veillon+2027&noticia=https%3A%2F%2Fwww.portalin.com.br%2Fhappening%2Fzeca-pagodinho-alcione-e-jorge-aragao-reunem-500-mil-pessoas-em-copacabana-na-abertura-do-reveillon-2027%2F&texto=Zeca+Pagodinho%2C+Alcione+e+Jorge+Arag%C3%A3o+re%C3%BAnem+500+mil+pessoas+em+Copacabana+na+abertura+do+R%C3%A9veillon+2027%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Portal+IN+-+Pompeu+Vasconcelos+%C2%B7+2026-12-28+11%3A51+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fcbn.globo.com%2Frio-de-janeiro%2Fnoticia%2F2026%2F12%2F26%2Fcopacabana-recebe-zeca-pagodinho-alcione-e-jorge-aragao-em-esquenta-para-o-reveillon.ghtml%0Ahttps%3A%2F%2Fwww.band.com.br%2Fentretenimento%2Fmusica%2Fzeca-pagodinho-alcione-e-jorge-aragao-fazem-show-gratuito-em-copacabana%0Ahttps%3A%2F%2Fmrnews.com.br%2Findex.php%2F2026%2F12%2F27%2Fcopacabana-reune-500-mil-pessoas-em-show-de-samba-e-abre-reveillon%2F",
        "furo": {
         "antes": null,
         "portal": "CBN"
@@ -739,7 +927,7 @@
        "dominio": "portalin.com.br",
        "publicado": "2026-12-28T11:51",
        "primeiroVisto": "2026-12-21T13:54",
-       "fontes": 8,
+       "fontes": 7,
        "confirmado": true,
        "quente": false,
        "regiao": "rj",
@@ -823,7 +1011,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Encontro+do+Samba+em+Copa+abre-alas+para+o+R%C3%A9veillon+do+Rio&noticia=https%3A%2F%2Fwww.correiodamanha.com.br%2Fnacional%2Fsudeste%2F2026%2F12%2F346283-encontro-do-samba-em-copa-abre-alas-para-o-reveillon-do-rio.html&texto=Encontro+do+Samba+em+Copa+abre-alas+para+o+R%C3%A9veillon+do+Rio%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+www.correiodamanha.com.br+%C2%B7+2026-12-28+00%3A01+%28Bras%C3%ADlia%29&links=https%3A%2F%2Freconcavobahia.com.br%2Fnoticia%2F63804%2Fencontro-de-natal-show-gratuito-reune-500-mil-pessoas-em-copacabana-e-abre-programacao-do-reveillon-2027",
        "furo": {
-        "semPortalHa": "30 h 42"
+        "semPortalHa": "30 h 46"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"do Rio\"); resumo (\"do Rio\")",
@@ -851,48 +1039,6 @@
       },
       {
        "primeiroANoticiar": {
-        "veiculo": "Valor Econômico",
-        "hora": "13:09"
-       },
-       "id": "4d2661665543",
-       "pot": {
-        "nota": 44,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "44% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (Valor Econômico) · 2 veículos · tema: show"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=44&faixa=opcional&titulo=Copacabana+recebe+show+gratuito+de+samba+neste+s%C3%A1bado&noticia=https%3A%2F%2Fvalor.globo.com%2Fbrasil%2Fnoticia%2F2026%2F12%2F26%2Fcopacabana-recebe-show-gratuito-de-samba-neste-sbado.ghtml&texto=Copacabana+recebe+show+gratuito+de+samba+neste+s%C3%A1bado%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Valor+Econ%C3%B4mico+%C2%B7+2026-12-26+13%3A09+%28Bras%C3%ADlia%29",
-       "furo": {
-        "antes": null,
-        "portal": "Valor Econômico"
-       },
-       "local": "Rio de Janeiro, RJ",
-       "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
-       "titulo": "Copacabana recebe show gratuito de samba neste sábado",
-       "link": "https://valor.globo.com/brasil/noticia/2026/12/26/copacabana-recebe-show-gratuito-de-samba-neste-sbado.ghtml",
-       "veiculo": "Valor Econômico",
-       "dominio": "valor.globo.com",
-       "publicado": "2026-12-26T13:09",
-       "primeiroVisto": "2026-12-21T13:54",
-       "fontes": 2,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "rj",
-       "regiaoMotivo": "cidade: título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "Instagram",
-         "titulo": "O samba tomou conta de Copacabana! Zeca Pagodinho, Alcione e Jorge Aragão dividiram o palco neste sábado (26), em um show gratuito que celebrou grandes clássicos do gênero e marcou o encerramento da turnê “O Maior Encontro do Samba”. É o Bras",
-         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE50LU0zaGRhREFJR1dBYkFHbUhyXzVrQUdIZnc1SHBiYXl2X1l0aXd5aEpONEk4YTc2WkRZcUZnSVVvSTFSaW9ERVNrY2x2TDBXWTdxZEhR?oc=5"
-        }
-       ],
-       "via": "Google Notícias: samba no RJ"
-      },
-      {
-       "primeiroANoticiar": {
         "veiculo": "TVI",
         "hora": "16:12"
        },
@@ -902,11 +1048,11 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "22% · opcional",
-        "motivo": "notícia de 1.8 dia(s) atrás · 2 veículos"
+        "motivo": "notícia de 1.9 dia(s) atrás · 2 veículos"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Meio+milh%C3%A3o+de+pessoas+e+tr%C3%AAs+gigantes+do+samba%3A+assim+come%C3%A7aram+as+festas+de+fim+de+ano+em+Copacabana&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiogFBVV95cUxPWmNvQU5PbFFtX0dncEJuNTMxXzNEd1huNXZrTmFhbDhGbkVRYW1VcEtYQnBPUDZaT3BNakV6blFWZHpfeEVyU0VtWFlZaUJqek11eWxGWGRXT3ZaTzRLS0J3MzBYQmFVLWdoblhYOV9iY2VaRzB3Q2FSa0NkWmhfdHlxWm9FdGxlNkFnT2hmcFQ5X0NIZmVIVVdKczJHOGVLdWc%3Foc%3D5&texto=Meio+milh%C3%A3o+de+pessoas+e+tr%C3%AAs+gigantes+do+samba%3A+assim+come%C3%A7aram+as+festas+de+fim+de+ano+em+Copacabana%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+TVI+Player+%C2%B7+2026-12-27+10%3A56+%28Bras%C3%ADlia%29",
        "furo": {
-        "semPortalHa": "44 h 23"
+        "semPortalHa": "44 h 27"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
@@ -942,7 +1088,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "13 h 03"
+        "semPortalHa": "13 h 07"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 1 (lugar: sapucai); parágrafo 6 (escola de samba: sao clemente)",
@@ -960,7 +1106,7 @@
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
+       "via": "Google Notícias: sambista"
       },
       {
        "id": "2e150afc2fba",
@@ -973,7 +1119,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "14 h 33"
+        "semPortalHa": "14 h 37"
        },
        "local": "Campos dos Goytacazes, RJ",
        "localComo": "matéria (página inicial do veículo): parágrafo 1",
@@ -1004,7 +1150,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "15 h 01"
+        "semPortalHa": "15 h 06"
        },
        "local": "Saquarema, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -1031,11 +1177,11 @@
         "faixa": "opcional",
         "provisoria": true,
         "rotulo": "⏳ 31% provisória · opcional",
-        "motivo": "saiu há 18 h · tema: temporada · nota provisória: só 1 veículo até agora"
+        "motivo": "saiu há 19 h · tema: temporada · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "18 h 29"
+        "semPortalHa": "18 h 33"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
@@ -1066,7 +1212,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "24 h 38"
+        "semPortalHa": "24 h 42"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: renascenca clube); resumo (lugar: renascenca clube)",
@@ -1097,7 +1243,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 03"
+        "semPortalHa": "25 h 07"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (escola de samba: mangueira); resumo (\"do Rio\")",
@@ -1128,7 +1274,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 41"
+        "semPortalHa": "25 h 45"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
@@ -1159,7 +1305,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "27 h 37"
+        "semPortalHa": "27 h 41"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (sitemap do veículo): parágrafo 2 (lugar: centro do rio); parágrafo 4 (escola de samba: salgueiro)",
@@ -1190,7 +1336,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "29 h 16"
+        "semPortalHa": "29 h 20"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"no Rio\"); resumo (\"no Rio\")",
@@ -1221,7 +1367,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "38 h 28"
+        "semPortalHa": "38 h 33"
        },
        "local": "Niterói, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -1231,6 +1377,37 @@
        "dominio": "riopress.com.br",
        "publicado": "2026-12-26T22:06",
        "primeiroVisto": "2026-12-26T22:12",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "rj",
+       "regiaoMotivo": "cidade: título/resumo: título; resumo",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: samba no RJ"
+      },
+      {
+       "id": "325faae4d52b",
+       "pot": {
+        "nota": 28,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 28% provisória · opcional",
+        "motivo": "notícia de 1.6 dia(s) atrás · tema: reforço · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "furo": {
+        "semPortalHa": "38 h 39"
+       },
+       "local": "Niterói, RJ",
+       "localComo": "título/resumo: título; resumo",
+       "titulo": "Escolas de samba de Niterói podem ganhar reforço financeiro para o Carnaval",
+       "link": "https://enfoco.com.br/entretenimento/escolas-de-samba-de-niteroi-podem-ganhar-reforco-financeiro-para-o-carnaval/",
+       "veiculo": "Enfoco",
+       "dominio": "enfoco.com.br",
+       "publicado": "2026-12-26T22:00",
+       "primeiroVisto": "2026-12-26T22:16",
        "fontes": 1,
        "confirmado": false,
        "quente": false,
@@ -1261,7 +1438,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=25&faixa=opcional&titulo=Virada+de+ano+em+Foz+do+Igua%C3%A7u+tem+m%C3%BAsica+na+Pra%C3%A7a+da+Paz+e+samba+da+Mocidade+do+Porto+Meira+%C3%A0+1h&noticia=https%3A%2F%2F100fronteiras.com%2Feventos%2Fnoticia%2Fvirada-de-ano-em-foz-do-iguacu-tem-musica-na-praca-da-paz-e-samba-da-mocidade-do-porto-meira-a-1h%2F&texto=Virada+de+ano+em+Foz+do+Igua%C3%A7u+tem+m%C3%BAsica+na+Pra%C3%A7a+da+Paz+e+samba+da+Mocidade+do+Porto+Meira+%C3%A0+1h%0ALocal%3A+Foz+do+Igua%C3%A7u%2C+PR%0AVe%C3%ADculo%3A+100fronteiras.com+%C2%B7+2026-12-28+12%3A00+%28Bras%C3%ADlia%29",
        "furo": {
-        "semPortalHa": "21 h 40"
+        "semPortalHa": "21 h 44"
        },
        "local": "Foz do Iguaçu, PR",
        "localComo": "título/resumo: título; resumo",
@@ -1288,6 +1465,37 @@
        "via": "Google Notícias: samba (Portugal)"
       },
       {
+       "id": "18d9e726d223",
+       "pot": {
+        "nota": 38,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 38% provisória · opcional",
+        "motivo": "tema: temporada · acabou de sair · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "furo": {
+        "semPortalHa": "27 min"
+       },
+       "local": "Salvador, BA",
+       "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 7",
+       "titulo": "Jubiabar abre temporada de verão com samba, axé e festejos de Iemanjá",
+       "link": "https://doistercos.com.br/jubiabar-abre-temporada-de-verao-com-samba-axe-e-festejos-de-iemanja/",
+       "veiculo": "Dois Terços",
+       "dominio": "doistercos.com.br",
+       "publicado": "2026-12-28T12:12",
+       "primeiroVisto": "2026-12-28T12:38",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": true,
+       "regiao": "br",
+       "regiaoMotivo": "cidade: matéria (RSS do veículo): parágrafo 1; parágrafo 7",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: samba (Portugal)"
+      },
+      {
        "id": "50e2b5ff8c15",
        "pot": {
         "nota": 22,
@@ -1298,7 +1506,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 06"
+        "semPortalHa": "1 h 10"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (18 parágrafos, Bing Notícias (título exato)), nenhuma cidade citada no texto",
@@ -1329,7 +1537,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "3 h 28"
+        "semPortalHa": "3 h 32"
        },
        "local": "São Luís, MA",
        "localComo": "matéria (página inicial do veículo): parágrafo 2",
@@ -1360,7 +1568,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "7 h 20"
+        "semPortalHa": "7 h 24"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (1 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -1391,7 +1599,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "5 h 49"
+        "semPortalHa": "5 h 53"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -1421,7 +1629,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "3 h 05"
+        "semPortalHa": "3 h 09"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -1452,7 +1660,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "3 h 07"
+        "semPortalHa": "3 h 11"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -1476,48 +1684,48 @@
      "itens": [
       {
        "primeiroANoticiar": {
-        "veiculo": "em.com.br",
-        "hora": "13:12"
+        "veiculo": "Sou Mais Pop",
+        "hora": "12:46"
        },
-       "id": "a4d06acc5577",
+       "id": "706bc5e02136",
        "pot": {
         "nota": 69,
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "69% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (G1) · 8 veículos · tema forte: morre"
+        "motivo": "notícia de 2 dia(s) atrás · veículo grande (oglobo.globo.com) · 21 veículos · tema forte: morre"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=7&nota=69&faixa=opcional&titulo=Morre+Walmir+Lima%2C+refer%C3%AAncia+do+samba+baiano%2C+aos+95+anos%E2%80%A6&noticia=https%3A%2F%2Fprensamercosur.org%2F2026%2F12%2F26%2Fmorre-walmir-lima-referencia-do-samba-baiano-aos-95-anos%2F&texto=Morre+Walmir+Lima%2C+refer%C3%AAncia+do+samba+baiano%2C+aos+95+anos%E2%80%A6%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+Prensa+Mercosur+%C2%B7+2026-12-26+19%3A07+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fblog%2Fmauro-ferreira%2Fpost%2F2026%2F12%2F27%2Fwalmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml%0Ahttps%3A%2F%2Fsalvadorshow.com.br%2Fmorre-walmir-lima-autor-do-hino-informal-da-lavagem-do%0Ahttps%3A%2F%2Fwww.em.com.br%2Fcultura%2F2026%2F12%2F7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=21&nota=69&faixa=opcional&titulo=Morre+o+sambista+Walmir+Lima&noticia=https%3A%2F%2Foglobo.globo.com%2Fcultura%2Fmusica%2Fnoticia%2F2026%2F12%2F26%2Fmorre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml&texto=Morre+o+sambista+Walmir+Lima%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+oglobo.globo.com+%C2%B7+2026-12-26+19%3A55+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.em.com.br%2Fcultura%2F2026%2F12%2F7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html%0Ahttps%3A%2F%2Fsalvadorshow.com.br%2Fmorre-walmir-lima-autor-do-hino-informal-da-lavagem-do%0Ahttps%3A%2F%2Fbahiaeconomica.com.br%2Fdestaque-do-dia%2Fjeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172",
        "furo": {
-        "antes": "40 min",
+        "antes": "1 h 06",
         "portal": "G1",
         "jornalAntes": "27 h 29"
        },
        "local": "Salvador, BA",
-       "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 6",
-       "titulo": "Morre Walmir Lima, referência do samba baiano, aos 95 anos…",
-       "link": "https://prensamercosur.org/2026/12/26/morre-walmir-lima-referencia-do-samba-baiano-aos-95-anos/",
-       "veiculo": "Prensa Mercosur",
-       "dominio": "prensamercosur.org",
-       "publicado": "2026-12-26T19:07",
+       "localComo": "mesmo fato em entretenimento.r7.com (achado no Bing Notícias): parágrafo 1; descrição da página",
+       "titulo": "Morre o sambista Walmir Lima",
+       "link": "https://oglobo.globo.com/cultura/musica/noticia/2026/12/26/morre-o-sambista-baiano-walmir-lima-aos-95-anos.ghtml",
+       "veiculo": "oglobo.globo.com",
+       "dominio": "oglobo.globo.com",
+       "publicado": "2026-12-26T19:55",
        "primeiroVisto": "2026-12-25T10:22",
-       "fontes": 7,
+       "fontes": 21,
        "confirmado": true,
        "quente": false,
        "regiao": "br",
-       "regiaoMotivo": "cidade: matéria (RSS do veículo): parágrafo 1; parágrafo 6",
+       "regiaoMotivo": "cidade: mesmo fato em entretenimento.r7.com (achado no Bing Notícias): parágrafo 1; descrição da página",
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [
         {
-         "veiculo": "G1",
-         "titulo": "Walmir Lima, bamba baiano que compôs 'Ilha de maré' e lançou Zeca Pagodinho, fez história no samba de Salvador",
-         "link": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/12/27/walmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml"
-        },
-        {
          "veiculo": "Instagram",
          "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45cVhfWGJaRW9UWDVWVEhCTVByXzJFQ1c3c0ppZkNJRzZqRDl4TVR2ZXp0MGtKRExYSk9JNmw0Ykpwc3V1S1NuZ0xfYnZSMmx4a0xiWVNn?oc=5"
+        },
+        {
+         "veiculo": "em.com.br",
+         "titulo": "Morre Walmir Lima, grande referência do samba da Bahia, aos 95 anos",
+         "link": "https://www.em.com.br/cultura/2026/12/7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html"
         },
         {
          "veiculo": "salvadorshow.com.br",
@@ -1525,70 +1733,129 @@
          "link": "https://salvadorshow.com.br/morre-walmir-lima-autor-do-hino-informal-da-lavagem-do"
         },
         {
-         "veiculo": "em.com.br",
-         "titulo": "Morre Walmir Lima, grande referência do samba da Bahia, aos 95 anos",
-         "link": "https://www.em.com.br/cultura/2026/12/7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html"
+         "veiculo": "Bahia Econômica",
+         "titulo": "JERÔNIMO LAMENTA MORTE DE WALMIR LIMA E DESTACA LEGADO DO SAMBISTA",
+         "link": "https://bahiaeconomica.com.br/destaque-do-dia/jeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172"
         }
        ],
-       "via": "Google Notícias: samba (Portugal)"
+       "via": "Google Notícias: sambista"
       },
       {
        "primeiroANoticiar": {
-        "veiculo": "em.com.br",
-        "hora": "13:12"
+        "veiculo": "Sou Mais Pop",
+        "hora": "12:46"
        },
-       "id": "6e7f02d27f03",
+       "id": "087757a1e019",
        "pot": {
-        "nota": 69,
+        "nota": 65,
         "faixa": "opcional",
         "provisoria": false,
-        "rotulo": "69% · opcional",
-        "motivo": "notícia de 2 dia(s) atrás · veículo grande (G1) · 8 veículos · tema forte: morre"
+        "rotulo": "65% · opcional",
+        "motivo": "notícia de 2 dia(s) atrás · veículo grande (G1) · 8 veículos · pessoa famosa: Zeca Pagodinho"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=7&nota=69&faixa=opcional&titulo=Morre+Walmir+Lima%2C+%C3%ADcone+do+samba+baiano%2C+aos+95+anos+%7C%E2%80%A6&noticia=https%3A%2F%2Fprensamercosur.org%2F2026%2F12%2F26%2Fmorre-walmir-lima-icone-do-samba-baiano-aos-95-anos%2F&texto=Morre+Walmir+Lima%2C+%C3%ADcone+do+samba+baiano%2C+aos+95+anos+%7C%E2%80%A6%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+Prensa+Mercosur+%C2%B7+2026-12-26+16%3A23+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fblog%2Fmauro-ferreira%2Fpost%2F2026%2F12%2F27%2Fwalmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml%0Ahttps%3A%2F%2Fsalvadorshow.com.br%2Fmorre-walmir-lima-autor-do-hino-informal-da-lavagem-do%0Ahttps%3A%2F%2Fwww.em.com.br%2Fcultura%2F2026%2F12%2F7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=8&nota=65&faixa=opcional&titulo=Walmir+Lima%2C+bamba+baiano+que+comp%C3%B4s+%27Ilha+de+mar%C3%A9%27+e+lan%C3%A7ou+Zeca+Pagodinho%2C+fez+hist%C3%B3ria+no+samba+de+Salvador&noticia=https%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fblog%2Fmauro-ferreira%2Fpost%2F2026%2F12%2F27%2Fwalmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml&texto=Walmir+Lima%2C+bamba+baiano+que+comp%C3%B4s+%27Ilha+de+mar%C3%A9%27+e+lan%C3%A7ou+Zeca+Pagodinho%2C+fez+hist%C3%B3ria+no+samba+de+Salvador%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+G1+%C2%B7+2026-12-27+00%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Ftmc.com.br%2Fbrasil%2Fmorre-aos-95-anos-walmir-lima-sambista-baiano-autor-de-ilha-de-mare%2F%0Ahttps%3A%2F%2Fsoumaispop.com.br%2F2026%2F12%2F26%2Fmorre-walmir-lima-sambista-baiano-aos-95-anos%2F%0Ahttps%3A%2F%2Favozdocampo.com%2Fbahia%2Filha-de-mare-walmir-lima-sambista-baiano-que-morreu-aos-95-anos-compos-sucesso-na-voz-de-alcione%2F",
        "furo": {
-        "antes": "40 min",
+        "antes": "11 h 14",
         "portal": "G1",
-        "jornalAntes": "27 h 29"
+        "jornalAntes": "37 h 37"
        },
        "local": "Salvador, BA",
-       "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 2",
-       "titulo": "Morre Walmir Lima, ícone do samba baiano, aos 95 anos |…",
-       "link": "https://prensamercosur.org/2026/12/26/morre-walmir-lima-icone-do-samba-baiano-aos-95-anos/",
-       "veiculo": "Prensa Mercosur",
-       "dominio": "prensamercosur.org",
-       "publicado": "2026-12-26T16:23",
+       "localComo": "título/resumo: título; resumo",
+       "titulo": "Walmir Lima, bamba baiano que compôs 'Ilha de maré' e lançou Zeca Pagodinho, fez história no samba de Salvador",
+       "link": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/12/27/walmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml",
+       "veiculo": "G1",
+       "dominio": "g1.globo.com",
+       "publicado": "2026-12-27T00:00",
        "primeiroVisto": "2026-12-25T10:22",
-       "fontes": 7,
+       "fontes": 8,
        "confirmado": true,
        "quente": false,
        "regiao": "br",
-       "regiaoMotivo": "cidade: matéria (RSS do veículo): parágrafo 1; parágrafo 2",
+       "regiaoMotivo": "cidade: título/resumo: título; resumo",
        "categoria": "Música",
        "linkDireto": true,
        "tambemEm": [
         {
-         "veiculo": "G1",
-         "titulo": "Walmir Lima, bamba baiano que compôs 'Ilha de maré' e lançou Zeca Pagodinho, fez história no samba de Salvador",
-         "link": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/12/27/walmir-lima-bamba-baiano-que-compos-ilha-de-mare-e-lancou-zeca-pagodinho-fez-historia-no-samba-de-salvador.ghtml"
+         "veiculo": "tmc.com.br",
+         "titulo": "Morre aos 95 anos Walmir Lima, sambista baiano autor de “Ilha de Maré”",
+         "link": "https://tmc.com.br/brasil/morre-aos-95-anos-walmir-lima-sambista-baiano-autor-de-ilha-de-mare/"
         },
         {
-         "veiculo": "Instagram",
-         "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
-         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45cVhfWGJaRW9UWDVWVEhCTVByXzJFQ1c3c0ppZkNJRzZqRDl4TVR2ZXp0MGtKRExYSk9JNmw0Ykpwc3V1S1NuZ0xfYnZSMmx4a0xiWVNn?oc=5"
+         "veiculo": "Sou Mais Pop",
+         "titulo": "Morre Walmir Lima, Sambista Baiano, Aos 95 Anos.",
+         "link": "https://soumaispop.com.br/2026/12/26/morre-walmir-lima-sambista-baiano-aos-95-anos/"
         },
         {
-         "veiculo": "salvadorshow.com.br",
-         "titulo": "Morre Walmir Lima, autor do hino informal da Lavagem do Bonfim",
-         "link": "https://salvadorshow.com.br/morre-walmir-lima-autor-do-hino-informal-da-lavagem-do"
+         "veiculo": "avozdocampo",
+         "titulo": "'Ilha de Maré': Walmir Lima, sambista baiano que morreu aos 95 anos, compôs sucesso na voz de Alcione",
+         "link": "https://avozdocampo.com/bahia/ilha-de-mare-walmir-lima-sambista-baiano-que-morreu-aos-95-anos-compos-sucesso-na-voz-de-alcione/"
         },
         {
-         "veiculo": "em.com.br",
-         "titulo": "Morre Walmir Lima, grande referência do samba da Bahia, aos 95 anos",
-         "link": "https://www.em.com.br/cultura/2026/12/7559778-morre-walmir-lima-grande-referencia-do-samba-da-bahia-aos-95-anos.html"
+         "veiculo": "Portal N1N",
+         "titulo": "Sambista Walmir Lima morre aos 95 anos em Salvador",
+         "link": "https://n1n.com.br/bahia/124001/samba-morre-sambista-walmir-lima-aos-95-anos/"
         }
        ],
-       "via": "Google Notícias: samba (Portugal)"
+       "via": "Google Notícias: samba em SP"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "Sou Mais Pop",
+        "hora": "12:46"
+       },
+       "id": "eba84d1ab5a7",
+       "pot": {
+        "nota": 65,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "65% · opcional",
+        "motivo": "notícia de 2 dia(s) atrás · 5 veículos · tema forte: morte"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=5&nota=65&faixa=opcional&titulo=O+enterro+de+Walmir+Lima%2C+um+dos+principais+nomes+do+samba+baiano%2C+est%C3%A1+marcado+para+as+10h+deste+domingo+%2827%29%2C+em+Salvador.+A+morte+foi+confirmada+nas+redes+sociais+pela+filha+do+artista%2C+Gabriela+Li&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiUkFVX3lxTE1EYmpjUWJqZ0FyX3JoVEJNOXRFV2pjY181YmM4TWtSQUJBQmhOUEpsY24zbTVwSVpYNW01SGVQbk14bDl1YmxNV3FGY3BuR2R5dEE%3Foc%3D5&texto=O+enterro+de+Walmir+Lima%2C+um+dos+principais+nomes+do+samba+baiano%2C+est%C3%A1+marcado+para+as+10h+deste+domingo+%2827%29%2C+em+Salvador.+A+morte+foi+confirmada+nas+redes+sociais+pela+filha+do+artista%2C+Gabriela+Lima%2C+no+s%C3%A1bado+%2826%29.+Na+publica%C3%A7%C3%A3o%2C+ela+lamentou+a+p%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+Instagram+%C2%B7+2026-12-27+09%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fsoumaispop.com.br%2F2026%2F12%2F26%2Fmorre-walmir-lima-sambista-baiano-aos-95-anos%2F%0Ahttps%3A%2F%2Fn1n.com.br%2Fbahia%2F124001%2Fsamba-morre-sambista-walmir-lima-aos-95-anos%2F%0Ahttps%3A%2F%2Fboca.com.br%2Fcultura%2Fmorre-walmir-lima-icone-do-samba-baiano-aos-95-anos",
+       "furo": {
+        "semPortalHa": "47 h 53"
+       },
+       "local": "Salvador, BA",
+       "localComo": "título/resumo: título; resumo",
+       "titulo": "O enterro de Walmir Lima, um dos principais nomes do samba baiano, está marcado para as 10h deste domingo (27), em Salvador. A morte foi confirmada nas redes sociais pela filha do artista, Gabriela Lima, no sábado (26). Na publicação, ela lamentou a p",
+       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1EYmpjUWJqZ0FyX3JoVEJNOXRFV2pjY181YmM4TWtSQUJBQmhOUEpsY24zbTVwSVpYNW01SGVQbk14bDl1YmxNV3FGY3BuR2R5dEE?oc=5",
+       "veiculo": "Instagram",
+       "dominio": "instagram.com",
+       "publicado": "2026-12-27T09:00",
+       "primeiroVisto": "2026-12-25T10:22",
+       "fontes": 5,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "br",
+       "regiaoMotivo": "cidade: título/resumo: título; resumo",
+       "categoria": "Música",
+       "linkAlternativo": {
+        "veiculo": "Sou Mais Pop",
+        "link": "https://soumaispop.com.br/2026/12/26/morre-walmir-lima-sambista-baiano-aos-95-anos/"
+       },
+       "tambemEm": [
+        {
+         "veiculo": "Sou Mais Pop",
+         "titulo": "Morre Walmir Lima, Sambista Baiano, Aos 95 Anos.",
+         "link": "https://soumaispop.com.br/2026/12/26/morre-walmir-lima-sambista-baiano-aos-95-anos/"
+        },
+        {
+         "veiculo": "Portal N1N",
+         "titulo": "Sambista Walmir Lima morre aos 95 anos em Salvador",
+         "link": "https://n1n.com.br/bahia/124001/samba-morre-sambista-walmir-lima-aos-95-anos/"
+        },
+        {
+         "veiculo": "boca.com.br",
+         "titulo": "Morre Walmir Lima, ícone do samba baiano, aos 95 anos",
+         "link": "https://boca.com.br/cultura/morre-walmir-lima-icone-do-samba-baiano-aos-95-anos"
+        },
+        {
+         "veiculo": "Prensa Mercosur",
+         "titulo": "Morre Walmir Lima, referência do samba baiano, aos 95 anos…",
+         "link": "https://prensamercosur.org/2026/12/26/morre-walmir-lima-referencia-do-samba-baiano-aos-95-anos/"
+        }
+       ],
+       "via": "Google Notícias: sambista"
       },
       {
        "primeiroANoticiar": {
@@ -1605,7 +1872,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=28&faixa=opcional&titulo=Escolas+de+samba+de+Manaus+definem+ordem+de+apresenta%C3%A7%C3%A3o+de+desfile&noticia=https%3A%2F%2Famazonasatual.com.br%2Fescolas-de-samba-de-manaus-definem-ordem-de-apresentacao-de-desfile%2F&texto=Escolas+de+samba+de+Manaus+definem+ordem+de+apresenta%C3%A7%C3%A3o+de+desfile%0ALocal%3A+Manaus%2C+AM%0AVe%C3%ADculo%3A+amazonas+atual+%C2%B7+2026-12-27+11%3A48+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fd24am.com%2Fplus%2Fcarnaval%2Fcarnaval-de-manaus-confira-ordem-horarios-e-enredos-das-escolas-de-samba%2F",
        "furo": {
-        "semPortalHa": "43 h 34"
+        "semPortalHa": "43 h 38"
        },
        "local": "Manaus, AM",
        "localComo": "título/resumo: título; resumo",
@@ -1635,6 +1902,98 @@
         }
        ],
        "via": "Google Notícias: samba (Portugal)"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "G1",
+        "hora": "13:51"
+       },
+       "id": "28a823d02a13",
+       "pot": {
+        "nota": 38,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "38% · opcional",
+        "motivo": "notícia de 1.9 dia(s) atrás · veículo grande (G1) · 3 veículos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=38&faixa=opcional&titulo=Walmir+Lima+deixa+legado+para+o+samba&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMirwFBVV95cUxNQWFUSUc1aFVQVjNjY3ZNMU8wZUhFd0dvX083LTlIdFdMUFBvLUdyZk93UGpnUS1rSVJJanlTOHZIVTVUQ0QxSU1HbzVMcVNPYTJYNk9rWUs2NXlVSXVnUkhUcUJNVU1BTmVNUFI0UU9iWlhYVFZoVkJxaVJiTXZVaHItS3hTa3RFRnFVV0pJQ1JwU0RBMnhHbDA2Wkk1eEFsREhiVXB0cDgtb0xGZFVN0gG-AUFVX3lxTE9jeExYNy1PMjZHMjJvRjJZRjFxcmhFNmFIWTI2Z1o3d0VLZnhlQ2YwcGpCcC11bkRxaTJjdWsxbU4wa254WUxCd29EaW5MMHlNT3pmTzBxQ09YbnlDQ05YNWYzTjJSbW5DTUVhVVV1SGdJTFB5TzBaOHVuTmpfRUFwVkt0b2w5SGxvTWI2ZVQ2ekozSHBMZ3p2M21IMUIwbGhBZU9hVXZ3OGc3RHFtT2VkZi1BZ1ctZXB0Z0pSeUE%3Foc%3D5&texto=Walmir+Lima+deixa+legado+para+o+samba%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+G1+%C2%B7+2026-12-26+13%3A51+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fbahiaeconomica.com.br%2Fdestaque-do-dia%2Fjeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172",
+       "furo": {
+        "antes": "1 h 06",
+        "portal": "G1",
+        "jornalAntes": "27 h 29"
+       },
+       "local": "Salvador, BA",
+       "localComo": "mesmo fato em terra.com.br (achado no Bing Notícias): parágrafo 1; parágrafo 4",
+       "titulo": "Walmir Lima deixa legado para o samba",
+       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQWFUSUc1aFVQVjNjY3ZNMU8wZUhFd0dvX083LTlIdFdMUFBvLUdyZk93UGpnUS1rSVJJanlTOHZIVTVUQ0QxSU1HbzVMcVNPYTJYNk9rWUs2NXlVSXVnUkhUcUJNVU1BTmVNUFI0UU9iWlhYVFZoVkJxaVJiTXZVaHItS3hTa3RFRnFVV0pJQ1JwU0RBMnhHbDA2Wkk1eEFsREhiVXB0cDgtb0xGZFVN0gG-AUFVX3lxTE9jeExYNy1PMjZHMjJvRjJZRjFxcmhFNmFIWTI2Z1o3d0VLZnhlQ2YwcGpCcC11bkRxaTJjdWsxbU4wa254WUxCd29EaW5MMHlNT3pmTzBxQ09YbnlDQ05YNWYzTjJSbW5DTUVhVVV1SGdJTFB5TzBaOHVuTmpfRUFwVkt0b2w5SGxvTWI2ZVQ2ekozSHBMZ3p2M21IMUIwbGhBZU9hVXZ3OGc3RHFtT2VkZi1BZ1ctZXB0Z0pSeUE?oc=5",
+       "veiculo": "G1",
+       "dominio": "g1.globo.com",
+       "publicado": "2026-12-26T13:51",
+       "primeiroVisto": "2026-12-25T10:22",
+       "fontes": 3,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "br",
+       "regiaoMotivo": "cidade: mesmo fato em terra.com.br (achado no Bing Notícias): parágrafo 1; parágrafo 4",
+       "categoria": "Música",
+       "linkAlternativo": {
+        "veiculo": "Bahia Econômica",
+        "link": "https://bahiaeconomica.com.br/destaque-do-dia/jeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172"
+       },
+       "tambemEm": [
+        {
+         "veiculo": "Instagram",
+         "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
+         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45cVhfWGJaRW9UWDVWVEhCTVByXzJFQ1c3c0ppZkNJRzZqRDl4TVR2ZXp0MGtKRExYSk9JNmw0Ykpwc3V1S1NuZ0xfYnZSMmx4a0xiWVNn?oc=5"
+        },
+        {
+         "veiculo": "Bahia Econômica",
+         "titulo": "JERÔNIMO LAMENTA MORTE DE WALMIR LIMA E DESTACA LEGADO DO SAMBISTA",
+         "link": "https://bahiaeconomica.com.br/destaque-do-dia/jeronimo-lamenta-morte-de-walmir-lima-e-destaca-legado-do-sambista-215172"
+        }
+       ],
+       "via": "Google Notícias: samba (Portugal)"
+      },
+      {
+       "primeiroANoticiar": {
+        "veiculo": "A Gazeta do Acre",
+        "hora": "16:35"
+       },
+       "id": "f4fbe835cdff",
+       "pot": {
+        "nota": 25,
+        "faixa": "opcional",
+        "provisoria": false,
+        "rotulo": "25% · opcional",
+        "motivo": "saiu há 20 h · 2 veículos"
+       },
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=25&faixa=opcional&titulo=Samba+acreano+se+despede+de+Everton+Lima%2C+o+X%C3%A9u+da+Cu%C3%ADca&noticia=https%3A%2F%2Fcontilnetnoticias.com.br%2Fmais-noticias%2Fsamba-acreano-se-despede-de-everton-lima-o-xeu-da-cuica%2F&texto=Samba+acreano+se+despede+de+Everton+Lima%2C+o+X%C3%A9u+da+Cu%C3%ADca%0ALocal%3A+Nacional+%28sem+cidade%29%0AVe%C3%ADculo%3A+ContilNet+Not%C3%ADcias+%C2%B7+2026-12-27+18%3A39+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fagazetadoacre.com%2F2026%2F12%2Fdestaques%2F4o-destaque%2Fmorre-xeu-da-cuica-e-samba-acreano-se-despede-de-um-dos-seus-grandes-nomes%2F",
+       "furo": {
+        "semPortalHa": "20 h 03"
+       },
+       "local": "Nacional (sem cidade)",
+       "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
+       "titulo": "Samba acreano se despede de Everton Lima, o Xéu da Cuíca",
+       "link": "https://contilnetnoticias.com.br/mais-noticias/samba-acreano-se-despede-de-everton-lima-o-xeu-da-cuica/",
+       "veiculo": "ContilNet Notícias",
+       "dominio": "contilnetnoticias.com.br",
+       "publicado": "2026-12-27T18:39",
+       "primeiroVisto": "2026-12-27T18:03",
+       "fontes": 2,
+       "confirmado": true,
+       "quente": false,
+       "regiao": "br",
+       "regiaoMotivo": "Brasil: herdado de A Gazeta do Acre (sem local no texto, padrão Brasil)",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [
+        {
+         "veiculo": "A Gazeta do Acre",
+         "titulo": "Morre Xéu da Cuíca e samba acreano se despede de um dos seus grandes nomes",
+         "link": "https://agazetadoacre.com/2026/12/destaques/4o-destaque/morre-xeu-da-cuica-e-samba-acreano-se-despede-de-um-dos-seus-grandes-nomes/"
+        }
+       ],
+       "via": "Google Notícias: sambista"
       },
       {
        "primeiroANoticiar": {
@@ -1678,123 +2037,17 @@
        "via": "Google Notícias: samba em SP"
       },
       {
-       "primeiroANoticiar": {
-        "veiculo": "G1",
-        "hora": "13:51"
-       },
-       "id": "28a823d02a13",
-       "pot": {
-        "nota": 32,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "32% · opcional",
-        "motivo": "notícia de 1.9 dia(s) atrás · veículo grande (G1) · 2 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=32&faixa=opcional&titulo=Walmir+Lima+deixa+legado+para+o+samba&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMirwFBVV95cUxNQWFUSUc1aFVQVjNjY3ZNMU8wZUhFd0dvX083LTlIdFdMUFBvLUdyZk93UGpnUS1rSVJJanlTOHZIVTVUQ0QxSU1HbzVMcVNPYTJYNk9rWUs2NXlVSXVnUkhUcUJNVU1BTmVNUFI0UU9iWlhYVFZoVkJxaVJiTXZVaHItS3hTa3RFRnFVV0pJQ1JwU0RBMnhHbDA2Wkk1eEFsREhiVXB0cDgtb0xGZFVN0gG-AUFVX3lxTE9jeExYNy1PMjZHMjJvRjJZRjFxcmhFNmFIWTI2Z1o3d0VLZnhlQ2YwcGpCcC11bkRxaTJjdWsxbU4wa254WUxCd29EaW5MMHlNT3pmTzBxQ09YbnlDQ05YNWYzTjJSbW5DTUVhVVV1SGdJTFB5TzBaOHVuTmpfRUFwVkt0b2w5SGxvTWI2ZVQ2ekozSHBMZ3p2M21IMUIwbGhBZU9hVXZ3OGc3RHFtT2VkZi1BZ1ctZXB0Z0pSeUE%3Foc%3D5&texto=Walmir+Lima+deixa+legado+para+o+samba%0ALocal%3A+Salvador%2C+BA%0AVe%C3%ADculo%3A+G1+%C2%B7+2026-12-26+13%3A51+%28Bras%C3%ADlia%29",
-       "furo": {
-        "antes": "40 min",
-        "portal": "G1",
-        "jornalAntes": "27 h 29"
-       },
-       "local": "Salvador, BA",
-       "localComo": "mesmo fato em terra.com.br (achado no Bing Notícias): parágrafo 1; parágrafo 4",
-       "titulo": "Walmir Lima deixa legado para o samba",
-       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQWFUSUc1aFVQVjNjY3ZNMU8wZUhFd0dvX083LTlIdFdMUFBvLUdyZk93UGpnUS1rSVJJanlTOHZIVTVUQ0QxSU1HbzVMcVNPYTJYNk9rWUs2NXlVSXVnUkhUcUJNVU1BTmVNUFI0UU9iWlhYVFZoVkJxaVJiTXZVaHItS3hTa3RFRnFVV0pJQ1JwU0RBMnhHbDA2Wkk1eEFsREhiVXB0cDgtb0xGZFVN0gG-AUFVX3lxTE9jeExYNy1PMjZHMjJvRjJZRjFxcmhFNmFIWTI2Z1o3d0VLZnhlQ2YwcGpCcC11bkRxaTJjdWsxbU4wa254WUxCd29EaW5MMHlNT3pmTzBxQ09YbnlDQ05YNWYzTjJSbW5DTUVhVVV1SGdJTFB5TzBaOHVuTmpfRUFwVkt0b2w5SGxvTWI2ZVQ2ekozSHBMZ3p2M21IMUIwbGhBZU9hVXZ3OGc3RHFtT2VkZi1BZ1ctZXB0Z0pSeUE?oc=5",
-       "veiculo": "G1",
-       "dominio": "g1.globo.com",
-       "publicado": "2026-12-26T13:51",
-       "primeiroVisto": "2026-12-25T10:22",
-       "fontes": 2,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "br",
-       "regiaoMotivo": "cidade: mesmo fato em terra.com.br (achado no Bing Notícias): parágrafo 1; parágrafo 4",
-       "categoria": "Música",
-       "tambemEm": [
-        {
-         "veiculo": "Instagram",
-         "titulo": "Emocionada, Gabriela Lima, filha de Walmir Lima, agradeceu o carinho dos amigos e fãs e afirmou que vai dar continuidade ao legado do pai, um dos grandes nomes do samba baiano. O artista morreu neste sábado (26), aos 95 anos, após enfrentar complic",
-         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45cVhfWGJaRW9UWDVWVEhCTVByXzJFQ1c3c0ppZkNJRzZqRDl4TVR2ZXp0MGtKRExYSk9JNmw0Ykpwc3V1S1NuZ0xfYnZSMmx4a0xiWVNn?oc=5"
-        }
-       ],
-       "via": "Google Notícias: samba (Portugal)"
-      },
-      {
-       "id": "681c5a67899d",
-       "pot": {
-        "nota": 44,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 44% provisória · opcional",
-        "motivo": "saiu há 20 h · tema forte: morre · nota provisória: só 1 veículo até agora"
-       },
-       "emApuracao": true,
-       "furo": {
-        "semPortalHa": "19 h 59"
-       },
-       "local": "Acre (estado; cidade não citada)",
-       "localComo": "estado citado no texto: \"do acre\"",
-       "semCidadeMotivo": "matéria lida (5 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
-       "titulo": "Morre Xéu da Cuíca e samba acreano se despede de um dos seus grandes nomes",
-       "link": "https://agazetadoacre.com/2026/12/destaques/4o-destaque/morre-xeu-da-cuica-e-samba-acreano-se-despede-de-um-dos-seus-grandes-nomes/",
-       "veiculo": "A Gazeta do Acre",
-       "dominio": "agazetadoacre.com",
-       "publicado": "2026-12-27T16:35",
-       "primeiroVisto": "2026-12-27T18:03",
-       "fontes": 1,
-       "confirmado": false,
-       "quente": false,
-       "regiao": "br",
-       "regiaoMotivo": "sem local no texto, padrão Brasil",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
-      },
-      {
-       "id": "9ce498a843bd",
-       "pot": {
-        "nota": 28,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 28% provisória · opcional",
-        "motivo": "notícia de 1 dia(s) atrás · tema: festival · nota provisória: só 1 veículo até agora"
-       },
-       "emApuracao": true,
-       "furo": {
-        "semPortalHa": "24 h 12"
-       },
-       "local": "Acre (estado; cidade não citada)",
-       "localComo": "estado citado no texto: \"do acre\"",
-       "semCidadeMotivo": "matéria lida (6 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
-       "titulo": "Rio Branco recebe neste domingo a 4ª edição do Festival Coisa de Negro, com coco, maracatu, samba e rock",
-       "link": "https://agazetadoacre.com/2026/12/noticias/geral/rio-branco-recebe-neste-domingo-a-4a-edicao-do-festival-coisa-de-negro-com-coco-maracatu-samba-e-rock/",
-       "veiculo": "A Gazeta do Acre",
-       "dominio": "agazetadoacre.com",
-       "publicado": "2026-12-27T12:22",
-       "primeiroVisto": "2026-12-27T13:49",
-       "fontes": 1,
-       "confirmado": false,
-       "quente": false,
-       "regiao": "br",
-       "regiaoMotivo": "sem local no texto, padrão Brasil",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [],
-       "via": "Google Notícias: samba (Portugal)"
-      },
-      {
        "id": "bf6d4980655b",
        "pot": {
         "nota": 28,
         "faixa": "opcional",
         "provisoria": true,
         "rotulo": "⏳ 28% provisória · opcional",
-        "motivo": "notícia de 1.6 dia(s) atrás · tema: festival · nota provisória: só 1 veículo até agora"
+        "motivo": "notícia de 1.7 dia(s) atrás · tema: festival · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "39 h 35"
+        "semPortalHa": "39 h 39"
        },
        "local": "Matozinhos, MG",
        "localComo": "título/resumo: título; resumo",
@@ -1825,7 +2078,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 35"
+        "semPortalHa": "25 h 39"
        },
        "local": "Salvador, BA",
        "localComo": "título/resumo: título; resumo",
@@ -1855,7 +2108,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "40 h 34"
+        "semPortalHa": "40 h 39"
        },
        "local": "Manaus, AM",
        "localComo": "título/resumo: título; resumo",
@@ -1963,11 +2216,11 @@
         "faixa": "opcional",
         "provisoria": true,
         "rotulo": "⏳ 19% provisória · opcional",
-        "motivo": "saiu há 15 h · nota provisória: só 1 veículo até agora"
+        "motivo": "saiu há 16 h · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "15 h 29"
+        "semPortalHa": "15 h 34"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (8 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -1989,23 +2242,26 @@
        "via": "Google Notícias: samba (Portugal)"
       },
       {
-       "id": "7c706894d447",
+       "id": "3996e4944df8",
        "pot": {
-        "nota": 44,
+        "nota": 31,
         "faixa": "opcional",
         "provisoria": true,
-        "rotulo": "⏳ 44% provisória · opcional",
-        "motivo": "saiu há 13 h · veículo grande (G1) · pessoa famosa: Xande de Pilares · nota provisória: só 1 veículo até agora"
+        "rotulo": "⏳ 31% provisória · opcional",
+        "motivo": "notícia de 1.7 dia(s) atrás · pessoa famosa: Cartola · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
-       "local": "cidade não identificada",
-       "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
-       "titulo": "Xande de Pilares canta Pout Pourri de Partido Alto e Deixa a Vida me Levar no palco do Fantástico",
-       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPM1JONzhIMEdxeENiczlINVJ4d1BqbEhJbVhRMG9ZRkM5a3p3MmZ4S0tBaml4NTZ0ZnlLUFlRSjlWS29vYWZlQXhrNHhjRFJzaENURlk4a3F5WENoZzVtdjIyZnJlcnBhTjZoVEwySE1KV0VpNWNtX2J0R19tRjNQd29sT3RGb1dfUEZxSWtVRGxmbFM2Q3Q0aWNPVWVSZW4xOGQ2bTRJblhzTkZndlhfN3puaDkxZ0pnbVR3d09oWEZGOHRCajJ6Y1R6ODEtNWFESHhBWmZHMkpBa3R2WmdaX2RlVGTSAfMBQVVfeXFMUHZMRDdKbjQxOHpzVExxM2hrNzFwVjZXQmZpQ202c1lfNWhYSlFkRGQzS1dxUEwzd0RGTC12WWJXRnhuNVpnZDdrN1dWdzZtNkM0a1RjclEzWVpfa1RyNENIRTd0T0RxemVCMmRZb2YxcFpqTFp3aW1OMldWeGVFbFZ1QWc5X3ZxblB2OG8wTk5QelhjLUxyc0Rad0JYRHlocjVFT05ycktQRVQwWkZ3YW8wWkhrTjZyZlduX2g5MUdreUN4dWtSRk81bUFrbGRqcE9GRVN5cTFnel9IZFZpR2NVRHB0VC1uaUd3Sk11M0VDaWpR?oc=5",
-       "veiculo": "G1",
-       "dominio": "g1.globo.com",
-       "publicado": "2026-12-27T23:06",
-       "primeiroVisto": "2026-12-28T00:39",
+       "furo": {
+        "semPortalHa": "40 h 14"
+       },
+       "local": "Nacional (sem cidade)",
+       "semCidadeMotivo": "matéria lida (3 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
+       "titulo": "TV Brasil recupera entrevistas históricas de Cartola e depoimentos de grandes nomes do samba",
+       "link": "https://www.ouniversodatv.com/2026/12/tv-brasil-recupera-entrevistas.html",
+       "veiculo": "O Universo da TV",
+       "dominio": "ouniversodatv.com",
+       "publicado": "2026-12-26T20:25",
+       "primeiroVisto": "2026-12-26T20:31",
        "fontes": 1,
        "confirmado": false,
        "quente": false,
@@ -2013,8 +2269,9 @@
        "regiaoMotivo": "sem local no texto, padrão Brasil",
        "localIncerto": true,
        "categoria": "Música",
+       "linkDireto": true,
        "tambemEm": [],
-       "via": "Google Notícias: artistas anunciam"
+       "via": "Google Notícias: sambista"
       }
      ]
     },
@@ -2033,7 +2290,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "19 h 02"
+        "semPortalHa": "19 h 07"
        },
        "local": "Tóquio, Japão",
        "localComo": "título/resumo: título (浅草); resumo (浅草)",
@@ -2065,7 +2322,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "23 h 44"
+        "semPortalHa": "23 h 48"
        },
        "local": "Tóquio, Japão",
        "localComo": "título/resumo: título (浅草); resumo (浅草)",
@@ -2097,7 +2354,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "38 h 49"
+        "semPortalHa": "38 h 54"
        },
        "local": "Japão (cidade não citada)",
        "localComo": "título escrito em japonês (cidade não citada)",
@@ -2141,11 +2398,11 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "40% · opcional",
-        "motivo": "saiu há 22 h · 2 veículos · pessoa famosa: Alcione"
+        "motivo": "saiu há 23 h · 2 veículos · pessoa famosa: Alcione"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=40&faixa=opcional&titulo=R%C3%A9veillon+2027+na+Avenida+Paulista%3A+hor%C3%A1rios+de+Joelma%2C+J%C3%A3o%2C+Alcione+e+P%C3%A9ricles&noticia=https%3A%2F%2Fglp4.com%2Fnoticia%2Freveillon-2027-na-avenida-paulista-horarios-de-joelma-jao-alcione-e-pericles%3Futm_source%3Drss%26utm_medium%3Dfeed%26utm_campaign%3Ddistribuicao-rss%26utm_content%3Dnoticia-reveillon-2027-na-avenida-paulista-horarios-de-joelma-jao-alcione-e-pericles&texto=R%C3%A9veillon+2027+na+Avenida+Paulista%3A+hor%C3%A1rios+de+Joelma%2C+J%C3%A3o%2C+Alcione+e+P%C3%A9ricles%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Site+GLP4+%C2%B7+2026-12-27+14%3A07+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.bnewssaopaulo.com.br%2Fnoticias%2Fentretenimento%2Freveillon-da-paulista-2027-veja-atracoes-ordem-e-horarios-dos-shows.html",
        "furo": {
-        "semPortalHa": "22 h 27"
+        "semPortalHa": "22 h 32"
        },
        "local": "São Paulo, SP",
        "localComo": "título/resumo: título (lugar: avenida paulista); resumo (lugar: avenida paulista)",
@@ -2187,7 +2444,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "3 h 34"
+        "semPortalHa": "3 h 38"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (sitemap do veículo): parágrafo 2; parágrafo 3",
@@ -2248,7 +2505,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "40 h 50"
+        "semPortalHa": "40 h 54"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
@@ -2279,7 +2536,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "41 h 06"
+        "semPortalHa": "41 h 11"
        },
        "local": "Iguaba Grande, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -2310,7 +2567,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "43 h 35"
+        "semPortalHa": "43 h 39"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 1; parágrafo 2 (lugar: madureira)",
@@ -2378,7 +2635,7 @@
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=43&faixa=opcional&titulo=Alok%2C+Z%C3%A9+Vaqueiro%2C+Sorriso+Maroto+e+Simaria+est%C3%A3o+entre+os+nomes+do+Carnaval+de+Apodi+2027&noticia=https%3A%2F%2Ftcmnoticia.com.br%2Festado%2Falok-ze-vaqueiro-sorriso-maroto-e-simaria-estao-entre-os-nomes-do-carnaval-de-apodi-2027%2F&texto=Alok%2C+Z%C3%A9+Vaqueiro%2C+Sorriso+Maroto+e+Simaria+est%C3%A3o+entre+os+nomes+do+Carnaval+de+Apodi+2027%0ALocal%3A+Apodi%2C+RN%0AVe%C3%ADculo%3A+TCM+Not%C3%ADcia+%C2%B7+2026-12-28+11%3A07+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fmossoronoticias.com.br%2Fcotidiano%2Falok-sorriso-maroto-grafith-e-ze-vaqueiro-estao-entre-as-atracoes-do-carnaval-de-apodi-2027",
        "furo": {
-        "semPortalHa": "3 h 35"
+        "semPortalHa": "3 h 39"
        },
        "local": "Apodi, RN",
        "localComo": "título/resumo: título; resumo",
@@ -2415,11 +2672,11 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "34% · opcional",
-        "motivo": "2 veículos em 2 h"
+        "motivo": "2 veículos em 3 h"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Morretes+ter%C3%A1+shows+de+samba+e+pagode+e+queima+de+fogos+na+virada+do+ano&noticia=https%3A%2F%2Fxvcuritiba.com.br%2Fmorretes-tera-shows-de-samba-e-pagode-e-queima-de-fogos-na-virada-do-ano%2F&texto=Morretes+ter%C3%A1+shows+de+samba+e+pagode+e+queima+de+fogos+na+virada+do+ano%0ALocal%3A+Morretes%2C+PR%0AVe%C3%ADculo%3A+XV+Curitiba+%C2%B7+2026-12-28+10%3A28+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.bandab.com.br%2Flitoral%2Freveillon-no-litoral-do-parana-veja-onde-tera-queima-de-fogos-e-shows-na-virada%2F",
        "furo": {
-        "semPortalHa": "2 h 29"
+        "semPortalHa": "2 h 33"
        },
        "local": "Morretes, PR",
        "localComo": "mesmo fato em Banda B: matéria (RSS do veículo): parágrafo 1; parágrafo 11",
@@ -2456,7 +2713,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "48 min"
+        "semPortalHa": "52 min"
        },
        "local": "Paraná (estado; cidade não citada)",
        "localComo": "estado citado no texto: \"do parana\"",
@@ -2488,7 +2745,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "2 h 35"
+        "semPortalHa": "2 h 39"
        },
        "local": "Mato Grosso do Sul (estado; cidade não citada)",
        "localComo": "estado citado no texto: \"em mato grosso do sul\"",
@@ -2520,7 +2777,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "4 h 08"
+        "semPortalHa": "4 h 12"
        },
        "local": "Descoberto, MG",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 7; parágrafo 8",
@@ -2551,7 +2808,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 49"
+        "semPortalHa": "1 h 54"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (15 parágrafos, Bing Notícias (título exato)), nenhuma cidade citada no texto",
@@ -2583,7 +2840,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "1 h 24"
+        "semPortalHa": "1 h 28"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -2639,47 +2896,6 @@
          "veiculo": "UOL",
          "titulo": "Carlinhos Maia diz ser retirado da área de show por pedido de Vini Jr.",
          "link": "https://www.redetv.uol.com.br/carlinhos-maia-diz-ser-retirado-da-area-de-show-por-pedido-de-vini-jr/"
-        }
-       ],
-       "via": "Google Notícias: pagode"
-      },
-      {
-       "primeiroANoticiar": {
-        "veiculo": "G+ Notícias",
-        "hora": "10:51"
-       },
-       "id": "8f37fc483750",
-       "pot": {
-        "nota": 22,
-        "faixa": "opcional",
-        "provisoria": false,
-        "rotulo": "22% · opcional",
-        "motivo": "notícia de 1.1 dia(s) atrás · 2 veículos"
-       },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Guarapuava+vai+virar+o+ano+ao+som+de+sertanejo%2C+pagode+e+rock+no+Parque+do+Lago&noticia=https%3A%2F%2Fwww.redesuldenoticias.com.br%2Fnoticias%2Fguarapuava-vai-virar-o-ano-ao-som-de-sertanejo-pagode-e-rock-no-parque-do-lago&texto=Guarapuava+vai+virar+o+ano+ao+som+de+sertanejo%2C+pagode+e+rock+no+Parque+do+Lago%0ALocal%3A+Guarapuava%2C+PR%0AVe%C3%ADculo%3A+Portal+RSN+%C2%B7+2026-12-27+16%3A18+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fgmaisnoticias.com%2Fparque-do-lago-recebe-programacao-especial-para-celebrar-a-chegada-de-2027-em-guarapuava",
-       "furo": {
-        "semPortalHa": "25 h 43"
-       },
-       "local": "Guarapuava, PR",
-       "localComo": "matéria (sitemap do veículo): parágrafo 1",
-       "titulo": "Guarapuava vai virar o ano ao som de sertanejo, pagode e rock no Parque do Lago",
-       "link": "https://www.redesuldenoticias.com.br/noticias/guarapuava-vai-virar-o-ano-ao-som-de-sertanejo-pagode-e-rock-no-parque-do-lago",
-       "veiculo": "Portal RSN",
-       "dominio": "redesuldenoticias.com.br",
-       "publicado": "2026-12-27T16:18",
-       "primeiroVisto": "2026-12-26T18:47",
-       "fontes": 2,
-       "confirmado": true,
-       "quente": false,
-       "regiao": "br",
-       "regiaoMotivo": "cidade: matéria (sitemap do veículo): parágrafo 1",
-       "categoria": "Música",
-       "linkDireto": true,
-       "tambemEm": [
-        {
-         "veiculo": "G+ Notícias",
-         "titulo": "Parque do Lago recebe programação especial para celebrar a chegada de 2027 em Guarapuava",
-         "link": "https://gmaisnoticias.com/parque-do-lago-recebe-programacao-especial-para-celebrar-a-chegada-de-2027-em-guarapuava"
         }
        ],
        "via": "Google Notícias: pagode"
@@ -2741,6 +2957,37 @@
        "via": "Google Notícias: pagode"
       },
       {
+       "id": "8f37fc483750",
+       "pot": {
+        "nota": 19,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 19% provisória · opcional",
+        "motivo": "saiu há 20 h · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "furo": {
+        "semPortalHa": "20 h 21"
+       },
+       "local": "Guarapuava, PR",
+       "localComo": "matéria (sitemap do veículo): parágrafo 1",
+       "titulo": "Guarapuava vai virar o ano ao som de sertanejo, pagode e rock no Parque do Lago",
+       "link": "https://www.redesuldenoticias.com.br/noticias/guarapuava-vai-virar-o-ano-ao-som-de-sertanejo-pagode-e-rock-no-parque-do-lago",
+       "veiculo": "Portal RSN",
+       "dominio": "redesuldenoticias.com.br",
+       "publicado": "2026-12-27T16:18",
+       "primeiroVisto": "2026-12-26T18:47",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "br",
+       "regiaoMotivo": "cidade: matéria (sitemap do veículo): parágrafo 1",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: pagode"
+      },
+      {
        "id": "7d5ceaedc090",
        "pot": {
         "nota": 43,
@@ -2751,7 +2998,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "25 h 24"
+        "semPortalHa": "25 h 28"
        },
        "local": "Cabedelo, PB",
        "localComo": "matéria (RSS do veículo): parágrafo 2; parágrafo 11 (com UF)",
@@ -2782,7 +3029,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "46 h 01"
+        "semPortalHa": "46 h 05"
        },
        "local": "Estrela, RS (pelo veículo)",
        "localComo": "cidade do veículo regional (estrelando.com.br); a matéria não cita a cidade",
@@ -2813,7 +3060,7 @@
        },
        "emApuracao": true,
        "furo": {
-        "semPortalHa": "20 h 58"
+        "semPortalHa": "21 h 02"
        },
        "local": "Parintins, AM",
        "localComo": "título/resumo: título; resumo",
@@ -2887,7 +3134,7 @@
        "emApuracao": true,
        "djf": "festival: C6 Fest",
        "furo": {
-        "semPortalHa": "1 h 50"
+        "semPortalHa": "1 h 55"
        },
        "local": "São Paulo, SP",
        "localComo": "matéria (RSS do veículo): parágrafo 3; parágrafo 4",
@@ -2921,7 +3168,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "43 h 21"
+        "semPortalHa": "43 h 25"
        },
        "local": "São Paulo, SP",
        "localComo": "título/resumo: título; resumo",
@@ -2962,7 +3209,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=40&faixa=opcional&titulo=Festival+de+Ver%C3%A3o+do+Rio+come%C3%A7a+em+6+dias+no+Museu+do+Amanh%C3%A3%3A+Alok%2C+Ivete+e+Mochakk%3B+ingressos+de+R%24+340+a+R%24+1.800&noticia=https%3A%2F%2Fabihrj.com.br%2Fnoticias%2Ffestival-de-verao-do-rio-museu-do-amanha-faltam-6-dias-programacao-ingressos-30-dezembro-2026&texto=Festival+de+Ver%C3%A3o+do+Rio+come%C3%A7a+em+6+dias+no+Museu+do+Amanh%C3%A3%3A+Alok%2C+Ivete+e+Mochakk%3B+ingressos+de+R%24+340+a+R%24+1.800%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+ABIH-RJ+%C2%B7+2026-12-28+10%3A16+%28Bras%C3%ADlia%29&links=https%3A%2F%2Friodejaneirosecreto.com%2Ffestival-de-verao-do-rio-museu-do-amanha-rj%2F",
        "djf": "festival: Festival de Verão Salvador",
        "furo": {
-        "semPortalHa": "4 h 35"
+        "semPortalHa": "4 h 39"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"do Rio\"); resumo (\"do Rio\")",
@@ -3000,7 +3247,7 @@
        "emApuracao": true,
        "djf": "festival: Festival de Verão Salvador",
        "furo": {
-        "semPortalHa": "2 h 27"
+        "semPortalHa": "2 h 31"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"do Rio\"); resumo (\"do Rio\")",
@@ -3032,7 +3279,7 @@
        "emApuracao": true,
        "djf": "dj: Illusionize",
        "furo": {
-        "semPortalHa": "11 h 21"
+        "semPortalHa": "11 h 25"
        },
        "local": "Armação dos Búzios, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -3070,7 +3317,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Festival+de+Ver%C3%A3o+do+Rio+come%C3%A7a+em+3+dias%3A+programa%C3%A7%C3%A3o+noite+a+noite%2C+hor%C3%A1rios+e+como+chegar+ao+Museu+do+Amanh%C3%A3&noticia=https%3A%2F%2Fabihrj.com.br%2Fnoticias%2Ffestival-de-verao-do-rio-faltam-3-dias-programacao-noite-a-noite-horarios-como-chegar-museu-do-amanha&texto=Festival+de+Ver%C3%A3o+do+Rio+come%C3%A7a+em+3+dias%3A+programa%C3%A7%C3%A3o+noite+a+noite%2C+hor%C3%A1rios+e+como+chegar+ao+Museu+do+Amanh%C3%A3%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+ABIH-RJ+%C2%B7+2026-12-27+11%3A33+%28Bras%C3%ADlia%29&links=https%3A%2F%2Friodejaneirosecreto.com%2Ffestival-de-verao-do-rio-museu-do-amanha-rj%2F",
        "djf": "festival: Festival de Verão Salvador",
        "furo": {
-        "semPortalHa": "25 h 01"
+        "semPortalHa": "25 h 06"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (\"do Rio\"); resumo (\"do Rio\")",
@@ -3126,6 +3373,37 @@
        "via": "Google Notícias: festivais 1"
       },
       {
+       "id": "35d5e22836e8",
+       "pot": {
+        "nota": 19,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 19% provisória · opcional",
+        "motivo": "saiu há 16 h · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "djf": "dj: Peggy Gou",
+       "furo": {
+        "semPortalHa": "15 h 39"
+       },
+       "local": "Rio de Janeiro, RJ",
+       "localComo": "mesmo fato em billboard.com.br (achado no Bing Notícias): parágrafo 3 (lugar: sapucai); descrição da página (lugar: sapucai)",
+       "titulo": "Peggy Gou – Wo,man ft. Ayra Starr (Legal Download)",
+       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ZRXNYeWVXTnQyamxGdVNUR1lzcWZsOEw3b3l2ZDc0SVZkeDRUX3d4ZGNRSHlKTElJTE9PcjliWUg4RTloamJBMEpjOUl0djZubGVvOVhFd2RjS3dxTkxPTFktektGdlVNR1Z3b0Q0aEtCdjgx?oc=5",
+       "veiculo": "TrendyHipHop",
+       "dominio": "www2.trendyhiphop.com",
+       "publicado": "2026-12-27T21:00",
+       "primeiroVisto": "2026-12-25T20:43",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "rj",
+       "regiaoMotivo": "cidade: mesmo fato em billboard.com.br (achado no Bing Notícias): parágrafo 3 (lugar: sapucai); descrição da página (lugar: sapucai)",
+       "categoria": "Música",
+       "tambemEm": [],
+       "via": "Google Notícias: DJs (EUA)"
+      },
+      {
        "id": "3d8e54522a51",
        "pot": {
         "nota": 34,
@@ -3137,7 +3415,7 @@
        "emApuracao": true,
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "15 h 50"
+        "semPortalHa": "15 h 55"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
@@ -3169,7 +3447,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "15 h 51"
+        "semPortalHa": "15 h 55"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "matéria (busca WordPress do veículo): parágrafo 6",
@@ -3201,7 +3479,7 @@
        "emApuracao": true,
        "djf": "festival: Festival de Verão Salvador",
        "furo": {
-        "semPortalHa": "26 h 57"
+        "semPortalHa": "27 h 01"
        },
        "local": "Cabo Frio, RJ",
        "localComo": "título/resumo: título; resumo",
@@ -3233,7 +3511,7 @@
        "emApuracao": true,
        "djf": "festival: Rock the Mountain",
        "furo": {
-        "semPortalHa": "36 h 33"
+        "semPortalHa": "36 h 38"
        },
        "local": "Petrópolis, RJ (pelo veículo)",
        "localComo": "cidade do veículo regional (aconteceempetropolis.com.br); a matéria não cita a cidade",
@@ -3265,7 +3543,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "43 h 22"
+        "semPortalHa": "43 h 26"
        },
        "local": "Rio de Janeiro, RJ",
        "localComo": "mesmo fato em uol.com.br (achado no Bing Notícias): parágrafo 1 (\"no Rio\"); descrição da página (\"no Rio\")",
@@ -3302,7 +3580,7 @@
        "emApuracao": true,
        "djf": "festival: Universo Paralello",
        "furo": {
-        "semPortalHa": "4 h 03"
+        "semPortalHa": "4 h 07"
        },
        "local": "Ituberá, BA",
        "localComo": "matéria (RSS do veículo): parágrafo 2",
@@ -3334,7 +3612,7 @@
        "emApuracao": true,
        "djf": "dj: Dubdogz",
        "furo": {
-        "semPortalHa": "42 min"
+        "semPortalHa": "47 min"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (6 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -3356,6 +3634,39 @@
        "via": "Google Notícias: DJs 1"
       },
       {
+       "id": "8175f03e5131",
+       "pot": {
+        "nota": 47,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 47% provisória · opcional",
+        "motivo": "tema forte: recorde · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "djf": "festival: The Town",
+       "furo": {
+        "semPortalHa": "1 h 26"
+       },
+       "local": "cidade não identificada",
+       "semCidadeMotivo": "página lida, mas sem texto de matéria acessível (sitemap do veículo)",
+       "titulo": "Roberto Medina detalha novidades do The Town 2027 e comenta venda recorde",
+       "link": "https://www.ratodeshow.com.br/post/roberto-medina-detalha-novidades-do-the-town-2027-e-comenta-venda-recorde",
+       "veiculo": "Rato de Show",
+       "dominio": "ratodeshow.com.br",
+       "publicado": "2026-12-28T11:13",
+       "primeiroVisto": "2026-12-21T17:48",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": true,
+       "regiao": "br",
+       "regiaoMotivo": "sem local no texto, padrão Brasil",
+       "localIncerto": true,
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: festivais 1"
+      },
+      {
        "id": "578fa27901fc",
        "pot": {
         "nota": 47,
@@ -3367,7 +3678,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "2 h 38"
+        "semPortalHa": "2 h 43"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (9 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -3400,7 +3711,7 @@
        "emApuracao": true,
        "djf": "dj: Charlotte de Witte",
        "furo": {
-        "semPortalHa": "5 h 10"
+        "semPortalHa": "5 h 14"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -3496,7 +3807,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=5&nota=65&faixa=opcional&titulo=R%C3%A9veillon+Saudade+recebe+Vintage+Culture+na+estreia+da+Arena+Saudade+neste+domingo+%2827%29+no+Cumbuco&noticia=https%3A%2F%2Fwww.foconacional.com.br%2F2026%2F12%2Freveillon-saudade-recebe-vintage.html&texto=R%C3%A9veillon+Saudade+recebe+Vintage+Culture+na+estreia+da+Arena+Saudade+neste+domingo+%2827%29+no+Cumbuco%0ALocal%3A+Caucaia%2C+CE%0AVe%C3%ADculo%3A+Foco+Nacional+%C2%B7+2026-12-27+18%3A10+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.portalin.com.br%2Fhappening%2Fcom-vintage-culture-reveillon-saudade-inaugura-arena-de-shows-e-movimenta-a-temporada-de-festas-no-cumbuco%2F%0Ahttps%3A%2F%2Fportalceara.jor.br%2Freveillon-saudade-recebe-vintage-culture-na-estreia-da-arena-saudade%2F%0Ahttps%3A%2F%2Fistoae.com.br%2Fnoticia%2F6452%2Freveillon-saudade-no-cumbuco-estreia-arena-neste-domingo-com-vintage-culture",
        "djf": "dj: Vintage Culture",
        "furo": {
-        "semPortalHa": "38 h 47"
+        "semPortalHa": "38 h 51"
        },
        "local": "Caucaia, CE",
        "localComo": "mesmo fato em istoae.com.br: matéria (página inicial do veículo): parágrafo 1; parágrafo 8",
@@ -3553,7 +3864,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=40&faixa=opcional&titulo=Fui+ao+Rolling+Loud+India%2C+e+estes+5+motivos+v%C3%A3o+fazer+voc%C3%AA+querer+ir+a+um+festival+de+m%C3%BAsica+no+exterior&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMioAFBVV95cUxQdk9UUTE3bjJHdGZFRGVmQmV0ZkpuQWVTUVYtUVdLOXE4Q1dFTWV6U19KN0RHNGVENU5tU0hGYThici03b3dSUFY4NTYtVTFDaG5GUE11dHNyVnBGNENIWU5GQVZBMFdWNU9wT045bnpIWWlVQm9EOS1KY3FMRmdGUTZVTklHM045Rmgxck9yWlZFNkpqdFlucHU3UER1TXkw%3Foc%3D5&texto=Fui+ao+Rolling+Loud+India%2C+e+estes+5+motivos+v%C3%A3o+fazer+voc%C3%AA+querer+ir+a+um+festival+de+m%C3%BAsica+no+exterior%0ALocal%3A+Fl%C3%B3rida%2C+PR%0AVe%C3%ADculo%3A+BuzzFeed+%C2%B7+2026-12-27+23%3A23+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.adorocinema.com%2Ffilmes%2Ffilme-1000009505%2F",
        "djf": "festival: Rolling Loud",
        "furo": {
-        "semPortalHa": "43 h 48"
+        "semPortalHa": "43 h 52"
        },
        "local": "Flórida, PR",
        "localComo": "mesmo fato em adorocinema.com: matéria (Bing Notícias (título exato, outro veículo)): parágrafo 1",
@@ -3605,7 +3916,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=40&faixa=opcional&titulo=A+Bahia+foi+o+%23destino+escolhido+por+Alok+%28%40alok%29+e+Romana+Novais+%28%40romananovais%29+para+celebrar+o+%23Natal+deste+ano.+O+casal+compartilhou+nas+redes+sociais%2C+neste+s%C3%A1bado+%2826%29%2C+um+%C3%A1lbum+de+%23fotos+da+tem&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiUkFVX3lxTFBMLXh2OEdVTmZ4SWdqeUpHOG5tdVplZ1pETnhKY3VZbVZvWUh6MXpldVBqMDV1NDdrZmFxNGdRemNBTEdaRHpSREtuV3Y4aXBDenc%3Foc%3D5&texto=A+Bahia+foi+o+%23destino+escolhido+por+Alok+%28%40alok%29+e+Romana+Novais+%28%40romananovais%29+para+celebrar+o+%23Natal+deste+ano.+O+casal+compartilhou+nas+redes+sociais%2C+neste+s%C3%A1bado+%2826%29%2C+um+%C3%A1lbum+de+%23fotos+da+temporada+no+litoral+baiano%2C+onde+esteve+acompanh%0ALocal%3A+Ituber%C3%A1%2C+BA%0AVe%C3%ADculo%3A+Instagram+%C2%B7+2026-12-27+12%3A22+%28Bras%C3%ADlia%29&links=https%3A%2F%2Faloalobahia.com%2Fnoticias%2F2026%2F12%2F26%2Falok-e-romana-novais-escolhem-paraiso-reservado-no-litoral-da-bahia-para-passar-o-natal-com-os-filhos-veja-fotos%2F",
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "38 h 24"
+        "semPortalHa": "38 h 29"
        },
        "local": "Ituberá, BA",
        "localComo": "mesmo fato em Alô Alô Bahia: matéria (RSS do veículo): parágrafo 3",
@@ -3741,12 +4052,12 @@
         "faixa": "opcional",
         "provisoria": false,
         "rotulo": "44% · opcional",
-        "motivo": "notícia de 1.6 dia(s) atrás · veículo grande (O Tempo) · 2 veículos · tema: reforço"
+        "motivo": "notícia de 1.7 dia(s) atrás · veículo grande (O Tempo) · 2 veículos · tema: reforço"
        },
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=44&faixa=opcional&titulo=Com+apoio+do+Instituto+Alok%2C+SPVS+prepara+refor%C3%A7o+de+popula%C3%A7%C3%A3o+de+ave+que+ajuda+a+regenerar+a+Mata+Atl%C3%A2ntica&noticia=https%3A%2F%2Fwww.otempo.com.br%2Fopiniao%2Fthiaggo-camilo%2F2026%2F12%2F26%2Fcom-apoio-do-instituto-alok-spvs-prepara-reforco-de-populacao-de-ave-que-ajuda-a-regenerar-a-mata-atlantica&texto=Com+apoio+do+Instituto+Alok%2C+SPVS+prepara+refor%C3%A7o+de+popula%C3%A7%C3%A3o+de+ave+que+ajuda+a+regenerar+a+Mata+Atl%C3%A2ntica%0ALocal%3A+Antonina%2C+PR%0AVe%C3%ADculo%3A+O+Tempo+%C2%B7+2026-12-26+21%3A00+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fobservatoriodosfamosos.com.br%2Fcoluna%2Fthiaggo-camilo%2Fcom-apoio-do-instituto-alok-spvs-prepara-reforco-de-populacao-de-ave-que-ajuda-a-regenerar-a-mata-atlantica",
        "djf": "dj: Alok",
        "furo": {
-        "semPortalHa": "39 h 36"
+        "semPortalHa": "39 h 40"
        },
        "local": "Antonina, PR",
        "localComo": "matéria (Bing Notícias (título exato)): parágrafo 1",
@@ -3784,7 +4095,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "40 h 59"
+        "semPortalHa": "41 h 03"
        },
        "local": "Recife, PE",
        "localComo": "título/resumo: título; resumo",
@@ -3816,7 +4127,7 @@
        "emApuracao": true,
        "djf": "dj: Cat Dealers",
        "furo": {
-        "semPortalHa": "46 h 36"
+        "semPortalHa": "46 h 40"
        },
        "local": "Fernando de Noronha, PE",
        "localComo": "título/resumo: título; resumo",
@@ -3848,7 +4159,7 @@
        "emApuracao": true,
        "djf": "festival: Tomorrowland",
        "furo": {
-        "semPortalHa": "23 h 20"
+        "semPortalHa": "23 h 24"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -3880,7 +4191,7 @@
        "emApuracao": true,
        "djf": "festival: Rock in Rio",
        "furo": {
-        "semPortalHa": "23 h 34"
+        "semPortalHa": "23 h 38"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (18 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -3913,7 +4224,7 @@
        "emApuracao": true,
        "djf": "festival: The Town",
        "furo": {
-        "semPortalHa": "27 h 11"
+        "semPortalHa": "27 h 15"
        },
        "local": "Nacional (sem cidade)",
        "semCidadeMotivo": "matéria lida (9 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -3951,7 +4262,7 @@
        "emApuracao": true,
        "djf": "dj: Tiësto",
        "furo": {
-        "semPortalHa": "1 h 19"
+        "semPortalHa": "1 h 23"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (6 parágrafos, Bing Notícias (título exato)), nenhuma cidade citada no texto",
@@ -3985,7 +4296,7 @@
        "emApuracao": true,
        "djf": "dj: Black Coffee",
        "furo": {
-        "semPortalHa": "2 h 10"
+        "semPortalHa": "2 h 15"
        },
        "local": "Emirados Árabes (cidade não citada)",
        "localComo": "matéria (RSS do veículo): país citado \"dubai\", cidade não citada",
@@ -4018,7 +4329,7 @@
        "emApuracao": true,
        "djf": "festival: Ultra Music Festival",
        "furo": {
-        "semPortalHa": "7 h 45"
+        "semPortalHa": "7 h 50"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -4051,7 +4362,7 @@
        "emApuracao": true,
        "djf": "festival: The Town",
        "furo": {
-        "semPortalHa": "9 h 16"
+        "semPortalHa": "9 h 20"
        },
        "local": "Tóquio, Japão",
        "localComo": "matéria (Bing Notícias (título exato, outro veículo)): parágrafo 3 (tokyo); descrição da página (tokyo)",
@@ -4088,7 +4399,7 @@
         "rotulo": "47% · opcional",
         "motivo": "saiu há 23 h · veículo grande (g1 Pop & Arte) · 4 veículos"
        },
-       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=47&faixa=opcional&titulo=Frank+Ocean+surpreende+com+m%C3%BAsica+nova+e+volta+%C3%A0+m%C3%BAsica+ap%C3%B3s+fiasco+no+Coachella&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiwwFBVV95cUxPZnkwMGxnekh2aHYzTFNlRG1zUVdsdTJRcjNQVHFlbVYyTFhkN3M0RUJDOUMtSU1sT3o1SWR4YnR6OXVFVV9kNmdkVWFPdG9EbXdNTWhlYnFjUlJwanNDeUQwN3Fqb3EycEZJaXRXOTlERU5CTWE0b3RwSjNyc05wSWZ0dmZfQkFabUxtS0NZcFRlQXp3a3dqLTlkcldVOWxWRk9DcEk1bEdWZ2hYQ2szUlJObmZGd3pBbW40TUdxMVNqX2s%3Foc%3D5&texto=Frank+Ocean+surpreende+com+m%C3%BAsica+nova+e+volta+%C3%A0+m%C3%BAsica+ap%C3%B3s+fiasco+no+Coachella%0ALocal%3A+cidade+n%C3%A3o+identificada%0AVe%C3%ADculo%3A+bra1.com.br+%C2%B7+2026-12-28+10%3A55+%28Bras%C3%ADlia%29&links=http%3A%2F%2Fapi.cxense.com%2Fpublic%2Fwidget%2Fclick%2Fkv7DddT5oILNqoNYW142pPsqgXsfubJhiMpfdiTfYlPzDQU4K0hP2BCi2Om0nvLVWZX2lF1llpUtSjev5CsLfQQjPiHsHc79fvLukOqkwdOoQOxWkssqMMGf1ilKXQhue1i7oy5NPoszBxwKcg0Nly36ruWD79Qt9rZ7nHHJKgXWhd0yRPlWEWdLlV3g8k93XXF9vHC-0vbVuQrYpskbexh-4hBgBeGZpDiI7gNju3x8FCqDAqsiNqg-qdD-NyKSn8yYBrOcubIrHoEkLmVV7AArS_agXzeiF4ScC6SXhxV-LoGP8OB6EyuDBJuDvYB0WLTx2TTmE711oGQ704zY_rv5m-ZvRoWzL-qscJj-jy0amhMAep7jcHR4FeUzSmr90B5P_R6dTg59z2QhNJknWhh7hbRO9Ed7LqIsFBZYyy9NnWM8sj_OnQ0UB_Wxkzgvt6LwXu1BC66cJHU5DxTTN_mcwAYz8ud4dT_9jNyk-LncbLLA3mGC2_Y0GCPLI7zEZoRbeKi-dnU64frrvjbfwvo9TZFp0pC0Wm78TH6xiqcA9TUKLVxdLbaMOdcTaViZdrYqVqkebN8d1EK4DgS0SgddSs1TEclpUo6sXOwh9aTNkETZSRknlGoX0f4afqouw2D8Fz_sotKw1Iqm3w700JrMEigvRnLaBgk8HYr173qv4JguovouBHtcWucaYyf1P-nRrZ9CSJj3swI2tT9XcwltSeehgavzENsdANslG9nLcGGIU4tog4K77Nm85eBQkpkDTQk2nA0%0Ahttps%3A%2F%2Fwww.rapdab.com.br%2F2026%2F12%2F27%2Ffrank-ocean-musica-inedita-carta-aberta%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F27%2Ffrank-ocean-lanca-musica-inedita-apos-seis-anos-sem-novidades-ouca.ghtml",
+       "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=47&faixa=opcional&titulo=Frank+Ocean+surpreende+com+m%C3%BAsica+nova+e+volta+%C3%A0+m%C3%BAsica+ap%C3%B3s+fiasco+no+Coachella&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiwwFBVV95cUxPZnkwMGxnekh2aHYzTFNlRG1zUVdsdTJRcjNQVHFlbVYyTFhkN3M0RUJDOUMtSU1sT3o1SWR4YnR6OXVFVV9kNmdkVWFPdG9EbXdNTWhlYnFjUlJwanNDeUQwN3Fqb3EycEZJaXRXOTlERU5CTWE0b3RwSjNyc05wSWZ0dmZfQkFabUxtS0NZcFRlQXp3a3dqLTlkcldVOWxWRk9DcEk1bEdWZ2hYQ2szUlJObmZGd3pBbW40TUdxMVNqX2s%3Foc%3D5&texto=Frank+Ocean+surpreende+com+m%C3%BAsica+nova+e+volta+%C3%A0+m%C3%BAsica+ap%C3%B3s+fiasco+no+Coachella%0ALocal%3A+cidade+n%C3%A3o+identificada%0AVe%C3%ADculo%3A+bra1.com.br+%C2%B7+2026-12-28+08%3A06+%28Bras%C3%ADlia%29&links=http%3A%2F%2Fapi.cxense.com%2Fpublic%2Fwidget%2Fclick%2Fkv7DddT5oILNqoNYW142pPsqgXsfubJhiMpfdiTfYlPzDQU4K0hP2BCi2Om0nvLVWZX2lF1llpUtSjev5CsLfQQjPiHsHc79fvLukOqkwdOoQOxWkssqMMGf1ilKXQhue1i7oy5NPoszBxwKcg0Nly36ruWD79Qt9rZ7nHHJKgXWhd0yRPlWEWdLlV3g8k93XXF9vHC-0vbVuQrYpskbexh-4hBgBeGZpDiI7gNju3x8FCqDAqsiNqg-qdD-NyKSn8yYBrOcubIrHoEkLmVV7AArS_agXzeiF4ScC6SXhxV-LoGP8OB6EyuDBJuDvYB0WLTx2TTmE711oGQ704zY_rv5m-ZvRoWzL-qscJj-jy0amhMAep7jcHR4FeUzSmr90B5P_R6dTg59z2QhNJknWhh7hbRO9Ed7LqIsFBZYyy9NnWM8sj_OnQ0UB_Wxkzgvt6LwXu1BC66cJHU5DxTTN_mcwAYz8ud4dT_9jNyk-LncbLLA3mGC2_Y0GCPLI7zEZoRbeKi-dnU64frrvjbfwvo9TZFp0pC0Wm78TH6xiqcA9TUKLVxdLbaMOdcTaViZdrYqVqkebN8d1EK4DgS0SgddSs1TEclpUo6sXOwh9aTNkETZSRknlGoX0f4afqouw2D8Fz_sotKw1Iqm3w700JrMEigvRnLaBgk8HYr173qv4JguovouBHtcWucaYyf1P-nRrZ9CSJj3swI2tT9XcwltSeehgavzENsdANslG9nLcGGIU4tog4K77Nm85eBQkpkDTQk2nA0%0Ahttps%3A%2F%2Fwww.rapdab.com.br%2F2026%2F12%2F27%2Ffrank-ocean-musica-inedita-carta-aberta%2F%0Ahttps%3A%2F%2Fg1.globo.com%2Fpop-arte%2Fmusica%2Fnoticia%2F2026%2F12%2F27%2Ffrank-ocean-lanca-musica-inedita-apos-seis-anos-sem-novidades-ouca.ghtml",
        "djf": "festival: Coachella",
        "furo": {
         "antes": null,
@@ -4103,7 +4414,7 @@
        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZnkwMGxnekh2aHYzTFNlRG1zUVdsdTJRcjNQVHFlbVYyTFhkN3M0RUJDOUMtSU1sT3o1SWR4YnR6OXVFVV9kNmdkVWFPdG9EbXdNTWhlYnFjUlJwanNDeUQwN3Fqb3EycEZJaXRXOTlERU5CTWE0b3RwSjNyc05wSWZ0dmZfQkFabUxtS0NZcFRlQXp3a3dqLTlkcldVOWxWRk9DcEk1bEdWZ2hYQ2szUlJObmZGd3pBbW40TUdxMVNqX2s?oc=5",
        "veiculo": "bra1.com.br",
        "dominio": "bra1.com.br",
-       "publicado": "2026-12-28T10:55",
+       "publicado": "2026-12-28T08:06",
        "primeiroVisto": "2026-12-27T13:24",
        "fontes": 4,
        "confirmado": true,
@@ -4150,7 +4461,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=28&faixa=opcional&titulo=A+Tail%C3%A2ndia+quer+estender+o+Tomorrowland+para+duas+semanas+inteiras&noticia=https%3A%2F%2Fthethaiger.com%2Fnews%2Fnational%2Fthailand-tomorrowland-two-week-expansion&texto=A+Tail%C3%A2ndia+quer+estender+o+Tomorrowland+para+duas+semanas+inteiras%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+Thaiger+%C2%B7+2026-12-27+06%3A26+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.nationthailand.com%2Fbusiness%2Feconomy%2F40075103%0Ahttps%3A%2F%2Fwww.khaosodenglish.com%2Flife%2Fevents%2F2026%2F12%2F27%2Fthailand-eyes-expanding-tomorrowland-from-three-days-to-two-weeks-after-successful-debut%2F",
        "djf": "festival: Tomorrowland",
        "furo": {
-        "semPortalHa": "39 h 13"
+        "semPortalHa": "39 h 17"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (8 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -4199,7 +4510,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Solomun+lan%C3%A7a+seu+mix+anual+%E2%80%9CChristmas+in+Bed%E2%80%9D&noticia=https%3A%2F%2Fwww.ravejungle.com%2F2026%2F12%2F27%2Fsolomun-christmas-in-bed-mix%2F&texto=Solomun+lan%C3%A7a+seu+mix+anual+%E2%80%9CChristmas+in+Bed%E2%80%9D%0ALocal%3A+Exterior+%28cidade+n%C3%A3o+citada%29%0AVe%C3%ADculo%3A+Rave+Jungle+%C2%B7+2026-12-27+12%3A54+%28Bras%C3%ADlia%29&links=https%3A%2F%2Felectronicgroove.com%2Fsolomun-shares-his-annual-christmas-in-bed-mix%2F",
        "djf": "dj: Solomun",
        "furo": {
-        "semPortalHa": "43 h 44"
+        "semPortalHa": "43 h 48"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (11 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -4246,7 +4557,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Cher+no+Glastonbury+2027%3A+quem+vai+cantar+%22I+Got+You+Babe%22+com+ela%3F&noticia=https%3A%2F%2Fneonmusic.co.uk%2Fcher-glastonbury-2027&texto=Cher+no+Glastonbury+2027%3A+quem+vai+cantar+%22I+Got+You+Babe%22+com+ela%3F%0ALocal%3A+Londres%2C+Reino+Unido%0AVe%C3%ADculo%3A+Neon+Music+%C2%B7+2026-12-27+02%3A32+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fwww.theunionstar.com%2Fcher-at-glastonbury-celine-dion-back-in-london-and-gta-6-still-looming-fans-say-2027-could-be-the-biggest-entertainment-year-in-a-decade%2F",
        "djf": "festival: Glastonbury",
        "furo": {
-        "semPortalHa": "34 h 02"
+        "semPortalHa": "34 h 06"
        },
        "local": "Londres, Reino Unido",
        "localComo": "mesmo fato em The Union Star: título/resumo: título (london); resumo (london)",
@@ -4290,7 +4601,7 @@
        "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=O+Ultra+Music+Festival+revela+o+line-up+da+Fase+1+do+Blockbuster+2027&noticia=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiqAFBVV95cUxQTkQ4MVFCc3J5SnRSN3ZwZ05UZkVTYlZmb3lLVHNMRGtJcG85Tkc3cllzWGloREVxX0ZQMWxqWXNaOXc0b1BXc3V5bVhETUV4R0d6cS04ZEVjOFpDbnV6ekEyTE50VnpFYWRuWXhKd3l0elJFUXBKWFd6b1VSZmZKWUpLeUtoR3gtSE1TMVoxRDQ0QzNPMWg0eWJYaUYwQkZKcjlGd2NJMUo%3Foc%3D5&texto=O+Ultra+Music+Festival+revela+o+line-up+da+Fase+1+do+Blockbuster+2027%0ALocal%3A+Berlim%2C+Alemanha%0AVe%C3%ADculo%3A+NewsBreak%3A+Local+News+%26+Alerts+%C2%B7+2026-12-26+21%3A58+%28Bras%C3%ADlia%29",
        "djf": "festival: Ultra Music Festival",
        "furo": {
-        "semPortalHa": "38 h 37"
+        "semPortalHa": "38 h 41"
        },
        "local": "Berlim, Alemanha",
        "localComo": "mesmo fato em SceneNoise: título/resumo: título (berlin); resumo (berlin)",
@@ -4329,7 +4640,7 @@
        "emApuracao": true,
        "djf": "festival: Coachella",
        "furo": {
-        "semPortalHa": "12 h 03"
+        "semPortalHa": "12 h 07"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -4365,7 +4676,7 @@
        "emApuracao": true,
        "djf": "dj: Calvin Harris",
        "furo": {
-        "semPortalHa": "14 h 36"
+        "semPortalHa": "14 h 41"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -4398,7 +4709,7 @@
        "emApuracao": true,
        "djf": "festival: Coachella",
        "furo": {
-        "semPortalHa": "15 h 35"
+        "semPortalHa": "15 h 39"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -4429,7 +4740,7 @@
        "emApuracao": true,
        "djf": "dj: David Guetta",
        "furo": {
-        "semPortalHa": "15 h 35"
+        "semPortalHa": "15 h 39"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (6 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -4439,6 +4750,38 @@
        "dominio": "www2.trendyhiphop.com",
        "publicado": "2026-12-27T21:00",
        "primeiroVisto": "2026-12-28T05:27",
+       "fontes": 1,
+       "confirmado": false,
+       "quente": false,
+       "regiao": "int",
+       "regiaoMotivo": "Internacional: busca DJs (EUA)",
+       "categoria": "Música",
+       "linkDireto": true,
+       "tambemEm": [],
+       "via": "Google Notícias: DJs (EUA)"
+      },
+      {
+       "id": "10394205b330",
+       "pot": {
+        "nota": 19,
+        "faixa": "opcional",
+        "provisoria": true,
+        "rotulo": "⏳ 19% provisória · opcional",
+        "motivo": "saiu há 16 h · nota provisória: só 1 veículo até agora"
+       },
+       "emApuracao": true,
+       "djf": "dj: David Guetta",
+       "furo": {
+        "semPortalHa": "15 h 39"
+       },
+       "local": "Exterior (cidade não citada)",
+       "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
+       "titulo": "Andrea Bocelli – DNA (More Than A Game) Ft. David Guetta, EJAE & Megan Thee Stallion",
+       "link": "https://www2.trendyhiphop.com/songs/andrea-bocelli-dna-more-than-a-game-ft-david-guetta-ejae-megan-thee-stallion/",
+       "veiculo": "TrendyHipHop",
+       "dominio": "www2.trendyhiphop.com",
+       "publicado": "2026-12-27T21:00",
+       "primeiroVisto": "2026-12-22T18:26",
        "fontes": 1,
        "confirmado": false,
        "quente": false,
@@ -4461,7 +4804,7 @@
        "emApuracao": true,
        "djf": "dj: Solomun",
        "furo": {
-        "semPortalHa": "18 h 31"
+        "semPortalHa": "18 h 35"
        },
        "local": "Ibiza, Espanha",
        "localComo": "mesmo fato em edmtunes.com (achado no Bing Notícias): parágrafo 1 (ibiza); descrição da página (ibiza)",
@@ -4494,7 +4837,7 @@
        "emApuracao": true,
        "djf": "dj: Tiësto",
        "furo": {
-        "semPortalHa": "27 h 47"
+        "semPortalHa": "27 h 51"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (10 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -4526,7 +4869,7 @@
        "emApuracao": true,
        "djf": "festival: Afterlife",
        "furo": {
-        "semPortalHa": "29 h 33"
+        "semPortalHa": "29 h 38"
        },
        "local": "cidade não identificada",
        "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
@@ -4554,12 +4897,12 @@
         "faixa": "opcional",
         "provisoria": true,
         "rotulo": "⏳ 41% provisória · opcional",
-        "motivo": "notícia de 1.2 dia(s) atrás · tema forte: released · nota provisória: só 1 veículo até agora"
+        "motivo": "notícia de 1.3 dia(s) atrás · tema forte: released · nota provisória: só 1 veículo até agora"
        },
        "emApuracao": true,
        "djf": "dj: Anyma",
        "furo": {
-        "semPortalHa": "29 h 58"
+        "semPortalHa": "30 h 02"
        },
        "local": "Paris, França",
        "localComo": "matéria (página inicial do veículo): parágrafo 3 (paris)",
@@ -4593,7 +4936,7 @@
        "emApuracao": true,
        "djf": "festival: Burning Man",
        "furo": {
-        "semPortalHa": "37 h 28"
+        "semPortalHa": "37 h 32"
        },
        "local": "Exterior (cidade não citada)",
        "semCidadeMotivo": "matéria lida (2 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -4614,39 +4957,6 @@
        "linkDireto": true,
        "tambemEm": [],
        "via": "Google Notícias: festivais (EUA) 2"
-      },
-      {
-       "id": "2d574d8486e1",
-       "pot": {
-        "nota": 28,
-        "faixa": "opcional",
-        "provisoria": true,
-        "rotulo": "⏳ 28% provisória · opcional",
-        "motivo": "notícia de 1.6 dia(s) atrás · tema: festival · nota provisória: só 1 veículo até agora"
-       },
-       "emApuracao": true,
-       "djf": "festival: Tomorrowland",
-       "furo": {
-        "semPortalHa": "38 h 16"
-       },
-       "local": "cidade não identificada",
-       "semCidadeMotivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)",
-       "titulo": "Tomorrowland Tailândia: planos para um festival de duas semanas",
-       "tituloOriginal": "Tomorrowland Thailand: plans for a two-week festival",
-       "traduzido": "traduzido do inglês",
-       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVXIzY0tUQkowWHBoX0FrdlJTV0NDRjNZYy1qLThIemRGaHhxRldIR05IOFZpbU5pcm1ZTkVBR3VCc1NOd1lHWWN6REVmQmlURjVnU1dXWWJJaW4tSDNjd2VPUk5COXV4RTBGRFlMTkxzeDNoZWtLV0lzTmotZEhqQ2lmZm02Y0dLbFVxY2NBRm1VbzNzWWxjNlhIU05WeVBMU2tnV3RvS2N6TDIzeTVmbGhGOE1jeXc?oc=5",
-       "veiculo": "KarloBag.eu",
-       "dominio": "karlobag.eu",
-       "publicado": "2026-12-26T22:18",
-       "primeiroVisto": "2026-12-22T08:31",
-       "fontes": 1,
-       "confirmado": false,
-       "quente": false,
-       "regiao": "int",
-       "regiaoMotivo": "Internacional: busca festivais (EUA) 1",
-       "categoria": "Música",
-       "tambemEm": [],
-       "via": "Google Notícias: festivais (EUA) 1"
       }
      ]
     }
@@ -4670,7 +4980,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=4&nota=59&faixa=opcional&titulo=Praia+do+Rio+de+Janeiro+ter%C3%A1+4+dias+de+shows+gratuitos+na+virada+de+2027+com+R%C3%A9veillon+in%C3%A9dito&noticia=https%3A%2F%2Fcidadedeniteroi.com%2Fagenda%2Freveillon-2027-praia-piratininga-niteroi-shows-gratuitos%2F&texto=Praia+do+Rio+de+Janeiro+ter%C3%A1+4+dias+de+shows+gratuitos+na+virada+de+2027+com+R%C3%A9veillon+in%C3%A9dito%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Cidade+de+Niter%C3%B3i+%C2%B7+2026-12-28+12%3A01+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fglp4.com%2Fnoticia%2Fmis-copacabana-tera-shows-gratuitos-e-pre-carnaval-em-janeiro-de-2027-veja-a-agenda%3Futm_source%3Drss%26utm_medium%3Dfeed%26utm_campaign%3Ddistribuicao-rss%26utm_content%3Dnoticia-mis-copacabana-tera-shows-gratuitos-e-pre-carnaval-em-janeiro-de-2027-veja-a-agenda%0Ahttps%3A%2F%2Fportalmaratimba.com.br%2Freveillon-rio-de-janeiro-2027%2F",
      "furo": {
-      "semPortalHa": "42 h 34"
+      "semPortalHa": "42 h 38"
      },
      "local": "Rio de Janeiro, RJ",
      "localComo": "título/resumo: título; resumo",
@@ -4717,11 +5027,11 @@
       "faixa": "opcional",
       "provisoria": false,
       "rotulo": "28% · opcional",
-      "motivo": "notícia de 1.2 dia(s) atrás · 3 veículos"
+      "motivo": "notícia de 1.3 dia(s) atrás · 3 veículos"
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=28&faixa=opcional&titulo=R%C3%A9veillon+2027+em+Copacabana%3A+confira+os+hor%C3%A1rios+dos+shows+e+dos+fogos&noticia=https%3A%2F%2Fwww.horabrasil.com.br%2F2026%2F12%2F28%2Freveillon-2027-em-copacabana-confira-os-horarios-dos-shows-e-dos-fogos%2F&texto=R%C3%A9veillon+2027+em+Copacabana%3A+confira+os+hor%C3%A1rios+dos+shows+e+dos+fogos%0ALocal%3A+Rio+de+Janeiro%2C+RJ%0AVe%C3%ADculo%3A+Hora+Brasil+%C2%B7+2026-12-28+00%3A34+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fportalmaratimba.com.br%2Freveillon-rio-de-janeiro-2027%2F",
      "furo": {
-      "semPortalHa": "29 h 59"
+      "semPortalHa": "30 h 04"
      },
      "local": "Rio de Janeiro, RJ",
      "localComo": "título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
@@ -4733,7 +5043,7 @@
      "primeiroVisto": "2026-12-21T13:54",
      "fontes": 3,
      "confirmado": true,
-     "quente": true,
+     "quente": false,
      "regiao": "rj",
      "regiaoMotivo": "cidade: título/resumo: título (lugar: copacabana); resumo (lugar: copacabana)",
      "categoria": "Música",
@@ -4767,7 +5077,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=3&nota=28&faixa=opcional&titulo=DJ+Leon+%C3%A9+encontrado+morto+com+um+tiro+dentro+de+casa%2C+em+Cuiab%C3%A1&noticia=https%3A%2F%2Fwww.midiajur.com.br%2Fgeral%2Fdj-leon-e-encontrado-morto-com-um-tiro-dentro-de-casa-em-cuiaba%2F90710&texto=DJ+Leon+%C3%A9+encontrado+morto+com+um+tiro+dentro+de+casa%2C+em+Cuiab%C3%A1%0ALocal%3A+Cuiab%C3%A1%2C+MT%0AVe%C3%ADculo%3A+Midia+Jur+%C2%B7+2026-12-27+11%3A30+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fncnews.com.br%2F2026%2F12%2F27%2Fdj-leon-encontrado-morto-cuiaba%2F",
      "furo": {
-      "semPortalHa": "25 h 05"
+      "semPortalHa": "25 h 09"
      },
      "local": "Cuiabá, MT",
      "localComo": "título/resumo: título; resumo",
@@ -4864,7 +5174,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=DJ+acreano+Akantha+se+apresenta+em+um+dos+maiores+festivais+de+m%C3%BAsica+eletr%C3%B4nica+do+Brasil&noticia=https%3A%2F%2Fagazetadoacre.com%2F2026%2F12%2Fnoticias%2Fgeral%2Fdj-acreano-akantha-se-apresenta-em-um-dos-maiores-festivais-de-musica-eletronica-do-brasil%2F&texto=DJ+acreano+Akantha+se+apresenta+em+um+dos+maiores+festivais+de+m%C3%BAsica+eletr%C3%B4nica+do+Brasil%0ALocal%3A+Ituber%C3%A1%2C+BA%0AVe%C3%ADculo%3A+A+Gazeta+do+Acre+%C2%B7+2026-12-28+11%3A44+%28Bras%C3%ADlia%29&links=https%3A%2F%2Fcontilnetnoticias.com.br%2Fnoticia%2Fdj-do-acre-se-apresenta-em-um-dos-maiores-festivais-de-musica-do-pais%2F",
      "furo": {
-      "semPortalHa": "1 h 38"
+      "semPortalHa": "1 h 42"
      },
      "local": "Ituberá, BA",
      "localComo": "matéria (RSS do veículo): parágrafo 2",
@@ -4905,7 +5215,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=62&faixa=opcional&titulo=Alexandre+Pires+anuncia+Ivete+Sangalo+em+seu+novo+DVD%2C+%E2%80%98Sampagode%E2%80%99&noticia=https%3A%2F%2Fbillboard.com.br%2Falexandre-pires-anuncia-ivete-sangalo-sampagode%2F&texto=Alexandre+Pires+anuncia+Ivete+Sangalo+em+seu+novo+DVD%2C+%E2%80%98Sampagode%E2%80%99%0ALocal%3A+S%C3%A3o+Paulo%2C+SP%0AVe%C3%ADculo%3A+Billboard+Brasil+%C2%B7+2026-12-28+10%3A13+%28Bras%C3%ADlia%29",
      "furo": {
-      "semPortalHa": "12 h 35"
+      "semPortalHa": "12 h 39"
      },
      "local": "São Paulo, SP",
      "localComo": "matéria (busca WordPress do veículo): parágrafo 1",
@@ -4946,7 +5256,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=34&faixa=opcional&titulo=Massano+no+Abstract+Festival+2027+em+Goi%C3%A2nia%3A+ingressos+dispon%C3%ADveis&noticia=https%3A%2F%2Fingressomais.com.br%2Fmassano-goiania-ingressos%2F&texto=Massano+no+Abstract+Festival+2027+em+Goi%C3%A2nia%3A+ingressos+dispon%C3%ADveis%0ALocal%3A+Goi%C3%A2nia%2C+GO%0AVe%C3%ADculo%3A+ingressomais.com.br+%C2%B7+2026-12-26+23%3A43+%28Bras%C3%ADlia%29&links=https%3A%2F%2Ftopingressos.com.br%2Fmassano-abstract-festival-goiania-2027%2F",
      "furo": {
-      "semPortalHa": "46 h 14"
+      "semPortalHa": "46 h 18"
      },
      "local": "Goiânia, GO",
      "localComo": "título/resumo: título; resumo",
@@ -5025,7 +5335,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 min"
+      "semPortalHa": "8 min"
      },
      "local": "Saquarema, RJ",
      "localComo": "matéria (sitemap do veículo): parágrafo 2",
@@ -5056,7 +5366,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "13 min"
+      "semPortalHa": "17 min"
      },
      "local": "Piratininga, SP",
      "localComo": "título/resumo: título; resumo",
@@ -5115,7 +5425,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "33 min"
+      "semPortalHa": "37 min"
      },
      "local": "Manaus, AM",
      "localComo": "título/resumo: título; resumo",
@@ -5146,7 +5456,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "47 min"
+      "semPortalHa": "52 min"
      },
      "local": "São Paulo, SP",
      "localComo": "matéria (página inicial do veículo): parágrafo 4",
@@ -5177,7 +5487,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 04"
+      "semPortalHa": "1 h 08"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (10 parágrafos, link direto), nenhuma cidade citada no texto",
@@ -5209,7 +5519,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 05"
+      "semPortalHa": "1 h 09"
      },
      "local": "Assunto geral (sem cidade)",
      "semCidadeMotivo": "matéria lida (9 parágrafos, link direto), nenhuma cidade citada no texto",
@@ -5269,7 +5579,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 05"
+      "semPortalHa": "2 h 10"
      },
      "local": "Bertioga, SP",
      "localComo": "matéria (Bing Notícias (título exato, outro veículo)): parágrafo 1; descrição da página",
@@ -5300,7 +5610,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 29"
+      "semPortalHa": "1 h 33"
      },
      "local": "Rancho Alegre, PR",
      "localComo": "título/resumo: título; resumo",
@@ -5331,7 +5641,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 29"
+      "semPortalHa": "1 h 34"
      },
      "local": "Campos dos Goytacazes, RJ",
      "localComo": "matéria (página inicial do veículo): parágrafo 1; descrição da página",
@@ -5391,7 +5701,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 47"
+      "semPortalHa": "1 h 52"
      },
      "local": "Brasília, DF",
      "localComo": "título/resumo: resumo",
@@ -5450,7 +5760,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "1 h 52"
+      "semPortalHa": "1 h 57"
      },
      "local": "Espírito Santo, RN",
      "localComo": "matéria (RSS do veículo): parágrafo 2; parágrafo 3",
@@ -5471,6 +5781,40 @@
      "via": "Google Notícias: DJs"
     },
     {
+     "id": "089b92e3f32c",
+     "pot": {
+      "nota": 22,
+      "faixa": "opcional",
+      "provisoria": true,
+      "rotulo": "⏳ 22% provisória · opcional",
+      "motivo": "sem sinal forte ainda · nota provisória: só 1 veículo até agora"
+     },
+     "emApuracao": true,
+     "furo": {
+      "semPortalHa": "2 h 03"
+     },
+     "local": "Assunto geral (sem cidade)",
+     "semCidadeMotivo": "matéria lida (18 parágrafos, link direto), nenhuma cidade citada no texto",
+     "titulo": "Preços do transporte turístico no Cairo vão subir 10%",
+     "tituloOriginal": "Cairo Tourist Transport Prices to Rise 10%",
+     "traduzido": "traduzido do inglês",
+     "link": "https://www.riotimesonline.com/cairo-tourist-transport-prices-rise-10-percent-january-2027/",
+     "veiculo": "The Rio Times",
+     "dominio": "riotimesonline.com",
+     "publicado": "2026-12-28T10:36",
+     "primeiroVisto": "2026-12-28T11:04",
+     "fontes": 1,
+     "confirmado": false,
+     "quente": true,
+     "regiao": "br",
+     "regiaoMotivo": "sem local no texto, padrão Brasil",
+     "localIncerto": true,
+     "categoria": "DJ",
+     "linkDireto": true,
+     "tambemEm": [],
+     "via": "The Rio Times"
+    },
+    {
      "id": "33c1de37f32c",
      "pot": {
       "nota": 22,
@@ -5481,7 +5825,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h"
+      "semPortalHa": "2 h 04"
      },
      "local": "Macaé, RJ",
      "localComo": "título/resumo: título; resumo",
@@ -5512,7 +5856,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 19"
+      "semPortalHa": "2 h 23"
      },
      "local": "Guaratuba, PR",
      "localComo": "matéria (busca WordPress do veículo): parágrafo 1; parágrafo 5",
@@ -5543,7 +5887,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 35"
+      "semPortalHa": "2 h 39"
      },
      "local": "São Paulo, SP",
      "localComo": "matéria (RSS do veículo): parágrafo 1 (lugar: allianz parque)",
@@ -5574,7 +5918,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 44"
+      "semPortalHa": "2 h 48"
      },
      "local": "Matão, SP",
      "localComo": "matéria (RSS do veículo): parágrafo 1; parágrafo 7",
@@ -5633,7 +5977,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 35"
+      "semPortalHa": "3 h 39"
      },
      "local": "Balneário Camboriú, SC",
      "localComo": "título/resumo: título; resumo",
@@ -5646,34 +5990,6 @@
      "fontes": 1,
      "confirmado": false,
      "quente": true,
-     "regiao": "br",
-     "regiaoMotivo": "cidade: título/resumo: título; resumo",
-     "categoria": "Música",
-     "linkDireto": true,
-     "tambemEm": [],
-     "via": "Google Notícias: pagode"
-    },
-    {
-     "id": "9d8d681e18b0",
-     "pot": {
-      "nota": 44,
-      "faixa": "opcional",
-      "provisoria": true,
-      "rotulo": "⏳ 44% provisória · opcional",
-      "motivo": "veículo grande (Folha Vitória) · tema: show · nota provisória: só 1 veículo até agora"
-     },
-     "emApuracao": true,
-     "local": "Cariacica, ES",
-     "localComo": "título/resumo: título; resumo",
-     "titulo": "Réveillon antecipado lota orla de Cariacica com show de fogos; veja fotos e vídeo",
-     "link": "https://www.folhavitoria.com.br/cotidiano/reveillon-antecipado-lota-orla-de-cariacica-com-show-de-fogos-veja-fotos-e-video/",
-     "veiculo": "Folha Vitória",
-     "dominio": "folhavitoria.com.br",
-     "publicado": "2026-12-28T08:51",
-     "primeiroVisto": "2026-12-28T09:03",
-     "fontes": 1,
-     "confirmado": false,
-     "quente": false,
      "regiao": "br",
      "regiaoMotivo": "cidade: título/resumo: título; resumo",
      "categoria": "Música",
@@ -5698,7 +6014,7 @@
      },
      "fazerPost": "http://127.0.0.1:4317/fenix-os/painel/direto.html?origem=jornal-musica&fontes=2&nota=22&faixa=opcional&titulo=Guia+de+Ano-Novo+de+2026+da+EDM+Life%3A+festivais+e+festas+no+mundo+todo&noticia=https%3A%2F%2Fedmlife.com%2Fedm-lifes-new-years-eve-2026-guide-festivals-and-parties-around-the-world%2F&texto=Guia+de+Ano-Novo+de+2026+da+EDM+Life%3A+festivais+e+festas+no+mundo+todo%0ALocal%3A+Nova+York%2C+EUA%0AVe%C3%ADculo%3A+EDM+Life+%C2%B7+2026-12-26+21%3A20+%28Bras%C3%ADlia%29",
      "furo": {
-      "semPortalHa": "39 h 14"
+      "semPortalHa": "39 h 18"
      },
      "local": "Nova York, EUA",
      "localComo": "matéria (RSS do veículo): parágrafo 1 (brooklyn); parágrafo 5 (nyc)",
@@ -5766,7 +6082,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "2 h 31"
+      "semPortalHa": "2 h 35"
      },
      "local": "Berlim, Alemanha",
      "localComo": "matéria (busca WordPress do veículo): parágrafo 1 (berlin); parágrafo 2 (berlin)",
@@ -5798,7 +6114,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 10"
+      "semPortalHa": "3 h 14"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (6 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5831,7 +6147,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "3 h 10"
+      "semPortalHa": "3 h 14"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (6 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5868,7 +6184,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 03"
+      "semPortalHa": "4 h 08"
      },
      "local": "Alemanha (cidade não citada)",
      "localComo": "matéria (RSS do veículo): país citado \"germany\", cidade não citada",
@@ -5900,7 +6216,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 03"
+      "semPortalHa": "4 h 08"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (9 parágrafos, RSS do veículo), nenhuma cidade citada no texto",
@@ -5916,11 +6232,11 @@
      "confirmado": false,
      "quente": true,
      "regiao": "int",
-     "regiaoMotivo": "Internacional: busca festivais (EUA) 3",
+     "regiaoMotivo": "Internacional: busca DJs (EUA)",
      "categoria": "Música",
      "linkDireto": true,
      "tambemEm": [],
-     "via": "Google Notícias: festivais (EUA) 3"
+     "via": "Google Notícias: DJs (EUA)"
     },
     {
      "id": "179f45053368",
@@ -5933,7 +6249,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "4 h 04"
+      "semPortalHa": "4 h 08"
      },
      "local": "Reino Unido (cidade não citada)",
      "localComo": "matéria (RSS do veículo): país citado \"england\", cidade não citada",
@@ -5967,7 +6283,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "5 h 20"
+      "semPortalHa": "5 h 24"
      },
      "local": "Berlim, Alemanha",
      "localComo": "matéria (RSS do veículo): parágrafo 1 (berlin)",
@@ -6000,7 +6316,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "6 h 44"
+      "semPortalHa": "6 h 48"
      },
      "local": "EUA (cidade não citada)",
      "localComo": "matéria (RSS do veículo): país citado \"estados unidos\", cidade não citada",
@@ -6032,7 +6348,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "6 h 50"
+      "semPortalHa": "6 h 54"
      },
      "local": "Lisboa, Portugal",
      "localComo": "mesmo fato em noticiasaominuto.com (achado no Bing Notícias): parágrafo 1 (lisboa); descrição da página (lisboa)",
@@ -6063,7 +6379,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "7 h 35"
+      "semPortalHa": "7 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (18 parágrafos, página inicial do veículo), nenhuma cidade citada no texto",
@@ -6096,7 +6412,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "8 h 56"
+      "semPortalHa": "9 h"
      },
      "local": "cidade não identificada",
      "semCidadeMotivo": "erro ao abrir a matéria: HTTP 402",
@@ -6129,7 +6445,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -6160,7 +6476,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (4 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -6191,7 +6507,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -6222,7 +6538,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Nigéria (cidade não citada)",
      "localComo": "matéria (busca WordPress do veículo): país citado \"nigeria\", cidade não citada",
@@ -6254,7 +6570,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "África do Sul (cidade não citada)",
      "localComo": "matéria (busca WordPress do veículo): país citado \"south africa\", cidade não citada",
@@ -6286,7 +6602,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -6317,7 +6633,7 @@
      },
      "emApuracao": true,
      "furo": {
-      "semPortalHa": "15 h 35"
+      "semPortalHa": "15 h 39"
      },
      "local": "Exterior (cidade não citada)",
      "semCidadeMotivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto",
@@ -6385,6 +6701,12 @@
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
    },
    {
+    "titulo": "Mario Bakuna Quartet – The Music of Antônio Carlos Jobim: A Centenary Celebration",
+    "veiculo": "Watford Observer",
+    "dominio": "watfordobserver.co.uk",
+    "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
+   },
+   {
     "titulo": "Beira-Mar Continental terá acesso bloqueado até 2027 para realização de show, confira rota alternativa",
     "veiculo": "NSC Total",
     "dominio": "nsctotal.com.br",
@@ -6401,6 +6723,12 @@
     "veiculo": "G1",
     "dominio": "g1.globo.com",
     "motivo": "link do Google Notícias sem caminho público para o link real (RSS do veículo, WordPress e Bing não acharam)"
+   },
+   {
+    "titulo": "Roberto Medina detalha novidades do The Town 2027 e comenta venda recorde",
+    "veiculo": "Rato de Show",
+    "dominio": "ratodeshow.com.br",
+    "motivo": "página lida, mas sem texto de matéria acessível (sitemap do veículo)"
    },
    {
     "titulo": "HITS INESQUECÍVEIS 🎶 O Roupa Nova anunciou neste sábado, 26, que vai encerrar as atividades depois de 46 anos de carreira. O sexteto deixa um legado de sucessos, de trilhas de novelas à música ligada às vitórias de Ayrton Senna. ⁣ ⁣ 🎵 O ‘Estadão’ r",
@@ -6487,6 +6815,16 @@
     "motivo": "matéria lida (12 parágrafos, página inicial do veículo), nenhuma cidade citada no texto"
    },
    {
+    "titulo": "TV Brasil recupera entrevistas históricas de Cartola e depoimentos de grandes nomes do samba",
+    "veiculo": "O Universo da TV",
+    "motivo": "matéria lida (3 parágrafos, RSS do veículo), nenhuma cidade citada no texto"
+   },
+   {
+    "titulo": "Samba acreano se despede de Everton Lima, o Xéu da Cuíca",
+    "veiculo": "ContilNet Notícias",
+    "motivo": "matéria lida (5 parágrafos, busca WordPress do veículo), nenhuma cidade citada no texto"
+   },
+   {
     "titulo": "'Samba das Mangueiras' encerra 2026 com festa gratuita no Porto Futuro II em Belém",
     "veiculo": "O Liberal",
     "motivo": "matéria lida (18 parágrafos, Bing Notícias (título exato)), nenhuma cidade citada no texto"
@@ -6557,7 +6895,7 @@
     "motivo": "matéria lida (9 parágrafos, link direto), nenhuma cidade citada no texto"
    },
    {
-    "titulo": "Ghana Blames Old Government for Bond Swap",
+    "titulo": "Cairo Tourist Transport Prices to Rise 10%",
     "veiculo": "The Rio Times",
     "motivo": "matéria lida (18 parágrafos, link direto), nenhuma cidade citada no texto"
    },
