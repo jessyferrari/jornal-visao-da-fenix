@@ -30,6 +30,12 @@ jobs:
           NTFY_TOPIC_COMANDO: '${{ secrets.NTFY_TOPIC_COMANDO }}'
           NTFY_ASSINATURA: '${{ secrets.NTFY_ASSINATURA }}'
           FENIX_PAINEL_URL: '${{ secrets.FENIX_PAINEL_URL }}'
+      - name: Sampa Desvendada (SP UNVEILED • O.S, vertente São Paulo; só a capital; evento passado nunca avisa) + canal Fenix Música SP
+        run: timeout 240 node scripts/sp.mjs || echo "Sampa Desvendada falhou nesta rodada; o resto segue normal"
+        env:
+          NTFY_TOPIC_MUSICA: '${{ secrets.NTFY_TOPIC_MUSICA }}'
+          NTFY_TOPIC_COMANDO: '${{ secrets.NTFY_TOPIC_COMANDO }}'
+          NTFY_ASSINATURA: '${{ secrets.NTFY_ASSINATURA }}'
       - name: Séries e Filmes (streaming, 18 fontes públicas, regra das 2 fontes, ⭐ possível exclusivo) + canal Fenix Séries e Filmes
         run: timeout 300 node scripts/series.mjs || echo "Séries e Filmes falhou nesta rodada; o resto segue normal"
         env:
@@ -99,6 +105,7 @@ jobs:
           git add referencias.json referencias-estado.json 2>/dev/null || true
           git add perfis.json perfis-estado.json perfis-traducoes.json 2>/dev/null || true
           git add hoje.json hoje-estado.json hoje.html 2>/dev/null || true
+          git add sp.json sp-estado.json sp.html 2>/dev/null || true
           git add historico-assuntos.json 2>/dev/null || true
           git add -A busca 2>/dev/null || true
           if git diff --cached --quiet; then echo "sem mudança"; exit 0; fi
