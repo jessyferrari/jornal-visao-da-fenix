@@ -23,6 +23,11 @@ export { canon, brIso, agrupar, idNoticia, partes, primeiro, hhmm, topicoSP };
 //       'descoberta' (curadoria e jornalismo de território: o que pouca gente conhece), 'dica' (perfil de rede, só pauta: sempre em apuração)
 // Análise de 28/12 (o porquê de cada uma está em FONTES_ANALISE, que a página Sampa Desvendada mostra): uma fonte que não responder fica
 // registrada como falha na rodada e não derruba as outras.
+// 28/12: Sesc SP, Agência Mural e Guia da Semana recusam (403) o robô do jornal. A recusa é respeitada: o endereço deles não é mais lido daqui.
+// O que eles publicam entra pelo Google Notícias (rota que o jornal já usa para Reuters e AP), que traz manchete, data e link da matéria.
+const gn = (q, dias = 7) => 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:' + dias + 'd') + '&hl=pt-BR&gl=BR&ceid=BR:pt-419';
+// buscas abertas: só entram veículos desta lista (redação própria e correção pública de erros); servem de 2ª fonte e trazem o que os feeds não dão
+export const CONFIAVEIS = /^(folha( de s\.? ?paulo)?|estad[ãa]o|o globo|g1|uol|cnn brasil|terra|r7|exame|metr[óo]poles|band( ?news)?.*|jovem pan|veja( s[ãa]o paulo| sp)?|time out.*|casa vogue|casa e jardim|casa claudia|ag[êe]ncia brasil|di[áa]rio do com[ée]rcio|valor econ[ôo]mico|istoé.*|cbn|rolling stone.*|gq.*|vogue.*|marie claire|elle.*|harper.*|carta ?capital|tv cultura|jornal da usp|gazeta s\.? ?paulo|guia folha|m[ôo]naco.*|sesc s[ãa]o paulo|ag[êe]ncia mural.*|guia da semana|catraca livre)$/i;
 export const FONTES = [
   // notícias de São Paulo com redação própria e checagem (veracidade alta)
   ['G1 SP', 'https://g1.globo.com/rss/g1/sp/sao-paulo/', 'noticia', '', 'G1 São Paulo'],
@@ -33,27 +38,31 @@ export const FONTES = [
   ['Folha', 'https://feeds.folha.uol.com.br/comida/rss091.xml', 'noticia', '', 'Folha Comida'],
   ['Estadão', 'https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/paladar/?outputType=xml', 'noticia', '', 'Estadão Paladar'],
   // fontes oficiais e de quem organiza (data, horário, local e gratuidade de primeira mão)
-  ['Sesc SP', 'https://www.sescsp.org.br/feed/', 'oficial', '', 'Sesc São Paulo'],
+  ['Sesc SP', gn('site:sescsp.org.br'), 'oficial', '', 'Sesc São Paulo', { gn: true }],
   ['Agência SP', 'https://www.agenciasp.sp.gov.br/feed/', 'oficial', '', 'Agência SP (Governo do Estado)'],
   // descoberta: território, periferias e o que não é tão divulgado
-  ['Agência Mural', 'https://agenciamural.org.br/feed/', 'descoberta', '', 'Agência Mural (periferias)'],
+  ['Agência Mural', gn('site:agenciamural.org.br'), 'descoberta', '', 'Agência Mural (periferias)', { gn: true }],
   ['Periferia em Movimento', 'https://periferiaemmovimento.com.br/feed/', 'descoberta', '', 'Periferia em Movimento'],
   ['Nós, Mulheres da Periferia', 'https://nosmulheresdaperiferia.com.br/feed/', 'descoberta', '', 'Nós, Mulheres da Periferia'],
   ['Desenrola e Não Me Enrola', 'https://desenrolaenaomenrola.com.br/feed/', 'descoberta', '', 'Desenrola e Não Me Enrola'],
   ['São Paulo Secreto', 'https://saopaulosecreto.com/feed/', 'descoberta', '', 'São Paulo Secreto'],
   ['Catraca Livre', 'https://catracalivre.com.br/feed/', 'descoberta', '', 'Catraca Livre (só o que é da capital)'],
-  ['Guia da Semana', 'https://www.guiadasemana.com.br/rss', 'descoberta', '', 'Guia da Semana'],
+  ['Guia da Semana', gn('site:guiadasemana.com.br'), 'descoberta', '', 'Guia da Semana', { gn: true }],
   ['Gazeta SP', 'https://www.gazetasp.com.br/feed/', 'descoberta', '', 'Gazeta SP'],
-  // dica de perfil (só pauta; a confirmação é do agente, em fonte oficial, antes de virar peça)
-  ['Recomenda aí', 'https://rsshub.app/tiktok/user/@_arielkiq', 'dica', '', 'Recomenda aí no TikTok (@_arielkiq, rota pública RSSHub)'],
-  ['Recomenda aí', 'https://rsshub.rssforever.com/tiktok/user/@_arielkiq', 'dica', '', 'Recomenda aí no TikTok (@_arielkiq, rota pública 2)'],
+  // buscas abertas por assunto (2ª fonte e o que não está nos feeds), só dos veículos confiáveis
+  ['', gn('"São Paulo" (exposição OR museu OR mostra OR "centro cultural") gratuita', 3), 'noticia', '', 'Busca: exposições e museus', { gn: true, aberta: true }],
+  ['', gn('"em São Paulo" (restaurante OR bar OR café OR padaria) (novo OR inaugura OR abre)', 3), 'noticia', '', 'Busca: gastronomia', { gn: true, aberta: true }],
+  ['', gn('"em São Paulo" (show OR festival OR feira OR teatro) (programação OR ingressos OR grátis)', 3), 'noticia', '', 'Busca: eventos', { gn: true, aberta: true }],
+  ['', gn('("zona leste" OR "zona norte" OR "zona sul" OR "zona oeste") "São Paulo" (parque OR cultura OR passeio OR feira)', 3), 'noticia', '', 'Busca: as quatro zonas', { gn: true, aberta: true }],
+  // dica de perfil (Recomenda aí): quem lê é o agente no notebook (fenix-os/fontes-sp.json); o TikTok e o Instagram não abrem para o servidor do jornal
 ];
-export const VEICULOS = [...new Set(FONTES.map((f) => f[0]))];
+export const VEICULOS = [...new Set(FONTES.map((f) => f[0]).filter(Boolean))];
 export const FONTES_ANALISE = [
   { grupo: 'Notícias com checagem', fontes: 'G1 SP, Folha (Cotidiano e Comida), Estadão (São Paulo e Paladar), Veja São Paulo, Agência Brasil', porque: 'redações profissionais com correção pública de erros; confirmam o fato e a data' },
   { grupo: 'Oficiais e organizadores', fontes: 'Sesc São Paulo, Agência SP', porque: 'publicam a própria programação: data, horário, local e se é gratuito vêm de primeira mão' },
   { grupo: 'Descoberta e território', fontes: 'Agência Mural, Periferia em Movimento, Nós, Mulheres da Periferia, Desenrola e Não Me Enrola, São Paulo Secreto, Catraca Livre, Guia da Semana, Gazeta SP', porque: 'trazem lugares, iniciativas, histórias e programação das cinco zonas que os grandes veículos quase não cobrem' },
-  { grupo: 'Dica de perfil', fontes: 'Recomenda aí (TikTok)', porque: 'pauta de lugares pouco divulgados; nunca vira peça sem a confirmação do agente em fonte oficial' },
+  { grupo: 'Buscas abertas', fontes: 'exposições e museus, gastronomia, eventos e as quatro zonas', porque: 'servem de segunda fonte e trazem o que os feeds não dão; só entram veículos com redação própria' },
+  { grupo: 'Dica de perfil', fontes: 'Recomenda aí (lido pelo agente)', porque: 'pauta de lugares pouco divulgados; nunca vira peça sem a confirmação do agente em fonte oficial' },
 ];
 
 const sem = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -68,10 +77,10 @@ const BAIRROS_FORTES = ['vila madalena', 'ibirapuera', 'pinheiros', 'moema', 'hi
   'belenzinho', 'butanta', 'rio pequeno', 'jaguare', 'vila leopoldina', 'pompeia', 'perdizes', 'barra funda', 'agua branca', 'vila sonia', 'morumbi', 'brooklin', 'campo belo',
   'centro cultural sao paulo', 'ccsp', 'theatro municipal', 'pinacoteca', 'masp', 'museu do ipiranga', 'museu da lingua portuguesa', 'japan house', 'instituto moreira salles', 'farol santander',
   'sesc pompeia', 'sesc paulista', 'sesc pinheiros', 'sesc 24 de maio', 'sesc vila mariana', 'sesc belenzinho', 'sesc consolacao', 'sesc ipiranga', 'sesc itaquera', 'sesc interlagos',
-  'sesc santo amaro', 'sesc campo limpo', 'sesc guarulhos', 'sesc santana', 'sesc bom retiro', 'sesc carmo', 'sesc florencio de abreu', 'sesc pinheiros', 'parque villa-lobos',
+  'sesc santo amaro', 'sesc campo limpo', 'sesc parque dom pedro', 'parque dom pedro', 'sesc santana', 'sesc bom retiro', 'sesc carmo', 'sesc florencio de abreu', 'sesc pinheiros', 'parque villa-lobos',
   'parque da independencia', 'parque do carmo', 'casa das caldeiras', 'galeria do rock', 'beco do batman', 'liberdade (sp)'];
 const RX_FORTE = new RegExp('\\b(' + BAIRROS_FORTES.map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b');
-const RX_CAPITAL = /\b(capital paulista|cidade de sao paulo|paulistan[oa]s?|sampa|zona (sul|norte|leste|oeste) (de |da capital|paulistana|de sao paulo|de sp)|centro (de sp|de sao paulo|da capital|historico de sao paulo)|prefeitura de sao paulo|na capital|em sp|de sp)\b/;
+const RX_CAPITAL = /\b((na|da|a) paulista|capital paulista|cidade de sao paulo|paulistan[oa]s?|sampa|zona (sul|norte|leste|oeste) (de |da capital|paulistana|de sao paulo|de sp)|centro (de sp|de sao paulo|da capital|historico de sao paulo)|prefeitura de sao paulo|na capital|em sp|de sp)\b/;
 const RX_SAO_PAULO = /\bsao paulo\b/;
 // "São Paulo" como clube, estado ou cidade-nome de time não conta como a cidade
 const RX_SP_NAO_CIDADE = /\b(sao paulo fc|tricolor paulista|estado de sao paulo|interior de sao paulo|litoral de sao paulo|governo de sao paulo|grande sao paulo)\b/;
@@ -89,19 +98,25 @@ function outrasCidades() {
   return OUTRAS;
 }
 /** o item é da cidade de São Paulo (capital), e não de outra cidade? */
+// revista e guia da própria cidade: o que publicam é da capital, salvo quando o título diz outra cidade ou o litoral
+const DA_CIDADE = new Set(['Veja SP', 'São Paulo Secreto']);
 export function ehDaCapital(i) {
   const t = sem(i.title), x = sem([i.title, i.sum, i.cats].filter(Boolean).join(' '));
+  if (DA_CIDADE.has(i.src) && !outrasCidades().test(t) && !/\b(litoral|interior|praia)\b/.test(t)) return true;
+  if (/\bsp\b/.test(t) && !outrasCidades().test(t) && !RX_SP_NAO_CIDADE.test(t)) return true;   // "SP" na manchete é a cidade
+  if (i.src === 'Agência SP' && !(RX_FORTE.test(t) || RX_CAPITAL.test(t) || (RX_SAO_PAULO.test(t) && !RX_SP_NAO_CIDADE.test(t)))) return false;   // governo do estado: só o que é da capital
   const outraNoTitulo = outrasCidades().test(t);
   if (RX_FORTE.test(t) || RX_CAPITAL.test(t)) return !outraNoTitulo || RX_FORTE.test(t);
   if (outraNoTitulo) return false;
   if (RX_SAO_PAULO.test(t) && !RX_SP_NAO_CIDADE.test(t)) return !outrasCidades().test(x) || RX_FORTE.test(x) || RX_CAPITAL.test(x);
-  // título sem lugar: vale o resumo, com marcador forte ou da capital, e nenhuma outra cidade
-  return (RX_FORTE.test(x) || RX_CAPITAL.test(x) || (RX_SAO_PAULO.test(x) && !RX_SP_NAO_CIDADE.test(x))) && !outrasCidades().test(x);
+  // título sem lugar: só com um lugar de verdade da capital no texto (bairro, rua, centro cultural) e nenhuma outra cidade
+  if (i.tipo === 'dica') return !outrasCidades().test(x);
+  return RX_FORTE.test(x) && !outrasCidades().test(x);
 }
 
 // ---- é programa para viver a cidade (a vertente), e não notícia dura?
-const RX_PROGRAMA = /\b(o que fazer|onde (ir|comer|beber)|roteiros?|passeios?|lugar(es)?|role|restaurantes?|bares?|bar\b|cafes?|cafeterias?|padarias?|confeitarias?|doceri|sorveteri|pizzari|hamburgueri|botecos?|gastronomi|comida|culinaria|chef|cardapio|feiras?|mercados?|mirantes?|rooftops?|parques?|trilhas?|cachoeiras?|exposic|mostras?|museus?|galerias?|centros? culturais?|casas? de cultura|bibliotecas?|livrari|sebos?|teatros?|espetaculos?|pecas?|shows?|concertos?|apresentac|festivais?|festas?|baladas?|djs?|roda de samba|samba|forro|jazz|cinema|sessao|sessoes|filmes? ao ar livre|oficinas?|cursos? (gratuitos?|livres?)|aulas? abertas?|inscric(ao|oes) (abertas?|gratuitas?)|vagas? (abertas?|gratuitas?)|oportunidades?|programac|agenda|atrac|eventos?|inaugur|abre|abriu|reabre|novidades?|novos? endereco|endereco novo|gratis|gratuit|de graca|entrada (franca|livre)|visitas? guiadas?|tour|arte de rua|grafite|graffiti|murais?|patinac|decorac(ao|oes) de natal|natal|reveillon|carnaval|bloco|virada|aniversario de sao paulo|curiosidades?|historias?|segredos?|escondid|pouco conhecid|desconhecid|iniciativas?|coletivos?|projetos? (social|sociais|cultural|culturais)|empreendedor|confraria)/;
-const RX_FORA = /\b(policia|policial|pm\b|gcm\b|crime|assalt|roubo|furto|homicid|morte|morre|morto|presos?|prisao|tiroteio|baleado|esfaque|trafico|pcc|governador|tarcisio|prefeito|nunes|camara municipal|vereador|deputad|alesp|eleic|stf|tribunal|justica|processo|investigac|transito|congestionamento|engarrafamento|acidente|batida|atropel|chuva|temporal|alagament|enchente|frio intenso|onda de calor|defesa civil|apagao|falta de luz|enel|sabesp|greve|metro (para|fecha)|futebol|corinthians|palmeiras|santos fc|sao paulo fc|brasileirao|paulistao|libertadores|campeonato|clasico|dengue|surto|hospital|ubs|sus\b|vacina)/;
+const RX_PROGRAMA = /\b(o que fazer|onde (ir|comer|beber)|roteiros?|passeios?|lugar(es)?|role|restaurantes?|bares?|bar\b|cafes?|cafeterias?|padarias?|confeitarias?|doceri|sorveteri|pizzari|hamburgueri|botecos?|gastronomi|comida|culinaria|chef|cardapio|feiras?|mercados?|mirantes?|rooftops?|parques?|trilhas?|cachoeiras?|exposic|mostras?|museus?|galerias?|centros? culturais?|casas? de cultura|bibliotecas?|livrari|sebos?|teatros?|espetaculos?|pecas?|shows?|concertos?|apresentac|festivais?|festas?|baladas?|djs?|roda de samba|samba|forro|jazz|cinema|sessao|sessoes|filmes? ao ar livre|oficinas?|cursos? (gratuitos?|livres?)|aulas? abertas?|inscric(ao|oes) (abertas?|gratuitas?)|vagas? (abertas?|gratuitas?)|oportunidades?|programac|agenda|atrac|eventos?|inaugur|abre|abriu|reabre|novidades?|novos? endereco|endereco novo|gratis|gratuit|de graca|entrada (franca|livre)|visitas? guiadas?|tour|arte de rua|grafite|graffiti|murais?|patinac|decorac(ao|oes) de natal|natal (iluminado|luz)|feira de natal|vila de natal|reveillon|ano-?novo|virada do ano|o que (funciona|abre)|abert[ao]s? (para|aos?) pedestres|ruas abertas|carnaval|bloco|virada|aniversario de sao paulo|curiosidades?|historias?|segredos?|escondid|pouco conhecid|desconhecid|iniciativas?|coletivos?|projetos? (social|sociais|cultural|culturais)|empreendedor|confraria)/;
+const RX_FORA = /\b(credito|financiament|emprestimo|produtor(es|as)? rura|agronegocio|nova york|londres|paris|lisboa|toquio|buenos aires|miami|orlando|madri|roma|berlim|dubai|no exterior|incendio|fogo atinge|explos|desab|soterr|custou|orcamento|licitac|superfatur|denuncia|irregular|ministerio publico|tcm|tce|voos?|aereo|aeroporto|litoral|praia|interior paulista|interior de sp|pousada|resort|unhas?|esmalte|maquiagem|skincare|horoscopo|signos?|receita de|dieta|emagrec|policia|policial|pm\b|gcm\b|crime|assalt|roubo|furto|homicid|morte|morre|morto|presos?|prisao|tiroteio|baleado|esfaque|trafico|pcc|governador|tarcisio|prefeito|nunes|camara municipal|vereador|deputad|alesp|eleic|stf|tribunal|justica|processo|investigac|transito|congestionamento|engarrafamento|acidente|batida|atropel|chuva|temporal|alagament|enchente|frio intenso|onda de calor|defesa civil|apagao|falta de luz|enel|sabesp|greve|metro (para|fecha)|futebol|corinthians|palmeiras|santos fc|sao paulo fc|brasileirao|paulistao|libertadores|campeonato|clasico|dengue|surto|hospital|ubs|sus\b|vacina)/;
 /** programa para viver a cidade (atração, evento, local, cultura, gastronomia, gratuito, oportunidade, história pouco conhecida)? */
 export function ehVertente(i) {
   const t = sem(i.title), x = sem([i.title, i.sum, i.cats].filter(Boolean).join(' '));
@@ -136,25 +151,25 @@ export function datasDoTexto(texto, pub) {
     if (d < p.getUTCDate() - 3) { me++; if (me > 12) { me = 1; a++; } }
     out.push(meioDia(a, me, d));
   }
-  if (/\b(hoje|nesta noite|esta noite)\b/.test(x)) out.push(meioDia(...diaBR(pub).split('-').map(Number)));
-  if (/\bamanha\b/.test(x)) out.push(meioDia(...diaBR(pub + 86400e3).split('-').map(Number)));
+  // "hoje" e "amanhã" soltos não viram data: na história de um lugar ("hoje, a recriação...") não é o dia do evento (28/12, Café Girondino)
   return [...new Set(out)].sort((a, b) => a - b);
 }
 /** situação do evento: { evento, datas, fim, passou, emDias } (emDias: dias até a próxima data de hoje em diante; 0 = hoje) */
 export function situacaoEvento(i, agora) {
-  const texto = [i.title, i.sum].filter(Boolean).join(' '), evento = RX_EVENTO.test(sem(texto));
+  const texto = [i.title, i.sum].filter(Boolean).join('\n'), evento = RX_EVENTO.test(sem(texto));
   const datas = datasDoTexto(texto, i.ts || agora);
   if (!datas.length) return { evento, datas, fim: null, prox: null, passou: false, emDias: null };
   const hoje = Date.parse(diaBR(agora) + 'T00:00:00-03:00'), fim = datas[datas.length - 1];
   const prox = datas.find((d) => d >= hoje) ?? null;
-  return { evento, datas, fim, prox, passou: evento && fim < hoje, emDias: prox != null ? Math.round((prox - (hoje + 12 * 3600e3)) / 86400e3) : null };
+  const ate = /\bate (o dia |dia )?\d{1,2}(\/|\s+de\s)/.test(sem(texto));   // "até 14/02", "até 20 de janeiro": em cartaz até essa data
+  return { evento, datas, fim, prox, ate, passou: evento && fim < hoje, emDias: prox != null ? Math.round((prox - (hoje + 12 * 3600e3)) / 86400e3) : null };
 }
 export const ehGratuito = (i) => /\b(gratis|gratuit[oa]s?|de graca|entrada (franca|livre|gratuita)|sem custo|sem cobranca)\b/.test(sem([i.title, i.sum].join(' ')));
 const ZONAS = [['Zona Sul', /\b(zona sul|santo amaro|capao redondo|grajau|jardim angela|campo limpo|parelheiros|interlagos|jabaquara|cidade ademar|paraisopolis|vila mariana|moema|ipiranga|sacoma|brooklin|campo belo|morumbi)\b/],
   ['Zona Norte', /\b(zona norte|santana|tucuruvi|brasilandia|freguesia do o|pirituba|perus|jaragua|casa verde|jacana|vila maria|vila guilherme)\b/],
   ['Zona Leste', /\b(zona leste|itaquera|sao mateus|cidade tiradentes|guaianases|sapopemba|ermelino matarazzo|sao miguel paulista|itaim paulista|vila formosa|aricanduva|vila prudente|tatuape|mooca|belenzinho|penha)\b/],
   ['Zona Oeste', /\b(zona oeste|pinheiros|vila madalena|butanta|rio pequeno|jaguare|vila leopoldina|pompeia|perdizes|barra funda|agua branca|lapa|vila sonia|jardins)\b/],
-  ['Centro', /\b(centro (de sp|de sao paulo|da capital|historico)|regiao central|se\b|republica|bom retiro|bras|cambuci|liberdade|bela vista|bixiga|consolacao|santa cecilia|luz|anhangabau|avenida paulista|minhocao)\b/]];
+  ['Centro', /\b(centro (de sp|de sao paulo|da capital|historico)|regiao central|se\b|republica|bom retiro|bras|cambuci|liberdade|bela vista|bixiga|consolacao|santa cecilia|luz|anhangabau|avenida paulista|minhocao|farol santander|theatro municipal|mosteiro de sao bento|praca da se|centro cultural banco do brasil|ccbb)\b/]];
 export const zonaDe = (i) => { const x = sem([i.title, i.sum].join(' ')); const z = ZONAS.find(([, r]) => r.test(x)); return z ? z[0] : ''; };
 
 const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -165,7 +180,7 @@ export function quando(s) {
   if (s.emDias === 0) return 'Hoje';
   if (s.emDias === 1) return 'Amanhã';
   const prox = s.prox ?? s.fim;
-  if (s.datas[0] < prox) return 'Até ' + dataCurta(s.fim);   // já começou e segue em cartaz
+  if (s.datas[0] < prox || (s.ate && s.datas.length === 1)) return 'Até ' + dataCurta(s.fim);   // já começou e segue em cartaz
   return s.datas.length > 1 && s.fim > prox ? 'De ' + dataCurta(prox) + ' até ' + dataCurta(s.fim) : dataCurta(prox);
 }
 
@@ -225,6 +240,11 @@ export const linha = (i, s) => '• ' + i.title + ' (' + [i.src, quando(s), ehGr
 
 // ---- leitura: o feed e a foto real de cada matéria (media:content, enclosure de imagem ou a 1ª imagem do texto)
 export function lerFonte(xml, f) {
+  const o = f[5] || {};
+  if (o.gn) return lerFeed(xml, f).map((i) => {   // Google Notícias: "manchete - Veículo"; o resumo dele só repete a manchete
+    const m = i.title.match(/^(.*\S)\s+-\s+([^-]{2,60})$/), src = o.aberta ? (m ? m[2].trim() : '') : f[0];
+    return { ...i, title: (m ? m[1] : i.title).replace(/\s+-\s+Sesc São Paulo$/i, ''), src, sum: '', cats: '', viaGoogle: true };
+  }).filter((i) => i.src && (!o.aberta || CONFIAVEIS.test(i.src)) && i.title.length > 12);
   const its = lerFeed(xml, f), fotos = new Map();
   for (const b of (String(xml).match(/<(item|entry)[\s>][\s\S]*?<\/(item|entry)>/gi) || []).slice(0, 80)) {
     const lk = (b.match(/<link>(?:<!\[CDATA\[)?\s*(https?:[^<\]\s]+)/i) || b.match(/<link[^>]*href=["']([^"']+)/i) || [])[1]; if (!lk) continue;

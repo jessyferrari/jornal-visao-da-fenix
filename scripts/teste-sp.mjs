@@ -36,6 +36,8 @@ t('datas do evento: o que já passou nunca entra', () => {
   const temporada = it('Mostra de cinema ao ar livre no Ibirapuera vai de 26 de dezembro a 4 de janeiro');
   const s2 = S.situacaoEvento(temporada, AG); assert.equal(s2.passou, false); assert.match(S.quando(s2), /^Até segunda, 4 de janeiro$/);
   const lugar = it('Padaria escondida no Bom Retiro faz o melhor pão de queijo'); assert.equal(S.situacaoEvento(lugar, AG).passou, false);
+  const cartaz = it('Quebra-Nozes vira exposição no Farol Santander até 14/02'); assert.equal(S.quando(S.situacaoEvento(cartaz, AG)), 'Até domingo, 14 de fevereiro'); assert.equal(S.zonaDe(cartaz), 'Centro');
+  const girondino = it('Em 1875, o Café Girondino abriu na Praça da Sé; hoje, a recriação tem nhoque da sorte todo dia 29'); assert.equal(S.quando(S.situacaoEvento(girondino, AG)), '');
 });
 t('gratuito, zona e nota: próximos dias e gratuito na frente', () => {
   const a = it('Show gratuito de samba no Sesc Itaquera neste domingo (3)'), b = it('Restaurante novo nos Jardins');
@@ -62,7 +64,7 @@ t('rodada completa com fontes locais: só capital, só vertente, sem evento pass
     ['Exposição de fotografia no Sesc Pinheiros vai até 20 de dezembro', 'Mostra gratuita.', 'https://agenciamural.org.br/expo-dez/', Date.parse('2026-12-23T10:00:00-03:00')]]));
   fs.writeFileSync(path.join(d, 'g1.xml'), rss([['Show gratuito de samba no Sesc Itaquera reúne bambas neste domingo', 'Programação gratuita na zona leste.', 'https://g1.globo.com/sp/samba-itaquera.ghtml', PUB + 3600e3],
     ['Polícia prende suspeito de assalto em Pinheiros', 'Caso na zona oeste.', 'https://g1.globo.com/sp/assalto.ghtml', PUB]]));
-  const env = { ...process.env, SP_FONTES_LOCAIS: JSON.stringify({ 'Agência Mural (periferias)': path.join(d, 'mural.xml'), 'G1 São Paulo': path.join(d, 'g1.xml') }) };
+  const env = { ...process.env, SP_FONTES_LOCAIS: JSON.stringify({ 'Periferia em Movimento': path.join(d, 'mural.xml'), 'G1 São Paulo': path.join(d, 'g1.xml') }) };
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'sp-cwd-')); fs.cpSync(path.dirname(new URL(import.meta.url).pathname), path.join(cwd, 'scripts'), { recursive: true });
   const r = spawnSync(process.execPath, ['scripts/sp.mjs', '--agora', '2026-12-28T10:00-03:00', '--sem-envio'], { cwd, env, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
@@ -70,5 +72,19 @@ t('rodada completa com fontes locais: só capital, só vertente, sem evento pass
   assert.equal(j.etiqueta, 'SP UNVEILED  •  O.S'); assert.equal(j.todos.length, 1, JSON.stringify(j.todos.map((x) => x.titulo)));
   const v = j.todos[0]; assert.match(v.titulo, /Sesc Itaquera/); assert.equal(v.fontes, 2); assert.equal(v.gratuito, true); assert.equal(v.zona, 'Zona Leste'); assert.equal(v.imagem, 'https://cdn.agenciamural.org.br/samba.jpg');
   assert.ok(j.proximos.length === 1 && j.fontes.some((f) => f.ok));
+});
+t('Google Notícias: tira o nome do veículo da manchete; busca aberta só com veículo confiável; recusa de site é respeitada', () => {
+  const x = (ti) => '<item><title>' + ti + '</title><link>https://news.google.com/rss/articles/AB' + ti.length + '?oc=5</link><pubDate>' + new Date(PUB).toUTCString() + '</pubDate><description>x</description></item>';
+  const xml = '<rss><channel>' + x('Obras de Ilo Krugli abrem a temporada do teatro infantil no Consolação - Sesc São Paulo') + '</channel></rss>';
+  const [a] = S.lerFonte(xml, S.FONTES.find((f) => f[0] === 'Sesc SP')); assert.equal(a.title, 'Obras de Ilo Krugli abrem a temporada do teatro infantil no Consolação'); assert.equal(a.src, 'Sesc SP'); assert.ok(S.ehDaCapital(a) && S.ehVertente(a));
+  const ab = S.FONTES.find((f) => f[5] && f[5].aberta), l = S.lerFonte('<rss><channel>' + x('Mostra gratuita abre na Pinacoteca - CNN Brasil') + x('Mostra gratuita abre no Masp hoje - Blog do Zé') + '</channel></rss>', ab);
+  assert.deepEqual(l.map((i) => i.src), ['CNN Brasil']);
+  assert.ok(!S.FONTES.some((f) => /sescsp\.org\.br\/feed|agenciamural\.org\.br\/feed|guiadasemana\.com\.br\/rss|rsshub|proxitok/.test(f[1])));
+  assert.ok(!S.ehDaCapital(it('Teatro infantil no Sesc Guarulhos tem entrada gratuita')));
+});
+t('casos da 1ª rodada real', () => {
+  const V = (ti, src = 'Veja SP', tipo = 'noticia', sum = '') => { const i = it(ti, sum, { src, tipo }); return S.ehDaCapital(i) && S.ehVertente(i); };
+  for (const x of ['Réveillon na Paulista terá Joelma, Jão, Alcione e fogos silenciosos', 'Veja o que funciona no Natal e no Ano-Novo de 2026 na capital paulista', 'Os melhores bares inaugurados em 2026 em São Paulo']) assert.ok(V(x), x);
+  for (const [x, f] of [['Incêndio atinge comércio de alimentos no Tucuruvi, Zona Norte de SP', 'G1 SP'], ['Exposição da Prefeitura de SP com manequins que custou R$ 588 mil usou orçamentos de empresas', 'Folha'], ['Crédito para produtoras rurais soma R$ 52 milhões em SP', 'Agência SP'], ['Angra dos Reis ficou mais perto de SP: Azul tem voos a partir do Campo de Marte', 'Catraca Livre'], ['Com estes 8 truques, seu esmalte dura até 10 dias após o Natal', 'Gazeta SP']]) assert.ok(!V(x, f), x);
 });
 console.log('TODOS PASSARAM (' + ok + ')');

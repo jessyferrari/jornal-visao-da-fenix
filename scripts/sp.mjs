@@ -1,6 +1,6 @@
 // 📍 Sampa Desvendada (SP UNVEILED  •  O.S) do Jornal Visão da Fênix (28/12, pedido da Jessyca): todos os dias, sozinho, o que vale viver na
 // cidade de São Paulo (atrações, eventos, locais, cultura, gastronomia, passeios, gratuitos, oportunidades e o que pouca gente conhece), das
-// cinco zonas, de veículos com checagem, fontes oficiais, jornalismo de território e dicas de perfil (Recomenda aí). Só da capital; evento
+// cinco zonas, de veículos com checagem, fontes oficiais, jornalismo de território e buscas abertas em veículos confiáveis. Só da capital; evento
 // que já passou nunca vira aviso; próximos dias e gratuito na frente; 2 veículos = "Sim, publicar", 1 fonte = "Apurar no agente" (a Mesa recebe
 // pelo mesmo caminho de sempre). Gera sp.json (página sp.html e Mesa) e avisa no canal Fenix Música SP, que ela já assina (sem passo extra).
 // As outras seções e os avisos que já existem não mudam. Zero IA, zero login, zero API paga.
@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
+import { ehGoogleNews, resolverGoogleNews } from './google-link.mjs';
 import * as S from './sp-regras.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -35,7 +36,15 @@ const unicos = [...new Map(recentes.map((i) => [i.key, i])).values()];
 const daCapital = unicos.filter(S.ehDaCapital), daVertente = daCapital.filter(S.ehVertente);
 const SIT = new Map(daVertente.map((i) => [i, S.situacaoEvento(i, AGORA)]));
 const passados = daVertente.filter((i) => SIT.get(i).passou);
-const validos = daVertente.filter((i) => !SIT.get(i).passou);
+let validos = daVertente.filter((i) => !SIT.get(i).passou);
+// link do Google Notícias vira o link real da matéria (guardado no estado); sem o link real, o item espera a próxima rodada
+const ESTF = 'sp-estado.json', seed = !fs.existsSync(ESTF); const E = lerJ(ESTF, {}); E.vistos = E.vistos || {}; E.gn = E.gn || {};
+{ const pend = validos.filter((i) => ehGoogleNews(i.link) && !E.gn[i.key]).sort((a, b) => b.ts - a.ts).slice(0, 24); let okL = 0;
+  if (!FONTES_URL) for (let x = 0; x < pend.length; x += 4) await Promise.all(pend.slice(x, x + 4).map(async (i) => { const u = await resolverGoogleNews(i.link); if (u) { E.gn[i.key] = u; okL++; } }));
+  validos = validos.map((i) => (ehGoogleNews(i.link) ? (E.gn[i.key] ? { ...i, link: E.gn[i.key], key: S.canon(E.gn[i.key]) } : null) : i)).filter(Boolean);
+  validos = [...new Map(validos.sort((a, b) => (b.viaGoogle ? 1 : 0) - (a.viaGoogle ? 1 : 0)).map((i) => [i.key, i])).values()];   // a mesma matéria no feed e na busca: fica a do feed (tem resumo e foto)
+  const l = Object.entries(E.gn); if (l.length > 1500) E.gn = Object.fromEntries(l.slice(-1500));
+  console.log('SP: links do Google Notícias resolvidos', okL, 'de', pend.length); }
 const grupos = S.agrupar(validos).map((g) => { const s = S.situacaoEvento(g, AGORA); return { g, s, nota: S.nota(g, s, AGORA) }; })
   .filter((x) => !x.s.passou).sort((a, b) => b.nota - a.nota || b.g.ts - a.g.ts);
 console.log('SP: fontes ok', STATUS.filter((s) => s.ok).length, 'de', S.FONTES.length, '| lidos 7 dias', recentes.length, '| da capital', daCapital.length, '| da vertente', daVertente.length,
@@ -52,7 +61,6 @@ const J = { atualizado: S.brIso(AGORA), etiqueta: S.ETIQUETA, serie: S.SERIE, fo
 fs.writeFileSync('sp.json', JSON.stringify(J));
 
 // ----- 3) avisos no canal Fenix Música SP (ela já assina): sem perder aviso (o que não sai volta na próxima rodada)
-const ESTF = 'sp-estado.json', seed = !fs.existsSync(ESTF); const E = lerJ(ESTF, {}); E.vistos = E.vistos || {};
 const MUS = process.env.NTFY_TOPIC_MUSICA || '', CANAL = S.canal(MUS);
 const CMD = process.env.NTFY_TOPIC_COMANDO || '', ASS = process.env.NTFY_ASSINATURA || '';
 const SRV = (process.env.NTFY_SERVIDOR || 'https://ntfy.sh').replace(/\/$/, '');
