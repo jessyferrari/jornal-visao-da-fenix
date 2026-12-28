@@ -108,6 +108,9 @@ const post = async (m) => {
 };
 const hoje = S.brIso(AGORA).slice(0, 10), minBR = +S.brIso(AGORA).slice(11, 13) * 60 + +S.brIso(AGORA).slice(14, 16);
 const D = E.envios && E.envios.dia === hoje ? E.envios : (E.envios = { dia: hoje, n: 0, resumos: {} });
+// 28/12, uma vez só: os avisos de hoje saíram sem o nível. As 3 mais relevantes e pouco conhecidas chegam de novo, já no formato novo
+if (E.formatoNivel !== 1 && grupos.some((x) => x.g.nivel)) { E.formatoNivel = 1; const l = grupos.filter((x) => x.g.nivel && x.g.nivel.k !== 'conhecido' && AGORA - x.g.ts < 72 * 3600e3 && S.relDe(x.g, x.s, AGORA).nota >= 65).sort((a, b) => S.relDe(b.g, b.s, AGORA).nota - S.relDe(a.g, a.s, AGORA).nota).slice(0, 3);
+  for (const x of l) for (const k of chaves(x.g)) delete E.vistos[k]; D.n = Math.min(D.n, S.LIM.dia - l.length); }
 const dia = minBR >= 7 * 60 && minBR < 22 * 60;   // de dia: 7h às 22h (bateria); de noite espera o resumo da manhã
 // 3a) na hora: as melhores (próximos dias e gratuito na frente), até 2 por rodada e 8 por dia
 let nRodada = 0;
