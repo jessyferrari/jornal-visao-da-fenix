@@ -19,6 +19,7 @@ export async function listaParaMesa({ titulo, itens, CMD, SRV = 'https://ntfy.sh
   try {
     for (const message of p.msgs) { const r = await fetchFn(SRV.replace(/\/$/, '') + '/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: CMD + '-mesa', title: 'lista da mesa', message, priority: 1 }), signal: AbortSignal.timeout(15000) }); if (!r.ok) return null; if (pausaMs) await new Promise((z) => setTimeout(z, Math.min(pausaMs, 400))); }
   } catch { return null; }
+  console.log('lista na Mesa:', p.chave, '|', p.n, 'assuntos |', titulo);
   const url = linkLista(CMD, p.chave); return { chave: p.chave, n: p.n, click: url, botao: { action: 'view', label: '📋 Escolher entre os ' + p.n, url, clear: false } };
 }
 /** aplica no aviso: 1º botão = lista; o toque também abre a lista; os outros botões que couberem continuam (máx. 3) */
