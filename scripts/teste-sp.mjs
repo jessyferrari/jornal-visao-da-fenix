@@ -58,6 +58,10 @@ t('2ª fonte: mesmo assunto em casas diferentes confirma; a mesma casa e assunto
   const e = it('Veja restaurantes e lanchonetes de SP que ficam abertos entre o Natal e o Ano-Novo', '', { src: 'Folha', link: 'https://redir.folha.com.br/e' }), f = it(e.title, '', { src: 'Guia Folha', link: 'https://guia.folha.uol.com.br/f' });
   const h = S.agrupar([e, f]); assert.equal(h.length, 1); assert.equal(h[0].n, 1);
 });
+t('aviso na hora: confirmada tem vaga própria; matéria solta de 1 fonte vai para o resumo', () => {
+  const c = { ...it('Réveillon na Paulista', '', { tipo: 'noticia' }), n: 2 }, solta = it('Cinco bares novos em São Paulo', '', { tipo: 'noticia' }), gr = it('Show gratuito no Ibirapuera', '', { tipo: 'noticia' });
+  const s = (x) => S.situacaoEvento(x, AG); assert.ok(S.naHora(c, s(c), 8)); assert.ok(!S.naHora(c, s(c), 11)); assert.ok(!S.naHora(solta, s(solta), 0)); assert.ok(S.naHora(gr, s(gr), 0)); assert.ok(!S.naHora(gr, s(gr), 8));
+});
 t('gratuito, zona e nota: próximos dias e gratuito na frente', () => {
   const a = it('Show gratuito de samba no Sesc Itaquera neste domingo (3)'), b = it('Restaurante novo nos Jardins');
   assert.ok(S.ehGratuito(a)); assert.equal(S.zonaDe(a), 'Zona Leste'); assert.equal(S.zonaDe(b), 'Zona Oeste');

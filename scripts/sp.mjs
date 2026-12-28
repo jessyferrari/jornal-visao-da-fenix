@@ -93,8 +93,8 @@ const dia = minBR >= 7 * 60 && minBR < 22 * 60;   // de dia: 7h às 22h (bateria
 // 3a) na hora: as melhores (próximos dias e gratuito na frente), até 2 por rodada e 8 por dia
 let nRodada = 0;
 for (const x of grupos) {
-  if (!dia || nRodada >= S.LIM.porRodada || D.n >= S.LIM.dia) break;
-  if (visto(x.g) || AGORA - x.g.ts > 72 * 3600e3) continue;
+  if (!dia || nRodada >= S.LIM.porRodada) break;
+  if (visto(x.g) || AGORA - x.g.ts > 72 * 3600e3 || !S.naHora(x.g, x.s, D.n)) continue;
   const ok = await post(S.aviso(x.g, { agora: AGORA, CMD, ASS, SRV, icone: ICONE }));
   if (ok) { marcar(x.g); D.n++; nRodada++; }
 }

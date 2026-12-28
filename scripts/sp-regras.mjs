@@ -294,5 +294,10 @@ export function lerFonte(xml, f) {
 }
 
 // ---- limites de envio (cabe na cota grátis do ntfy junto com os outros canais; bateria: prioridade máxima 3)
-export const LIM = { porRodada: 2, dia: 8, resumo: ['09:00', '17:00'] };
+export const LIM = { porRodada: 2, dia: 8, confirmadas: 3, resumo: ['09:00', '17:00'] };
+/** vale aviso na hora? confirmada por 2 veículos tem vaga própria no dia; com 1 fonte, só gratuito, com data nos próximos 14 dias ou descoberta. O resto sai no resumo das 9h e das 17h */
+export function naHora(g, s, enviadosHoje) {
+  if (g.n >= 2) return enviadosHoje < LIM.dia + LIM.confirmadas;
+  return enviadosHoje < LIM.dia && (ehGratuito(g) || (s.emDias != null && s.emDias <= 14) || g.tipo === 'descoberta' || g.tipo === 'dica');
+}
 export const canal = (musica) => topicoSP(musica);
