@@ -23,6 +23,7 @@ h2{margin:28px 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}h2
 .m{font-size:12.5px;color:var(--nevoa)}.ok{color:#7ad99a}.esp{color:#e8c25a}.vz{color:#666;font-size:14px;padding:8px 0}
 input{width:100%;background:#0e0d11;color:var(--texto);border:1px solid var(--linha);border-radius:12px;padding:11px 14px;font:inherit;margin:4px 0 6px}
 .exp,.an{background:#0e0d11;border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#c9c4ba}.an p{margin:6px 0}.an b{color:var(--ouro2)}
+.n-descobrir{background:#0f2a2c;color:#6ff0e0}.n-quase{background:#2b2110;color:#f2d585}.n-conhecido{background:#23212b;color:#c9c4d6}
 </style></head><body><main>
 <div class="topo"><a href="./">← Jornal</a><a href="musica.html">Música</a><a href="emalta.html">Em Alta</a><a href="series.html">Séries</a><a href="esportes.html">Esportes</a><a href="games.html">Games</a></div>
 <div class="etq" aria-label="SP UNVEILED • O.S"><i></i><span class="ouro">SP UNVEILED</span><span class="pt"></span><span class="ouro">O.S</span></div>
@@ -34,9 +35,9 @@ input{width:100%;background:#0e0d11;color:var(--texto);border:1px solid var(--li
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dt=p=>p.slice(8,10)+'/'+p.slice(5,7)+' '+p.slice(11,16);
 const card=s=>'<a class="c" href="'+e(s.link)+'" target="_blank" rel="noopener" data-t="'+e([s.titulo,s.veiculo,s.zona,s.quando,s.gratuito?'gratuito':''].join(' ').toLowerCase())+'">'+
- (s.imagem?'<div class="f" style="background-image:url(\''+e(s.imagem)+'\')"></div>':'')+'<div class="b"><div class="chips">'+(s.quando?'<span class="ch q">'+e(s.quando)+'</span>':'')+(s.gratuito?'<span class="ch g">Gratuito</span>':'')+(s.zona?'<span class="ch z">'+e(s.zona)+'</span>':'')+'</div>'+
- '<div class="t">'+e(s.titulo)+'</div>'+(s.resumo?'<div class="m">'+e(s.resumo)+'</div>':'')+
- '<div class="m">'+e(s.veiculo)+' · '+dt(s.publicado)+' · '+(s.confirmado?'<span class="ok">✅ '+s.fontes+' veículos</span>':'<span class="esp">🔎 1 fonte: o agente confirma antes de virar peça</span>')+'</div></div></a>';
+ (s.imagem?'<div class="f" style="background-image:url(\''+e(s.imagem)+'\')"></div>':'')+'<div class="b"><div class="chips">'+(s.quando?'<span class="ch q">'+e(s.quando)+'</span>':'')+(s.nivel?'<span class="ch n-'+e(s.nivel.k)+'" title="'+e(s.nivel.motivo)+'">'+s.nivel.emoji+' '+e(s.nivel.rotulo)+'</span>':'')+(s.relevancia?'<span class="ch">'+s.relevancia.nota+'%</span>':'')+(s.gratuito?'<span class="ch g">Gratuito</span>':'')+(s.zona?'<span class="ch z">'+e(s.zona)+'</span>':'')+'</div>'+
+ '<div class="t">'+e(s.titulo)+'</div>'+(s.resumo?'<div class="m">'+e(s.resumo)+'</div>':'')+(s.nivel?'<div class="m"><i>'+e(s.nivel.motivo)+'</i></div>':'')+
+ '<div class="m">'+e(s.veiculo)+' · '+dt(s.publicado)+' · '+(s.confirmado?'<span class="ok">✅ '+s.fontes+' veículos</span>':'<span class="esp">🔎 1 fonte até agora</span>')+'</div></div></a>';
 const sec=(id,nome,l,vazio)=>'<h2 id="'+id+'">'+nome+'</h2>'+(l.length?'<div class="grade">'+l.map(card).join('')+'</div>':'<div class="vz">'+vazio+'</div>');
 fetch('sp.json?'+Date.now()).then(r=>r.json()).then(j=>{
  const ok=j.fontes.filter(f=>f.ok).length;

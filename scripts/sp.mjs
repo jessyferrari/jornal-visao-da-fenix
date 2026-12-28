@@ -10,6 +10,7 @@ import { toqueNoNtfy } from './ntfy-acoes.mjs';
 import { criarDisjuntor } from './disjuntor.mjs';
 import { ehGoogleNews, resolverGoogleNews } from './google-link.mjs';
 import * as S from './sp-regras.mjs';
+import { medirNivel } from './sp-nivel.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const AGORA = arg('--agora') ? Date.parse(arg('--agora')) : Date.now();
@@ -30,6 +31,14 @@ for (let x = 0; x < S.FONTES.length; x += 6) await Promise.all(S.FONTES.slice(x,
   try { const its = S.lerFonte(await baixa(f), f); lidos.push(...its); STATUS.push({ nome: f[4] || f[0], veiculo: f[0], tipo: f[2], ok: its.length > 0, itens: its.length, erro: its.length ? undefined : 'sem itens' }); }
   catch (e) { STATUS.push({ nome: f[4] || f[0], veiculo: f[0], tipo: f[2], ok: false, itens: 0, erro: String(e.message || e).slice(0, 80) }); }
 }));
+/** resumo e foto que a própria matéria publica para compartilhar (og:description, og:image); site que recusa fica sem, nunca inventado */
+async function lerOg(link) {
+  try { const r = await fetch(link, { headers: UA, signal: AbortSignal.timeout(12000) }); if (!r.ok) return {}; const h = (await r.text()).slice(0, 200000);
+    const meta = (p) => { const m = h.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + p + '["\'][^>]*>', 'i')); return m ? ((m[0].match(/content="([^"]*)"/i) || m[0].match(/content='([^']*)'/i) || [])[1] || '') : ''; };
+    const lim = (t) => t.replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const sum = lim(meta('og:description') || meta('description')).slice(0, 220), img = lim(meta('og:image')); return { ...(sum.length > 30 ? { sum } : {}), ...(/^https:\/\//.test(img) && !/logo|default|placeholder/i.test(img) ? { img } : {}) };
+  } catch { return {}; }
+}
 // só os últimos 7 dias (dica e matéria de lugar valem por mais tempo que notícia); nada do futuro
 const recentes = lidos.filter((i) => AGORA - i.ts < 7 * 86400e3 && i.ts <= AGORA + 5 * 60e3);
 const unicos = [...new Map(recentes.map((i) => [i.key, i])).values()];
@@ -47,6 +56,15 @@ const ESTF = 'sp-estado.json', seed = !fs.existsSync(ESTF); const E = lerJ(ESTF,
   console.log('SP: links do Google Notícias resolvidos', okL, 'de', pend.length); }
 const grupos = S.agrupar(validos).map((g) => { const s = S.situacaoEvento(g, AGORA); return { g, s, nota: S.nota(g, s, AGORA) }; })
   .filter((x) => !x.s.passou).sort((a, b) => b.nota - a.nota || b.g.ts - a.g.ts);
+// nível de descoberta (medido no Google Notícias, guardado 14 dias) e o que falta para ela decidir: resumo e foto da própria matéria
+E.nivel = E.nivel || {}; E.og = E.og || {};
+{ const falta = grupos.filter((x) => { const c = E.nivel[x.g.key]; return !c || AGORA - c.t > 14 * 86400e3; }).slice(0, 40); let nOk = 0;
+  if (!FONTES_URL) for (let k = 0; k < falta.length; k += 4) await Promise.all(falta.slice(k, k + 4).map(async (x) => { const v = await medirNivel(x.g.title, { headers: UA }); if (v) { E.nivel[x.g.key] = { t: AGORA, v }; nOk++; } }));
+  const semDados = grupos.filter((x) => (!x.g.sum || !x.g.img) && !E.og[x.g.key]).slice(0, 16);
+  if (!FONTES_URL) for (let k = 0; k < semDados.length; k += 4) await Promise.all(semDados.slice(k, k + 4).map(async (x) => { E.og[x.g.key] = { t: AGORA, ...(await lerOg(x.g.link)) }; }));
+  for (const x of grupos) { const o = E.og[x.g.key] || {}; if (!x.g.sum && o.sum) x.g.sum = o.sum; if (!x.g.img && o.img) x.g.img = o.img; if (E.nivel[x.g.key]) x.g.nivel = E.nivel[x.g.key].v; }
+  for (const m of ['nivel', 'og']) { const l = Object.entries(E[m]); if (l.length > 1200) E[m] = Object.fromEntries(l.slice(-1200)); }
+  console.log('SP: níveis medidos', nOk, 'de', falta.length, '| sem nível', grupos.filter((x) => !x.g.nivel).length, '| resumo e foto lidos', semDados.length); }
 console.log('SP: fontes ok', STATUS.filter((s) => s.ok).length, 'de', S.FONTES.length, '| lidos 7 dias', recentes.length, '| da capital', daCapital.length, '| da vertente', daVertente.length,
   '| evento já passado (fora)', passados.length, '| fatos', grupos.length, '| falharam:', STATUS.filter((s) => !s.ok).map((s) => s.nome + ' (' + s.erro + ')').join('; ') || 'nenhuma');
 
@@ -94,7 +112,8 @@ const dia = minBR >= 7 * 60 && minBR < 22 * 60;   // de dia: 7h às 22h (bateria
 let nRodada = 0;
 for (const x of grupos) {
   if (!dia || nRodada >= S.LIM.porRodada) break;
-  if (visto(x.g) || AGORA - x.g.ts > 72 * 3600e3 || !S.naHora(x.g, x.s, D.n)) continue;
+  if (visto(x.g) || AGORA - x.g.ts > 72 * 3600e3 || !S.naHora(x.g, x.s, D.n, AGORA)) continue;
+  if (!FONTES_URL && !x.g.nivel && AGORA - x.g.ts < 6 * 3600e3) continue;   // nível ainda não medido: tenta de novo na próxima rodada
   const ok = await post(S.aviso(x.g, { agora: AGORA, CMD, ASS, SRV, icone: ICONE }));
   if (ok) { marcar(x.g); D.n++; nRodada++; }
 }

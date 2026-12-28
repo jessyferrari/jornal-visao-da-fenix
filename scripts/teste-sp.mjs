@@ -2,7 +2,7 @@
 // Uso: node scripts/teste-sp.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
-import * as S from './sp-regras.mjs';
+import * as S from './sp-regras.mjs'; import * as N from './sp-nivel.mjs';
 let ok = 0; const t = (nome, fn) => { fn(); ok++; console.log('PASSOU', nome); };
 const AG = Date.parse('2026-12-28T10:00:00-03:00'), PUB = Date.parse('2026-12-27T15:00:00-03:00');
 const it = (title, sum = '', o = {}) => ({ src: o.src || 'Agência Mural', tipo: o.tipo || 'descoberta', title, sum, link: o.link || 'https://exemplo.com/' + encodeURIComponent(title).slice(0, 40), key: o.link || title, ts: o.ts || PUB, grp: o.grp || [], n: o.n || 1, img: o.img });
@@ -62,6 +62,16 @@ t('aviso na hora: confirmada tem vaga própria; matéria solta de 1 fonte vai pa
   const c = { ...it('Réveillon na Paulista', '', { tipo: 'noticia' }), n: 2 }, solta = it('Cinco bares novos em São Paulo', '', { tipo: 'noticia' }), gr = it('Show gratuito no Ibirapuera', '', { tipo: 'noticia' });
   const s = (x) => S.situacaoEvento(x, AG); assert.ok(S.naHora(c, s(c), 8)); assert.ok(!S.naHora(c, s(c), 11)); assert.ok(!S.naHora(solta, s(solta), 0)); assert.ok(S.naHora(gr, s(gr), 0)); assert.ok(!S.naHora(gr, s(gr), 8));
 });
+t('nível de descoberta: medido por manchetes de veículos diferentes, com o porquê no aviso', () => {
+  const T = 'Em 1875, o Café Girondino abriu na esquina da XV de Novembro com a Praça da Sé', c = N.chavesDe(T); assert.equal(c.nome, 'Café Girondino');
+  const x = (l) => '<rss>' + l.map(([t, h, s]) => '<item><title>' + t + ' - ' + s + '</title><source url="https://' + h + '">' + s + '</source></item>').join('') + '</rss>';
+  const v = N.veiculosNaManchete(x([['Café Girondino faz nhoque', 'saopaulosecreto.com', 'São Paulo Secreto'], ['Centro ganha café novo', 'g1.globo.com', 'G1'], ['O Café Girondino por dentro', 'guia.folha.uol.com.br', 'Guia Folha'], ['Café Girondino e a Sé', 'www1.folha.uol.com.br', 'Folha']]), c);
+  assert.equal(v.length, 2, 'Folha e Guia Folha são uma casa; quem não citou o nome não conta'); assert.equal(N.nivelPor(1, c).rotulo, 'A descobrir em SP'); assert.equal(N.nivelPor(3, c).rotulo, 'Quase não descoberto'); assert.equal(N.nivelPor(6, c).rotulo, 'Assunto conhecido');
+  assert.equal(N.assuntoPrincipal('Mônica Bergamo: Sesc Pompeia recebe mostra inédita sobre cinco anos do Sertão Negro'), 'Sertão Negro'); assert.ok(N.ehLista('Réveillon 2027: 10 festas e shows para passar a virada em São Paulo')); assert.ok(!N.ehLista(T));
+  const g = { ...it(T, 'Nhoque da sorte.'), nivel: N.nivelPor(1, c) }, m = S.aviso(g, { agora: AG, CMD: 'c', ASS: 'a', SRV: 'https://n' });
+  assert.match(m.message, /^💎 A descobrir em SP · 👍 \d+% vale postar\nPor quê: só 1 veículo deu manchete sobre "Café Girondino" no último ano\nSampa Desvendada/); assert.equal(JSON.parse(m.actions[0].body).nivel.k, 'descobrir'); assert.ok(!/—/.test(m.message));
+  assert.ok(N.relevancia({ titulo: 'x', nivel: N.NIVEIS.descobrir, fontes: 3, gratuito: true, emDias: 1, foto: true, horas: 1 }).nota <= 89, 'nunca dispara produção sozinha');
+});
 t('gratuito, zona e nota: próximos dias e gratuito na frente', () => {
   const a = it('Show gratuito de samba no Sesc Itaquera neste domingo (3)'), b = it('Restaurante novo nos Jardins');
   assert.ok(S.ehGratuito(a)); assert.equal(S.zonaDe(a), 'Zona Leste'); assert.equal(S.zonaDe(b), 'Zona Oeste');
@@ -71,9 +81,9 @@ t('notificação: etiqueta no título, série, serviço, foto real e botões que
   const um = it('Show gratuito de samba no Sesc Itaquera neste domingo (3)', 'Roda com convidados.', { img: 'https://cdn.exemplo.com/foto.jpg' });
   const m1 = S.aviso(um, { agora: AG, CMD: 'cmd', ASS: 'segredo', SRV: 'https://ntfy.sh', icone: 'https://x/i.png' });
   assert.ok(m1.title.startsWith('SP UNVEILED  •  O.S | Show gratuito'));
-  assert.match(m1.message.split('\n')[0], /^Sampa Desvendada · Zona Leste · Gratuito · domingo, 3 de janeiro$/);
+  assert.match(m1.message.split('\n')[0], /% (vale postar|opcional)$/); assert.match(m1.message.split('\n')[1], /^Sampa Desvendada · Zona Leste · Gratuito · domingo, 3 de janeiro$/);
   assert.equal(m1.attach, 'https://cdn.exemplo.com/foto.jpg'); assert.ok(m1.priority <= 3);
-  assert.match(m1.actions[0].label, /Apurar/); assert.match(m1.actions[0].body, /"origem":"sp-unveiled"/);
+  assert.match(m1.actions[0].label, /Sim, publicar/); assert.deepEqual(m1.actions.map((x) => x.label), ['✅ Sim, publicar', 'Ver notícia', 'Não']); assert.equal(JSON.parse(m1.actions[0].body).fontes, 1); assert.match(m1.actions[0].body, /"origem":"sp-unveiled"/);
   const dois = { ...um, n: 2, grp: [{ src: 'G1 SP', title: um.title, link: 'https://g1.globo.com/x', ts: PUB, key: 'g1' }] };
   const m2 = S.aviso(dois, { agora: AG, CMD: 'cmd', ASS: 'segredo', SRV: 'https://ntfy.sh' });
   assert.match(m2.actions[0].label, /Sim, publicar/); const b = JSON.parse(m2.actions[0].body); assert.equal(b.origem, 'sp-unveiled'); assert.equal(b.fontes, 2);

@@ -7,10 +7,10 @@
 // Testadas em scripts/teste-sp.mjs.
 import { createHmac } from 'node:crypto';
 import fs from 'node:fs';
-import { botoesApurar } from './ntfy-acoes.mjs';
 import { lerFeed, canon, brIso, agrupar as agruparBase, idNoticia, partes } from './series-regras.mjs';
 import { primeiro, hhmm } from './exclusivo.mjs';
 import { topicoSP } from './musica-regras.mjs';
+import { relevancia, linhaNivel } from './sp-nivel.mjs';
 
 export const ETIQUETA = 'SP UNVEILED  •  O.S';
 export const SERIE = 'Sampa Desvendada';
@@ -175,6 +175,8 @@ export function situacaoEvento(i, agora) {
   const ate = /\bate (o dia |dia )?\d{1,2}(\/|\s+de\s)/.test(sem(texto));   // "até 14/02", "até 20 de janeiro": em cartaz até essa data
   return { evento, datas, fim, prox, ate, passou: evento && fim < hoje, emDias: prox != null ? Math.round((prox - (hoje + 12 * 3600e3)) / 86400e3) : null };
 }
+/** relevância para postar, com o nível de descoberta medido */
+export const relDe = (i, s, agora) => relevancia({ titulo: i.title, nivel: i.nivel, fontes: i.n, gratuito: ehGratuito(i), emDias: s.emDias, foto: !!i.img, horas: (agora - i.ts) / 3600e3 });
 export const ehGratuito = (i) => /\b(gratis|gratuit[oa]s?|de graca|entrada (franca|livre|gratuita)|sem custo|sem cobranca)\b/.test(sem([i.title, i.sum].join(' ')));
 const ZONAS = [['Zona Sul', /\b(zona sul|santo amaro|capao redondo|grajau|jardim angela|campo limpo|parelheiros|interlagos|jabaquara|cidade ademar|paraisopolis|vila mariana|moema|ipiranga|sacoma|brooklin|campo belo|morumbi)\b/],
   ['Zona Norte', /\b(zona norte|santana|tucuruvi|brasilandia|freguesia do o|pirituba|perus|jaragua|casa verde|jacana|vila maria|vila guilherme)\b/],
@@ -239,19 +241,20 @@ export function vista(i, { agora }) {
   const s = situacaoEvento(i, agora), conf = i.n >= 2, p = conf ? primeiro([i, ...i.grp]) : null;
   return { id: idNoticia(i.link), etiqueta: ETIQUETA, serie: SERIE, titulo: i.title, veiculo: i.src, tipo: i.tipo, link: i.link, imagem: i.img || undefined, publicado: brIso(i.ts), fontes: i.n, confirmado: conf,
     emApuracao: conf ? undefined : true, resumo: i.sum || undefined, zona: zonaDe(i) || undefined, gratuito: ehGratuito(i) || undefined, evento: s.evento || undefined,
-    quando: quando(s) || undefined, emDias: s.emDias ?? undefined, nota: nota(i, s, agora), ...(p ? { primeiro: { veiculo: p.veiculo, hora: p.hora } } : {}),
+    quando: quando(s) || undefined, emDias: s.emDias ?? undefined, nota: nota(i, s, agora), nivel: i.nivel || undefined, relevancia: relDe(i, s, agora), ...(p ? { primeiro: { veiculo: p.veiculo, hora: p.hora } } : {}),
     tambemEm: i.grp.slice(0, 4).map((g) => ({ veiculo: g.src, titulo: g.title, link: g.link, publicado: brIso(g.ts) })) };
 }
 
 // ---- notificação (canal Fenix Música SP, que ela já assina): etiqueta no título, série e serviço na primeira linha, foto real do local quando o veículo tem
 export function aviso(i, { agora, CMD, ASS, SRV, icone }) {
   const s = situacaoEvento(i, agora), z = zonaDe(i), g = ehGratuito(i), q = quando(s);
-  const l1 = [SERIE, z, g ? 'Gratuito' : '', q].filter(Boolean).join(' · ');
+  const rel = relDe(i, s, agora), l1 = linhaNivel(i.nivel, rel), lp = i.nivel ? 'Por quê: ' + i.nivel.motivo : '';   // 28/12 (Jessyca: sem o nível, "fico de olhos vendados")
+  const l2 = [SERIE, z, g ? 'Gratuito' : '', q].filter(Boolean).join(' · ');
   const veic = [i.src, ...i.grp.map((x) => x.src)];
-  const l3 = i.n >= 2 ? '✅ ' + i.n + ' veículos: ' + veic.slice(0, 4).join(', ') : '🔎 1 fonte (' + i.src + '): o agente confirma em fonte oficial antes de virar peça';
-  const m = { title: ETIQUETA + ' | ' + String(i.title).slice(0, 140), message: [l1, i.sum ? String(i.sum).slice(0, 200) : '', l3].filter(Boolean).join('\n'),
-    click: i.link, priority: (s.emDias != null && s.emDias <= 3) || g ? 3 : 2, tags: ['round_pushpin'], ...(icone ? { icon: icone } : {}),
-    actions: botoes(i, { CMD, ASS, SRV, pagina: PAGINA, s }) };
+  const l3 = i.n >= 2 ? '✅ ' + i.n + ' veículos: ' + veic.slice(0, 4).join(', ') : '🔎 1 fonte (' + i.src + '): ao aprovar, o agente procura outras fontes e atribui o que só uma disser';
+  const m = { title: ETIQUETA + ' | ' + String(i.title).slice(0, 140), message: [l1, lp, l2, i.sum ? String(i.sum).slice(0, 200) : '', l3].filter(Boolean).join('\n'),
+    click: i.link, priority: rel.faixa === 'vale' || (s.emDias != null && s.emDias <= 3) || g ? 3 : 2, tags: ['round_pushpin'], ...(icone ? { icon: icone } : {}),
+    actions: botoes(i, { CMD, ASS, SRV, pagina: PAGINA, s, rel }) };
   if (/^https:\/\/[^\s"']+\.(jpe?g|png|webp)(\?[^\s"']*)?$/i.test(i.img || '')) m.attach = i.img;   // foto real do veículo (nunca gerada)
   return m;
 }
@@ -260,22 +263,22 @@ export function textoMesa(i, s) {
   return [i.title, 'Veículo: ' + i.src + ' · ' + brIso(i.ts).replace('T', ' ') + ' (Brasília)', i.sum ? String(i.sum).slice(0, 260) : '',
     ['Etiqueta: ' + ETIQUETA, 'Série: ' + SERIE, zonaDe(i), ehGratuito(i) ? 'Gratuito' : '', quando(s) ? 'Quando: ' + quando(s) : ''].filter(Boolean).join(' · ')].filter(Boolean).join('\n').slice(0, 500);
 }
-// botões (máx. 3): 2+ fontes = Sim, publicar / Ver / Não; 1 fonte = Apurar no agente / Ver / Não (a aprovação leva à Mesa, igual ao fluxo atual)
-export function botoes(i, { CMD, ASS, SRV = 'https://ntfy.sh', pagina = PAGINA, s }) {
+// botões (máx. 3): Sim, publicar / Ver notícia / Não, com 1 ou mais fontes (28/12, Jessyca: "só mostra apurar"). Lugar pouco conhecido raramente sai
+// em 2 veículos: com 1 fonte o agente procura outras depois do toque dela, pergunta o formato e atribui na peça o que só uma disser
+export function botoes(i, { CMD, ASS, SRV = 'https://ntfy.sh', pagina = PAGINA, s, rel }) {
   s = s || situacaoEvento(i, Date.now());
-  const ver = { action: 'view', label: 'Ver', url: i.link, clear: false }, texto = textoMesa(i, s);
-  if (i.n < 2) return botoesApurar({ link: i.link, titulo: i.title, texto, origem: ORIGEM, id: idNoticia(i.link), CMD, ASS, SRV, pagina });
+  const ver = { action: 'view', label: 'Ver notícia', url: i.link, clear: false }, texto = textoMesa(i, s);
   if (!CMD || !ASS) return [ver, { action: 'view', label: 'Abrir Sampa Desvendada', url: pagina, clear: false }];
   const id = idNoticia(i.link), sig = createHmac('sha256', ASS).update(id).digest('hex').slice(0, 32), fontes = i.n;
   const fsig = createHmac('sha256', ASS).update(id + '|fontes=' + fontes).digest('hex').slice(0, 32);
   const links = i.grp.map((g) => g.link).filter((l) => l && l !== i.link).slice(0, 2).join('\n'), base = { id, sig, titulo: String(i.title).slice(0, 160) };
   return [
-    { action: 'http', label: '✅ Sim, publicar', url: SRV + '/' + CMD, method: 'POST', body: JSON.stringify({ acao: 'publicar', ...base, fontes, fsig, link: i.link, links, texto, origem: ORIGEM }), clear: true },
+    { action: 'http', label: '✅ Sim, publicar', url: SRV + '/' + CMD, method: 'POST', body: JSON.stringify({ acao: 'publicar', ...base, fontes, fsig, link: i.link, links, texto, origem: ORIGEM, ...(i.nivel ? { nivel: { k: i.nivel.k, motivo: String(i.nivel.motivo).slice(0, 160) } } : {}), ...(rel ? { nota: rel.nota, faixa: rel.faixa } : {}) }), clear: true },
     ver,
     { action: 'http', label: 'Não', url: SRV + '/' + CMD, method: 'POST', body: JSON.stringify({ acao: 'recusar', ...base }), clear: true },
   ];
 }
-export const linha = (i, s) => '• ' + i.title + ' (' + [i.src, quando(s), ehGratuito(i) ? 'gratuito' : '', i.n >= 2 ? i.n + ' veículos ✅' : '1 fonte 🔎'].filter(Boolean).join(', ') + ')';
+export const linha = (i, s) => '• ' + (i.nivel ? i.nivel.emoji + ' ' : '') + i.title + ' (' + [i.src, quando(s), ehGratuito(i) ? 'gratuito' : '', i.n >= 2 ? i.n + ' veículos ✅' : '1 fonte 🔎'].filter(Boolean).join(', ') + ')';
 
 // ---- leitura: o feed e a foto real de cada matéria (media:content, enclosure de imagem ou a 1ª imagem do texto)
 export function lerFonte(xml, f) {
@@ -296,8 +299,9 @@ export function lerFonte(xml, f) {
 // ---- limites de envio (cabe na cota grátis do ntfy junto com os outros canais; bateria: prioridade máxima 3)
 export const LIM = { porRodada: 2, dia: 8, confirmadas: 3, resumo: ['09:00', '17:00'] };
 /** vale aviso na hora? confirmada por 2 veículos tem vaga própria no dia; com 1 fonte, só gratuito, com data nos próximos 14 dias ou descoberta. O resto sai no resumo das 9h e das 17h */
-export function naHora(g, s, enviadosHoje) {
+export function naHora(g, s, enviadosHoje, agora = Date.now()) {
+  if (g.nivel && relDe(g, s, agora).nota < 60) return false;   // pouco relevante vai para o resumo
   if (g.n >= 2) return enviadosHoje < LIM.dia + LIM.confirmadas;
-  return enviadosHoje < LIM.dia && (ehGratuito(g) || (s.emDias != null && s.emDias <= 14) || g.tipo === 'descoberta' || g.tipo === 'dica');
+  return enviadosHoje < LIM.dia && ((g.nivel && g.nivel.k !== 'conhecido') || ehGratuito(g) || (s.emDias != null && s.emDias <= 14) || g.tipo === 'descoberta' || g.tipo === 'dica');
 }
 export const canal = (musica) => topicoSP(musica);
