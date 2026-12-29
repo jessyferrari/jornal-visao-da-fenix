@@ -7,7 +7,7 @@ const { saida, estado } = await rodar({ agora, fontes: F, baixa: async (u) => { 
 assert.deepEqual(saida.itens.map((i) => i.link).sort(), ['https://a.com/1', 'https://b.com/1', 'https://c.com/3']);
 assert.equal(saida.itens.find((i) => i.link === 'https://a.com/1').sp, true); assert.equal(saida.itens.find((i) => i.link === 'https://b.com/1').titulo, 'Tomorrowland anuncia palco novo para a próxima edição'); assert.equal(saida.itens.find((i) => i.link === 'https://c.com/3').tema, 'teatro');
 assert.equal(saida.fontes.filter((f) => !f.ok).length, 1); assert.ok(Object.keys(estado.tr).length === 1);
-assert.equal(temaDe({ title: 'Escolas de samba ensaiam' }, 'cultura'), 'samba'); assert.ok(FONTES.length > 30); assert.ok(!/ntfy\.sh|NTFY_/.test(fs.readFileSync(new URL('./cultura.mjs', import.meta.url), 'utf8')), 'esta seção nunca notifica');
+assert.equal(temaDe({ title: 'Escolas de samba ensaiam' }, 'cultura'), 'samba'); assert.ok(FONTES.length > 40); assert.ok(!/ntfy\.sh|NTFY_/.test(fs.readFileSync(new URL('./cultura.mjs', import.meta.url), 'utf8')), 'esta seção nunca notifica');
 console.log('ok cultura');
 import { lerBusca, notaCultura } from './cultura.mjs';
 const b = (t, s) => `<item><title>${t} - ${s}</title><link>https://news.google.com/rss/articles/x${s.length}</link><pubDate>Mon, 28 Dec 2026 20:00:00 GMT</pubDate><source url="https://x">${s}</source></item>`;

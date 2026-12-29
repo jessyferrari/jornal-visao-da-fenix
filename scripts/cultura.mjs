@@ -25,7 +25,8 @@ const gn = (q, dias = 1, l = 'pt') => 'https://news.google.com/rss/search?q=' + 
 const f = (src, url, tema, o = {}) => [src, url, tema, o.lingua || '', o.rotulo || src, o];
 const g = (rotulo, q, tema, o = {}) => f('', gn(q, 1, o.lingua === 'en' ? 'en' : 'pt'), tema, { rotulo: 'Busca: ' + rotulo, gn: true, aberta: true, ...o });
 export const FONTES = [
-  // música eletrônica e DJs, Brasil f('Play BPM', 'https://playbpm.com.br/feed', 'eletronica'), f('Alataj', 'https://alataj.com.br/feed/', 'eletronica'), f('Wonderland in Rave', 'https://wonderlandinrave.com/feed/', 'eletronica'), f('DJ Mag Brasil', 'https://djmag.com.br/feed/', 'eletronica'),
+  // música eletrônica e DJs, Brasil
+  f('Play BPM', 'https://playbpm.com.br/feed', 'eletronica'), f('Alataj', 'https://alataj.com.br/feed/', 'eletronica'), f('Wonderland in Rave', 'https://wonderlandinrave.com/feed/', 'eletronica'), f('DJ Mag Brasil', 'https://djmag.com.br/feed/', 'eletronica'),
   // portais que recusam a leitura direta: entram pela busca do próprio site
   g('portais de eletrônica 1', '(site:housemag.com.br OR site:beatforbeat.com.br OR site:mixmag.com.br OR site:phouse.com.br)', 'eletronica', { site: true }), g('portais de eletrônica 2', '(site:electromag.com.br OR site:playbpm.com.br OR site:djban.com.br OR site:wegoout.com.br)', 'eletronica', { site: true }), g('We Rave You', 'site:weraveyou.com', 'eletronica', { lingua: 'en', site: true }),
   // música eletrônica e DJs, mundo (o que o Tomorrowland, a One World Radio e os grandes festivais anunciam sai primeiro aqui)
@@ -36,7 +37,8 @@ export const FONTES = [
   // samba, pagode e Carnaval de São Paulo
   f('SASP', 'https://sasp.com.br/feed/', 'samba'), f('Carnavalesco', 'https://carnavalesco.com.br/feed/', 'samba'), f('SRzd', 'https://www.srzd.com/feed/', 'samba', { filtro: /\b(samba|carnaval|pagode|escolas?|enredo|musica|show)\b/ }),
   g('samba e pagode em São Paulo', '(samba OR pagode OR "escola de samba") "São Paulo"', 'samba', { sp: true }),
-  // portais de música f('POPline', 'https://portalpopline.com.br/feed/', 'musica'), f('Papelpop', 'https://www.papelpop.com/feed/', 'musica'), f('Igor Miranda', 'https://igormiranda.com.br/feed/', 'musica'), f('Rapdab', 'https://rapdab.com.br/feed/', 'musica'), f('Scream & Yell', 'https://screamyell.com.br/site/feed/', 'musica'),
+  // portais de música
+  f('POPline', 'https://portalpopline.com.br/feed/', 'musica'), f('Papelpop', 'https://www.papelpop.com/feed/', 'musica'), f('Igor Miranda', 'https://igormiranda.com.br/feed/', 'musica'), f('Rapdab', 'https://rapdab.com.br/feed/', 'musica'), f('Scream & Yell', 'https://screamyell.com.br/site/feed/', 'musica'),
   g('shows e turnês em São Paulo', '(show OR turnê OR concerto OR "line-up") "São Paulo" (ingressos OR anuncia OR confirma OR estreia)', 'musica', { sp: true }),
   g('portais de música 1', '(site:billboard.com.br OR site:nacaodamusica.com OR site:noize.com.br OR site:rollingstone.com.br)', 'musica', { site: true }), g('portais de música 2', '(site:popload.com.br OR site:monkeybuzz.com.br OR site:portalrapmais.com OR site:kondzilla.com OR site:tenhomaisdiscosqueamigos.com)', 'musica', { site: true }),
   // festivais
@@ -45,7 +47,8 @@ export const FONTES = [
   // teatro, dança, circo, musicais
   f('Folha', 'https://feeds.folha.uol.com.br/ilustrada/rss091.xml', 'cultura', { rotulo: 'Folha Ilustrada' }), f('Estadão', 'https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/cultura/?outputType=xml', 'cultura', { rotulo: 'Estadão Cultura' }),
   g('teatro em São Paulo', '(teatro OR espetáculo OR musical OR peça) "São Paulo" (estreia OR temporada OR "em cartaz" OR ingressos)', 'teatro', { sp: true }), g('portais de teatro', '(site:teatroemcena.com.br OR site:observatoriodoteatro.uol.com.br OR site:deusateu.com.br OR site:musical.rio OR site:aplausobrasil.com.br)', 'teatro', { site: true }), g('Veja São Paulo cultura', 'site:vejasp.abril.com.br (cultura OR teatro OR show OR exposição OR música)', 'cultura', { sp: true, site: true }), g('dança e circo em São Paulo', '(balé OR "espetáculo de dança" OR circo OR ópera) "São Paulo"', 'teatro', { sp: true }),
-  // artes, museus, cinema de rua, literatura f('Dasartes', 'https://dasartes.com.br/feed/', 'arte'),
+  // artes, museus, cinema de rua, literatura
+  f('Dasartes', 'https://dasartes.com.br/feed/', 'arte'),
   g('exposições em São Paulo', '(exposição OR MASP OR Pinacoteca OR MIS OR "Museu da Língua Portuguesa" OR "Farol Santander" OR "Itaú Cultural" OR CCBB OR "Japan House") "São Paulo"', 'arte', { sp: true }), g('portais de arte', '(site:artequeacontece.com.br OR site:artebrasileiros.org.br OR site:arteref.com)', 'arte', { site: true }),
   // oficial da cidade
   g('Prefeitura e Secretaria de Cultura', 'site:prefeitura.sp.gov.br cultura', 'cultura', { sp: true, oficial: true }), g('Theatro Municipal, Sala São Paulo e Osesp', '("Theatro Municipal de São Paulo" OR "Sala São Paulo" OR Osesp)', 'cultura', { sp: true }),
