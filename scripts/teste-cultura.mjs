@@ -14,3 +14,7 @@ const b = (t, s) => `<item><title>${t} - ${s}</title><link>https://news.google.c
 assert.deepEqual(lerBusca(b('Vintage Culture confirma noite em São Paulo', 'House Mag') + b('Festa de DJ em São Paulo', 'Blog do Zé'), {}).map((i) => i.title), ['Vintage Culture confirma noite em São Paulo']);
 assert.ok(notaCultura({ title: 'Banda anuncia turnê com ingressos', ts: 0 }, { agora: 9e9 }) > notaCultura({ title: 'Cantor desabafa sobre 2026', ts: 0 }, { agora: 9e9 }) + 15);
 console.log('ok buscas e nota');
+import { serve } from './cultura.mjs';
+for (const t of ['Johnny Depp - Página 42 de 42', 'Tag: O Senhor das Moscas', 'Despachos Internos com Supervisão de cultura', 'Secret Files 033 | Kai Alcé']) assert.equal(serve({ title: t }, ['x', '', 'musica', '', 'x', {}]), false, t);
+assert.equal(serve({ title: 'Tomorrowland Tailândia pode passar para dois fins de semana em 2027' }, ['x', '', 'eletronica', '', 'x', {}]), true); assert.equal(temaDe({ title: 'Renato Russo ganhará cinebiografia e série documental' }, 'musica'), 'tela');
+console.log('ok sem lixo');
