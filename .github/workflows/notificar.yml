@@ -36,6 +36,8 @@ jobs:
           NTFY_TOPIC_MUSICA: '${{ secrets.NTFY_TOPIC_MUSICA }}'
           NTFY_TOPIC_COMANDO: '${{ secrets.NTFY_TOPIC_COMANDO }}'
           NTFY_ASSINATURA: '${{ secrets.NTFY_ASSINATURA }}'
+      - name: Cultura do dia (portais de música eletrônica, samba e Carnaval de SP, teatro, artes e festivais; só as últimas 24 h; NÃO notifica)
+        run: timeout 150 node scripts/cultura.mjs || echo "cultura do dia falhou nesta rodada; fica a anterior e o resto segue normal"
       - name: Séries e Filmes (streaming, 18 fontes públicas, regra das 2 fontes, ⭐ possível exclusivo) + canal Fenix Séries e Filmes
         run: timeout 300 node scripts/series.mjs || echo "Séries e Filmes falhou nesta rodada; o resto segue normal"
         env:
@@ -106,6 +108,7 @@ jobs:
           git add perfis.json perfis-estado.json perfis-traducoes.json 2>/dev/null || true
           git add hoje.json hoje-estado.json hoje.html 2>/dev/null || true
           git add sp.json sp-estado.json sp.html 2>/dev/null || true
+          git add cultura.json cultura-estado.json 2>/dev/null || true
           git add historico-assuntos.json 2>/dev/null || true
           git add -A busca 2>/dev/null || true
           if git diff --cached --quiet; then echo "sem mudança"; exit 0; fi
